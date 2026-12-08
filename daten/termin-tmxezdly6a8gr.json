@@ -31,7 +31,16 @@
    "stand": 1796751375197
   }
  ],
- "spiele": [],
+ "spiele": [
+  {
+   "id": "vmxezehy3cwln",
+   "name": "Cabo",
+   "sid": "smvma0zpe7ly8",
+   "shid": "hmvlefhlj93r0",
+   "von": "hmvlefhlj93r0",
+   "stand": 1796751416667
+  }
+ ],
  "stimmen": {},
  "festgelegt": "",
  "festOrt": "",
