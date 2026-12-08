@@ -31,6 +31,27 @@
    "geaendert": 1793430785751
   },
   {
+   "id": "smxex67itliu2",
+   "name": "Dito!",
+   "bild": "bilder/smxex67itliu2-mxex67iv.jpg",
+   "spielerMin": 3,
+   "spielerMax": 7,
+   "alterAb": 10,
+   "dauer": 30,
+   "kategorien": [
+    "Brettspiel",
+    "Party"
+   ],
+   "beschreibung": "Dito! (im englischen Original JinxO) ist ein Kommunikations- und Partyspiel des Spieleautors Martin Ang, das 2024 bei Tabletoys Games erschien. Zur Vorbereitung werden die Kategorienkarten als verdeckter Nachziehstapel in die Tischmitte gelegt. Jeder Spieler erhält ein Spielertableau und einen abwischbaren Stift. Eine Partie verläuft über drei Runden, die jeweils in zwei Phasen unterteilt sind. In der ersten Phase werden Kategorien ausgewählt und Antworten notiert. Ein Spieler nimmt die oberste Kategorienkarte, wählt eine der beiden darauf angegebenen Kategorien und liest sie laut vor. Danach schreiben alle Spieler geheim drei Antworten zu dieser Kategorie in freie Antwortfelder ihres Spielertableaus.\nVon Martin Ang, erschienen 2024 bei Tabletoys Games, Game Factory.",
+   "bemerkung": "",
+   "bildQuelle": "",
+   "link": "https://de.wikipedia.org/wiki/Dito!",
+   "anleitung": "",
+   "verlag": "Tabletoys Games, Game Factory",
+   "erstellt": 1796747670678,
+   "geaendert": 1796747670678
+  },
+  {
    "id": "smwgol252wuze",
    "name": "Dixit",
    "bild": "bilder/smvmpi5egc06c-mvmpi5eh.jpg",
