@@ -1,0 +1,40 @@
+{
+ "format": 1,
+ "app": "v2.15",
+ "geraet": "gmvlfo7oo0u75",
+ "id": "tmxezdly6a8gr",
+ "art": "spiele",
+ "titel": "Spieleabend",
+ "notiz": "",
+ "ort": "",
+ "gastgeber": "hmvl3fteujlp7",
+ "erstelltVon": "hmvlefhlj93r0",
+ "erstellt": 1796751375197,
+ "stand": 1796751375197,
+ "haushalte": [
+  "hmvl3fteujlp7",
+  "hmvlefhlj93r0"
+ ],
+ "optionen": [
+  {
+   "id": "omxezblqnh0yy",
+   "zeit": "2026-12-12T18:00",
+   "stand": 1796751375197
+  }
+ ],
+ "orte": [
+  {
+   "id": "wmxezblqoqwqw",
+   "hid": "hmvl3fteujlp7",
+   "text": "",
+   "pos": 0,
+   "stand": 1796751375197
+  }
+ ],
+ "spiele": [],
+ "stimmen": {},
+ "festgelegt": "",
+ "festOrt": "",
+ "festStand": 1796751375197,
+ "geloescht": {}
+}
