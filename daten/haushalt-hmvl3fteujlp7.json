@@ -1171,17 +1171,23 @@
      "_halb": [
       "pmvl9layukjpl"
      ]
+    },
+    {
+     "pmvl9layukjpl": 12,
+     "pmvl9l3p8z309": 21,
+     "pmvlefhlltfpt": 16,
+     "pmvlefhlltxh1": 15
     }
    ],
    "plaetze": [],
    "gewinner": [],
-   "ende": false,
+   "ende": true,
    "datum": "2026-12-12",
    "start": 1797114231459,
    "kreis": "kmvl9jqd69inu",
    "blatt": {},
    "hid": "hmvl3fteujlp7",
-   "stand": 1797114307421
+   "stand": 1797114339249
   }
  },
  "geloescht": {
