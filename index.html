@@ -364,7 +364,13 @@ a.knopf{text-decoration:none}
 .karte-verliehen .ic{width:13px;height:13px}
 .gespielt-zahl{margin:0;font-size:15px}
 .partien{list-style:none;margin:8px 0 0;padding:0}
-.partien li{display:flex;align-items:center;gap:10px;padding:6px 0;border-top:1px solid var(--linie);font-size:14.5px}
+.partien li{display:flex;align-items:center;gap:10px;padding:6px 0;border-top:1px solid var(--linie);font-size:14.5px;flex-wrap:wrap}
+.partie-verlauf{flex-basis:100%;margin:-2px 0 2px}
+.partie-verlauf > summary{cursor:pointer;color:var(--filz);font-weight:600;font-size:13.5px;list-style:none;padding:2px 0}
+.partie-verlauf > summary::-webkit-details-marker{display:none}
+.partie-verlauf[open] > summary{margin-bottom:8px}
+.partie-verlauf .verlauf{border:1px solid var(--linie);border-radius:12px;padding:10px;overflow-x:auto}
+.pb-halb{display:inline-block;margin-left:3px;padding:0 4px;border-radius:6px;background:#FFE7A3;color:#7A5600;font-weight:800;font-size:11px}
 .partie-datum{flex:none;color:var(--leise);font-variant-numeric:tabular-nums}
 .partie-sieger{flex:1;min-width:0}
 .partien .knopf-rund{width:32px;height:32px}
@@ -1203,7 +1209,7 @@ details summary{cursor:pointer;color:var(--filz);font-weight:600;font-size:14.5p
    Daten:  daten/haushalt-<id>.json  (eine Datei pro Haushalt)
    Fotos:  bilder/<spiel>-<zeit>.jpg (eine Datei pro Foto)
    ===================================================================== */
-const VERSION = 'v2.15';
+const VERSION = 'v2.16';
 /* Erhöht sich, wenn neue Angaben dazukommen (2 = Mitspieler). Dann holt jedes Gerät einmal alle Dateien neu,
    damit nichts fehlt, was eine ältere App-Version beim Laden weggelassen hat. */
 const DATENSTAND = 2;
@@ -1278,7 +1284,7 @@ const VORLAGEN = [
   { passt:n => ['uno', 'unoflip', 'unodeluxe'].includes(n), w:{ art:'grenze', grenze:500, sieger:'hoch' } },
   { passt:n => /^(6|sechs)nimmt/.test(n) || n === 'take5', w:{ art:'grenze', grenze:66, sieger:'tief' } },
   { passt:n => n.startsWith('ligretto'), w:{ art:'grenze', grenze:99, sieger:'hoch' } },
-  { passt:n => n === 'cabo', w:{ art:'grenze', grenze:100, sieger:'tief' } },
+  { passt:n => n === 'cabo', w:{ art:'grenze', grenze:100, sieger:'tief', halb:true } },
   { passt:n => n.startsWith('canasta'), w:{ art:'grenze', grenze:5000, sieger:'hoch' } },
   { passt:n => n.startsWith('rummikub'), w:{ art:'hoch' } },
   { passt:n => ['romme', 'rommee', 'rommecup'].includes(n), w:{ art:'tief' } },
@@ -4896,6 +4902,22 @@ function standortSpiel(s){
 /* ---------- Gespielt: Partien mit Datum und Gewinner ----------
    Jeder Haushalt trägt Partien in seine eigene Datei ein. Haben zwei Haushalte dieselbe Partie
    eingetragen (gleicher Tag, gleiches Spiel, gleiche Gewinner), zählt sie nur einmal. */
+/* Verlauf einer Partie: der ganze Spielblock beim Speichern (Runden, Blätter …) – zum späteren Nachvollziehen */
+function verlaufNorm(v){
+  if (!v || typeof v !== 'object' || !v.w || typeof v.w.art !== 'string' || !Array.isArray(v.mit)) return null;
+  try{ return JSON.stringify(v).length <= 40000 ? v : null; }catch(e){ return null; }
+}
+function verlaufSchnappschuss(){
+  if (!B || ['gewinner', 'platz'].includes(B.w.art)) return null;
+  const x = JSON.parse(JSON.stringify(B)); delete x.live; delete x.tid;
+  return verlaufNorm(x);
+}
+function verlaufHtml(v){
+  const merk = B; let html = '';
+  try{ B = JSON.parse(JSON.stringify(v)); html = blockInhaltHtml(); }catch(e){ html = '<p class="text-leise">Der Verlauf lässt sich nicht anzeigen.</p>'; }
+  finally{ B = merk; }
+  return `<div class="zuschau verlauf">${html}</div>`;
+}
 function partieNorm(p){
   const zahlen = o => { const r = {}; if (o && typeof o === 'object') for (const [k, v] of Object.entries(o)){ const n = Number(v); if (Number.isFinite(n)) r[String(k)] = n; } return r; };
   const mit = Array.isArray(p.mit) ? [...new Set(p.mit.map(String))].slice(0, 20) : [];
@@ -4906,7 +4928,7 @@ function partieNorm(p){
     // aus dem Punkteblock: Mitspieler, Punkte bzw. Plätze, Anzahl Runden, Wertung
     ...(mit.length ? { mit } : {}), ...(Object.keys(punkte).length ? { punkte } : {}), ...(Object.keys(plaetze).length ? { plaetze } : {}),
     ...(zahl(p.runden) ? { runden:zahl(p.runden) } : {}), ...(w && w.art !== 'gewinner' ? { wertung:w } : {}),
-    ...(p.kreis ? { kreis:String(p.kreis) } : {}),
+    ...(p.kreis ? { kreis:String(p.kreis) } : {}), ...(verlaufNorm(p.block) ? { block:verlaufNorm(p.block) } : {}),
     ...(erweiterungenNorm(p.erweiterungen).length ? { erweiterungen:erweiterungenNorm(p.erweiterungen).map(e => e.k) } : {}) };
 }
 /* Wer sieht eine Partie? Nur der Spielkreis, in dem gespielt wurde (und der Admin).
@@ -4971,10 +4993,11 @@ function gespieltHtml(sp){
   return `<div class="anleitung">
     <p class="anleitung-kopf">${ic('pokal')}Gespielt</p>
     <p class="gespielt-zahl">${liste.length ? `${liste.length}× gespielt · zuletzt am ${datumText(liste[0].datum)}` : 'Noch nie gespielt'}</p>
-    ${(() => { const w = wertungNorm(sp.wertung) || vorlageFuer(sp.name); return w && w.art !== 'gewinner' ? `<p class="wertung-text">${spezialVon(w) ? 'Spielblock' : 'Wertung'}: ${esc(wertungText(w))}</p>` : ''; })()}
+    ${(() => { let w = wertungNorm(sp.wertung) || vorlageFuer(sp.name); if (w && w.art === 'grenze' && w.halb === undefined && nameSchluessel(sp.name) === 'cabo') w = { ...w, halb:true }; return w && w.art !== 'gewinner' ? `<p class="wertung-text">${spezialVon(w) ? 'Spielblock' : 'Wertung'}: ${esc(wertungText(w))}</p>` : ''; })()}
     ${liste.length ? `<ul class="partien">${liste.slice(0, 6).map(p => `<li><span class="partie-datum">${datumText(p.datum)}</span>
         <span class="partie-sieger">${nameSchluessel(p.name) !== k ? `<span class="partie-variante">${esc(p.name)}</span> ` : ''}${partieErgebnisText(p)}${erwText(p.name, p.erweiterungen) ? `<small class="partie-erw">mit ${esc(erwText(p.name, p.erweiterungen))}</small>` : ''}</span>
-        ${p.eigen ? `<button class="knopf-rund" type="button" data-gsp="bearbeiten" data-id="${esc(p.id)}" aria-label="Partie ändern">${ic('stift')}</button>` : ''}</li>`).join('')}</ul>` : ''}
+        ${p.eigen ? `<button class="knopf-rund" type="button" data-gsp="bearbeiten" data-id="${esc(p.id)}" aria-label="Partie ändern">${ic('stift')}</button>` : ''}
+        ${p.block ? `<details class="partie-verlauf" data-verlauf="${esc(p.id)}"><summary>📜 Verlauf${p.runden ? ` · ${p.runden} ${p.runden === 1 ? 'Runde' : 'Runden'}` : ''}</summary><div data-verlauf-inhalt></div></details>` : ''}</li>`).join('')}</ul>` : ''}
     ${meinHaushaltGueltig() ? `<button class="knopf breit" type="button" data-gsp="block" style="margin-top:10px">${ic('pokal')}${LIVE && D.runden[LIVE.id] && D.runden[LIVE.id].sid === sp.id ? `${liveBlockName(D.runden[LIVE.id])} weiter` : B && B.sid === sp.id ? `${spezialVon(B.w) ? esc(spezialVon(B.w).t) : 'Punkteblock'} weiter` : `${esc((spezialVon(wertungNorm(sp.wertung) || vorlageFuer(sp.name)) || { t:'Punkteblock' }).t)} starten`}</button>
       ${extra.map(o => `<button class="knopf breit" type="button" data-gsp="block" data-variante="${esc(o.v)}" style="margin-top:8px">${ic('pokal')}${esc(o.x.t)} starten</button>`).join('')}
       <button class="knopf zweit breit" type="button" data-gsp="neu" style="margin-top:8px">${ic('plus')}Nur Gewinner nachtragen</button>` : ''}
@@ -5199,11 +5222,13 @@ function vorlageFuer(name){
 function wertungNorm(w){
   if (w && typeof w === 'object' && SPEZIAL.some(x => x.k === w.art)) return { art:w.art };
   if (!w || typeof w !== 'object' || !WERTUNGEN.some(x => x.k === w.art)) return null;
-  return { art:w.art, grenze:Math.max(1, Math.min(100000, zahl(w.grenze) || 100)), sieger:w.sieger === 'hoch' ? 'hoch' : 'tief' };
+  return { art:w.art, grenze:Math.max(1, Math.min(100000, zahl(w.grenze) || 100)), sieger:w.sieger === 'hoch' ? 'hoch' : 'tief',
+    ...(w.art === 'grenze' && typeof w.halb === 'boolean' ? { halb:w.halb } : {}) };
 }
 function wertungText(w){
   if (!w || w.art === 'gewinner') return 'Nur Gewinner';
   if (spezialVon(w)) return spezialVon(w).t;
+  if (w.art === 'grenze' && w.halb) return `Bis über ${w.grenze} Punkte – dann gewinnen die ${w.sieger === 'tief' ? 'wenigsten' : 'meisten'}. Wer genau ${w.grenze} hat, wird halbiert`;
   if (w.art === 'grenze') return `Bis ${w.grenze} Punkte – dann gewinnen die ${w.sieger === 'tief' ? 'wenigsten' : 'meisten'} Punkte`;
   return WERTUNGEN.find(x => x.k === w.art).t;
 }
@@ -5220,7 +5245,10 @@ function blockHinweisZeigen(){
 }
 function blockSummen(){
   const s = {}; for (const p of B.mit) s[p.pid] = 0;
-  for (const r of B.runden) for (const [pid, v] of Object.entries(r)) if (pid in s) s[pid] += Number(v) || 0;
+  for (const r of B.runden){
+    for (const [pid, v] of Object.entries(r)) if (pid in s) s[pid] += Number(v) || 0;
+    if (Array.isArray(r._halb)) for (const pid of r._halb) if (pid in s) s[pid] = s[pid] / 2;     // genau auf der Grenze (z. B. Cabo 100 → 50)
+  }
   for (const pid of Object.keys(s)) s[pid] = Math.round(s[pid] * 100) / 100;
   return s;
 }
@@ -5244,7 +5272,8 @@ async function punkteblockStart(sp, { nurEintragenAnbieten = false, variante = '
   // Varianten (z. B. „Clever 4ever“ bei „Ganz schön clever“): erst wählen, was gespielt wird – danach richten sich die Wertungen
   const namen = [sp.name, ...variantenVon(sp)];
   let spielName = namen.find(n => nameSchluessel(n) === nameSchluessel(variante)) || sp.name;
-  const startWertung = name => ({ grenze:100, sieger:'tief', ...((name === sp.name ? wertungNorm(sp.wertung) : null) || vorlageFuer(name) || { art:'gewinner' }) });
+  const startWertung = name => { const w = { grenze:100, sieger:'tief', ...((name === sp.name ? wertungNorm(sp.wertung) : null) || vorlageFuer(name) || { art:'gewinner' }) };
+    return w.art === 'grenze' && w.halb === undefined && nameSchluessel(name) === 'cabo' ? { ...w, halb:true } : w; };
   // Spezieller Spielblock: der gemerkte oder der am Namen erkannte – er steht dann vorne in der Auswahl
   const artenFuer = (name, w) => {
     const nk = nameSchluessel(name), nk2 = nk.replace(/ae/g, 'a').replace(/oe/g, 'o').replace(/ue/g, 'u');
@@ -5264,6 +5293,7 @@ async function punkteblockStart(sp, { nurEintragenAnbieten = false, variante = '
     <div data-live-feld><label class="foto-wahl"><input type="checkbox" data-live-teilen>📡 Live teilen – die anderen sehen den Spielstand in ihrer App</label></div>
     <div data-grenze${w0.art === 'grenze' ? '' : ' hidden'}>
       <label class="feld"><span class="feld-titel">Grenze (Punkte)</span><input class="eingabe" type="number" name="grenze" value="${w0.grenze}" min="1"></label>
+      <label class="foto-wahl" style="margin:-4px 0 12px"><input type="checkbox" name="halb" ${w0.halb ? 'checked' : ''}>Wer genau auf der Grenze landet, wird halbiert und es geht weiter – Schluss erst, wenn jemand darüber kommt (z. B. Cabo)</label>
       <div class="feld"><span class="feld-titel">Wer gewinnt, wenn jemand die Grenze erreicht?</span>${chipsHtml('pb-sieger', [{ w:'tief', t:'Wenigste Punkte' }, { w:'hoch', t:'Meiste Punkte' }], [w0.sieger], { mehrfach:false, pflicht:true })}</div></div>
     <div data-gsc-opt${w0.art === 'gsc' || CF[w0.art] ? '' : ' hidden'}>
       <div class="feld"><span class="feld-titel">Wo wird gespielt?</span>${chipsHtml('gsc-modus', [{ w:'jeder', t:'Jeder auf seinem Handy' }, { w:'eins', t:'Alle auf diesem Gerät' }], ['jeder'], { mehrfach:false, pflicht:true })}
@@ -5368,7 +5398,7 @@ async function punkteblockStart(sp, { nurEintragenAnbieten = false, variante = '
   f.addEventListener('submit', e => {
     e.preventDefault();
     const art = gewaehlteChips($('[data-gruppe="pb-art"]', s))[0] || 'gewinner';
-    const w = wertungNorm({ art, grenze:feldVon(f, 'grenze').value, sieger:gewaehlteChips($('[data-gruppe="pb-sieger"]', s))[0] });
+    const w = wertungNorm({ art, grenze:feldVon(f, 'grenze').value, sieger:gewaehlteChips($('[data-gruppe="pb-sieger"]', s))[0], halb:!!(feldVon(f, 'halb') && feldVon(f, 'halb').checked) });
     const mit = $$('[data-gruppe="pb-mit"] .chip[aria-pressed="true"]', s).map(c => ({ pid:c.dataset.wert, name:c.dataset.name, farbe:c.dataset.farbe }));
     const sx = spezialVon(w), min = sx ? sx.min : art === 'gewinner' ? 1 : 2, max = sx && sx.max ? sx.max : 99;
     if (mit.length < min){ toast(min === 1 ? 'Bitte antippen, wer mitspielt.' : `Bitte mindestens ${min === 2 ? 'zwei' : min === 3 ? 'drei' : min} Mitspieler antippen.`, 'fehler'); return; }
@@ -5418,7 +5448,7 @@ function blockInhaltHtml(){
         <div class="knopfreihe" style="margin-top:8px">${B.runden.length ? '<button class="knopf rahmen" type="button" data-pb="korrigieren">Letzte Runde ändern</button>' : ''}
           ${B.runden.length ? '<button class="knopf zweit" type="button" data-pb="beenden">Spiel beenden</button>' : ''}</div>`}
     ${B.runden.length ? `<div style="margin-top:14px">${klapp('pb-runden', `Runden (${B.runden.length})`, `<div class="pb-tabelle-rahmen"><table class="pb-tabelle"><thead><tr><th></th>${B.mit.map(p => `<th>${esc(p.name)}</th>`).join('')}</tr></thead>
-        <tbody>${B.runden.map((r, i) => `<tr><td>${i + 1}</td>${B.mit.map(p => `<td>${r[p.pid] ?? 0}</td>`).join('')}</tr>`).join('')}</tbody>
+        <tbody>${B.runden.map((r, i) => `<tr><td>${i + 1}</td>${B.mit.map(p => `<td>${r[p.pid] ?? 0}${(r._halb || []).includes(p.pid) ? `<small class="pb-halb" title="genau ${B.w.grenze} – halbiert">½</small>` : ''}</td>`).join('')}</tr>`).join('')}</tbody>
         <tfoot><tr><td>Σ</td>${B.mit.map(p => `<td>${sum[p.pid]}</td>`).join('')}</tr></tfoot></table></div>`, { klasse:'leicht' })}</div>` : ''}`;
 }
 function punkteblockZeigen(){
@@ -5452,7 +5482,15 @@ function punkteblockZeigen(){
       if (felder.some(x => x.value.trim() !== '' && !Number.isFinite(Number(x.value.replace(',', '.'))))){ toast('Bitte nur Zahlen eintragen.', 'fehler'); return; }
       const r = {}; for (const x of felder) r[x.dataset.pid] = Number(x.value.replace(',', '.')) || 0;
       B.runden.push(r);
-      if (B.w.art === 'grenze' && Object.values(blockSummen()).some(v => v >= B.w.grenze)) B.ende = true;
+      if (B.w.art === 'grenze'){
+        const sum = blockSummen();
+        if (B.w.halb){
+          // Wer genau auf der Grenze landet, wird immer halbiert – auch wenn jemand anderes in dieser Runde darüber kommt (dann zählt er mit der Hälfte)
+          const genau = B.mit.filter(p => sum[p.pid] === B.w.grenze);
+          if (genau.length){ r._halb = genau.map(p => p.pid); toast(`🎯 Genau ${B.w.grenze}! ${genau.map(p => p.name).join(' und ')} ${genau.length > 1 ? 'fallen' : 'fällt'} auf ${B.w.grenze / 2} zurück`); }
+          if (Object.values(blockSummen()).some(v => v > B.w.grenze)) B.ende = true;   // jemand ist darüber: Schluss
+        } else if (Object.values(sum).some(v => v >= B.w.grenze)) B.ende = true;
+      }
       blockSpeichern(); zeichnen();
       if (!B.ende){ const erstes = $('.pb-wert', el); if (erstes) erstes.focus(); }
     }
@@ -7649,7 +7687,7 @@ function blockErgebnisSpeichern(){
   const mein = D.haushalte[E.meinHaushalt]; if (!mein || !B) return;
   const erg = blockErgebnis();
   const p = partieNorm({ id:neueId('g'), datum:B.datum, name:B.name, sid:B.sid, shid:B.shid, gewinner:erg.gewinner, mit:B.mit.map(x => x.pid),
-    punkte:erg.punkte, plaetze:erg.plaetze, runden:B.runden.length, wertung:B.w, tid:B.tid || '', kreis:B.kreis || '', erweiterungen:B.erw || [], stand:Date.now() });
+    punkte:erg.punkte, plaetze:erg.plaetze, runden:B.runden.length, wertung:B.w, tid:B.tid || '', kreis:B.kreis || '', erweiterungen:B.erw || [], block:verlaufSchnappschuss(), stand:Date.now() });
   // ein „nur gespielt“-Eintrag desselben Tages ohne Ergebnis wird ersetzt
   const k = nameSchluessel(B.name);
   mein.partien = [...(mein.partien || []).filter(x => !(x.datum === p.datum && nameSchluessel(x.name) === k && !x.gewinner.length && !(x.mit || []).length)), p];
@@ -8170,6 +8208,8 @@ const HILFE = [
     <li>Der Punkteblock bleibt auf dem Gerät erhalten, auch wenn die App zwischendurch zu ist – oben steht dann <b>Punkteblock läuft … Weiter</b>.</li>
     <li><b>📷 Dixit-Karten sortieren:</b> Beim Spiel unter den Erweiterungen <b>Gemischte Karten sortieren</b> (oder im Dixit-Block „📷 sortieren“). Antippen, was gemischt ist, <b>Kamera starten</b>, erst kurz nur den Tisch zeigen, dann eine Karte nach der anderen in den Rahmen legen. Die App sagt die Erweiterung an („Quest 12“) und zählt bis 84. Ist sie unsicher, fragt sie mit zwei Knöpfen nach; doppelt gezeigte Karten erkennt sie („schon gezählt“). Ein Stapel von Hand antippen zählt eine Karte dazu, <b>Rückgängig</b> nimmt die letzte zurück. Spiegelt die Karte, das Handy etwas kippen. Der Zählstand bleibt auf dem Gerät, bis du „wieder bei 0 anfangen“ tippst.</li>
     <li>Damit das geht, braucht die App einmalig die <b>Kartendaten</b>: Dafür werden die Kartenübersichten des Verlags gelesen, und von jeder Karte bleibt nur ein grobes Farbmuster – keine Bilder. Das stößt der Admin im Sortier-Fenster an (dauert ein paar Minuten).</li>
+    <li><b>Cabo – genau 100:</b> Wer nach einer Runde genau auf 100 landet, wird halbiert (50) und es geht weiter – in der Rundentabelle steht dann ½. Schluss ist erst, wenn jemand über 100 kommt – wer in dieser letzten Runde genau 100 hat, wird trotzdem halbiert und geht mit 50 in die Wertung. Bei „Bis zur Grenze“ lässt sich das für jedes Spiel ankreuzen.</li>
+    <li><b>📜 Verlauf:</b> Unter „Gespielt“ hat jede mit Spielblock gespeicherte Partie einen Verlauf zum Aufklappen – alle Runden bzw. das ganze Blatt, so wie es beim Speichern aussah. Gilt für Partien ab Version 2.16.</li>
     <li><b>📡 Live teilen:</b> Beim Start eines Spielblocks ankreuzen (vorgewählt, sobald Spieler aus mehreren Haushalten mitspielen). Dann sehen die anderen im Spielkreis oben in ihrer App „📡 Dixit läuft bei … · Runde 4“ und können mit <b>Ansehen</b> das Blatt mitverfolgen – nur ansehen, eintragen kann weiter nur, wer zählt. Der Stand kommt etwa alle 10 bis 20 Sekunden an. Im laufenden Block lässt es sich aus- und wieder einschalten; nach dem Speichern oder Verwerfen ist es von selbst vorbei. Geht bei allen Blöcken außer denen, bei denen ohnehin jeder auf seinem Handy spielt.</li>
     <li><b>Wer sieht die Ergebnisse?</b> Nur die Haushalte des Spielkreises, in dem gespielt wurde (und der Admin). Die App nimmt den Kreis, zu dem alle Mitspieler gehören – passen mehrere, wählst du ihn im Punkteblock unter „Wer sieht das Ergebnis?“. Sind die Mitspieler in keinem gemeinsamen Kreis, sehen es nur ihre Haushalte.</li>
     <li>Ohne Punkteblock: <b>Nur Gewinner nachtragen</b> mit Datum und Gewinner (mehrere bei einem Team).</li>
@@ -8333,6 +8373,10 @@ function NUR_ADMIN(t){ return { t, admin:true }; }
 function neuSichtbar(n){ return typeof n === 'string' || !n.admin || E.admin; }
 function neuText(n){ return typeof n === 'string' ? n : n.t; }
 const VERSIONEN = [
+  { v:'v2.16', datum:'12.12.2026', neu:[
+    'Gespielt: Partien mit Spielblock haben jetzt einen aufklappbaren „📜 Verlauf“ – alle Runden bzw. das ganze Blatt zum Nachvollziehen (für neu gespeicherte Partien)',
+    'Cabo: Wer genau auf 100 landet, wird halbiert (50) – auch in der letzten Runde. Schluss ist, wenn jemand über 100 kommt. Geht bei „Bis zur Grenze“ auch für andere Spiele'
+  ]},
   { v:'v2.15', datum:'15.11.2026', neu:[
     'Spiel eintragen: „Schon in der App – Angaben und Foto übernehmen“ sucht jetzt in allen Haushalten der App, nicht nur im oben gewählten Spielkreis (Haushalte außerhalb der eigenen Spielkreise erscheinen als „ein anderer Haushalt“)'
   ]},
@@ -10561,6 +10605,13 @@ function sortKlick(e){
     if (o) sortTreffer(o.k, o.j); else { S.frage = null; S.unsicher = -15; sortFrageZeigen(); }
   }
 }
+document.addEventListener('toggle', e => {
+  const d = e.target; if (!d || !d.matches || !d.matches('details[data-verlauf]') || !d.open) return;
+  const el = $('[data-verlauf-inhalt]', d); if (!el || el.dataset.fertig) return;
+  const p = allePartien().find(x => x.id === d.dataset.verlauf); if (!p || !p.block) return;
+  el.innerHTML = verlaufHtml(p.block); el.dataset.fertig = '1';
+  for (const x of $$('details', el)) x.open = true;
+}, true);
 /* Aufruf von überall (Spiel, Spielblock): <button data-sort-start="Spielname" data-sort-keys="grund,quest"> */
 document.addEventListener('click', e => {
   const b = e.target.closest('[data-sort-start]'); if (!b || b.closest('.zuschau')) return;
