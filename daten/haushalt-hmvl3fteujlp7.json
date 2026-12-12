@@ -1176,6 +1176,12 @@
      "pmvl9l3p8z309": 9,
      "pmvlefhlltfpt": 25,
      "pmvlefhlltxh1": 18
+    },
+    {
+     "pmvl9layukjpl": 0,
+     "pmvl9l3p8z309": 0,
+     "pmvlefhlltfpt": -50,
+     "pmvlefhlltxh1": 0
     }
    ],
    "plaetze": [],
@@ -1186,7 +1192,7 @@
    "kreis": "kmvl9jqd69inu",
    "blatt": {},
    "hid": "hmvl3fteujlp7",
-   "stand": 1797107541484
+   "stand": 1797107565098
   }
  },
  "geloescht": {
