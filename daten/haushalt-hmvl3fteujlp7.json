@@ -894,115 +894,6 @@
    "stand": 1792777753340
   }
  ],
- "partien": [
-  {
-   "id": "gmxkzhc9ijf73",
-   "datum": "2026-12-12",
-   "name": "Cabo",
-   "sid": "smvma0zpe7ly8",
-   "shid": "hmvlefhlj93r0",
-   "gewinner": [
-    "pmvl9layukjpl"
-   ],
-   "tid": "",
-   "stand": 1797114346327,
-   "mit": [
-    "pmvl9layukjpl",
-    "pmvl9l3p8z309",
-    "pmvlefhlltfpt",
-    "pmvlefhlltxh1"
-   ],
-   "punkte": {
-    "pmvl9layukjpl": 62,
-    "pmvl9l3p8z309": 72,
-    "pmvlefhlltfpt": 101,
-    "pmvlefhlltxh1": 101
-   },
-   "runden": 5,
-   "wertung": {
-    "art": "grenze",
-    "grenze": 100,
-    "sieger": "tief",
-    "halb": true
-   },
-   "kreis": "kmvl9jqd69inu",
-   "block": {
-    "sid": "smvma0zpe7ly8",
-    "shid": "hmvlefhlj93r0",
-    "name": "Cabo",
-    "w": {
-     "art": "grenze",
-     "grenze": 100,
-     "sieger": "tief",
-     "halb": true
-    },
-    "mit": [
-     {
-      "pid": "pmvl9layukjpl",
-      "name": "Birgit",
-      "farbe": "#2F6FDE"
-     },
-     {
-      "pid": "pmvl9l3p8z309",
-      "name": "Christian",
-      "farbe": "#2F6FDE"
-     },
-     {
-      "pid": "pmvlefhlltfpt",
-      "name": "Petra",
-      "farbe": "#2E9E5B"
-     },
-     {
-      "pid": "pmvlefhlltxh1",
-      "name": "Rolf",
-      "farbe": "#2E9E5B"
-     }
-    ],
-    "runden": [
-     {
-      "pmvl9layukjpl": 25,
-      "pmvl9l3p8z309": 17,
-      "pmvlefhlltfpt": 28,
-      "pmvlefhlltxh1": 12
-     },
-     {
-      "pmvl9layukjpl": 25,
-      "pmvl9l3p8z309": 23,
-      "pmvlefhlltfpt": 23,
-      "pmvlefhlltxh1": 30
-     },
-     {
-      "pmvl9layukjpl": 25,
-      "pmvl9l3p8z309": 1,
-      "pmvlefhlltfpt": 19,
-      "pmvlefhlltxh1": 28
-     },
-     {
-      "pmvl9layukjpl": 25,
-      "pmvl9l3p8z309": 10,
-      "pmvlefhlltfpt": 15,
-      "pmvlefhlltxh1": 16,
-      "_halb": [
-       "pmvl9layukjpl"
-      ]
-     },
-     {
-      "pmvl9layukjpl": 12,
-      "pmvl9l3p8z309": 21,
-      "pmvlefhlltfpt": 16,
-      "pmvlefhlltxh1": 15
-     }
-    ],
-    "plaetze": [],
-    "gewinner": [],
-    "ende": true,
-    "datum": "2026-12-12",
-    "start": 1797114231459,
-    "kreis": "kmvl9jqd69inu",
-    "blatt": {}
-   }
-  }
- ],
  "geraete": [
   {
    "id": "gmvlch98lgubm",
@@ -1205,6 +1096,7 @@
   "smvy7wekhbkm2": 1793561174272,
   "cmw9f9exb6l8f": 1794242324337,
   "cmw9fi6tkgg6r": 1794242326561,
-  "gmxkvnuh81fbp": 1797114419878
+  "gmxkvnuh81fbp": 1797114419878,
+  "gmxkzhc9ijf73": 1797114437906
  }
 }
