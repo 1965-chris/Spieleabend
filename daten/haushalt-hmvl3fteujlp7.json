@@ -896,37 +896,6 @@
  ],
  "partien": [
   {
-   "id": "gmxkvnuh81fbp",
-   "datum": "2026-12-12",
-   "name": "Cabo",
-   "sid": "smvma0zpe7ly8",
-   "shid": "hmvlefhlj93r0",
-   "gewinner": [
-    "pmvlefhlltfpt"
-   ],
-   "tid": "",
-   "stand": 1797107948256,
-   "mit": [
-    "pmvl9layukjpl",
-    "pmvl9l3p8z309",
-    "pmvlefhlltfpt",
-    "pmvlefhlltxh1"
-   ],
-   "punkte": {
-    "pmvl9layukjpl": 97,
-    "pmvl9l3p8z309": 115,
-    "pmvlefhlltfpt": 58,
-    "pmvlefhlltxh1": 81
-   },
-   "runden": 13,
-   "wertung": {
-    "art": "grenze",
-    "grenze": 100,
-    "sieger": "tief"
-   },
-   "kreis": "kmvl9jqd69inu"
-  },
-  {
    "id": "gmxkzhc9ijf73",
    "datum": "2026-12-12",
    "name": "Cabo",
@@ -1041,7 +1010,7 @@
    "app": true,
    "version": "v2.16",
    "erst": 1792864131177,
-   "zuletzt": 1797114309414,
+   "zuletzt": 1797114421988,
    "name": "iPhone 16pro Max / Christian",
    "nameStand": 1792941230430,
    "push": {
@@ -1235,6 +1204,7 @@
   "smvy7sg354mb9": 1793560903666,
   "smvy7wekhbkm2": 1793561174272,
   "cmw9f9exb6l8f": 1794242324337,
-  "cmw9fi6tkgg6r": 1794242326561
+  "cmw9fi6tkgg6r": 1794242326561,
+  "gmxkvnuh81fbp": 1797114419878
  }
 }
