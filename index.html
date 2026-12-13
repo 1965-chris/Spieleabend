@@ -1209,7 +1209,7 @@ details summary{cursor:pointer;color:var(--filz);font-weight:600;font-size:14.5p
    Daten:  daten/haushalt-<id>.json  (eine Datei pro Haushalt)
    Fotos:  bilder/<spiel>-<zeit>.jpg (eine Datei pro Foto)
    ===================================================================== */
-const VERSION = 'v2.17';
+const VERSION = 'v2.18';
 /* Erhöht sich, wenn neue Angaben dazukommen (2 = Mitspieler). Dann holt jedes Gerät einmal alle Dateien neu,
    damit nichts fehlt, was eine ältere App-Version beim Laden weggelassen hat. */
 const DATENSTAND = 2;
@@ -1887,7 +1887,7 @@ function zusammenfuehren(lokal, fern){
   for (const x of A.geraete){
     const y = ge.get(x.id); if (!y){ ge.set(x.id, x); continue; }
     const basis = x.zuletzt >= y.zuletzt ? x : y, nm = x.nameStand >= y.nameStand ? x : y, pe = (x.personenStand || 0) >= (y.personenStand || 0) ? x : y;
-    const neu = { ...basis, erst:Math.min(x.erst || basis.erst, y.erst || basis.erst), name:nm.name, nameStand:nm.nameStand };
+    const neu = { ...basis, app:!!(x.app || y.app), erst:Math.min(x.erst || basis.erst, y.erst || basis.erst), name:nm.name, nameStand:nm.nameStand };
     if (pe.personenStand){ neu.personen = pe.personen || []; neu.personenStand = pe.personenStand; } else { delete neu.personen; delete neu.personenStand; }
     ge.set(x.id, neu);
   }
@@ -8375,6 +8375,9 @@ function NUR_ADMIN(t){ return { t, admin:true }; }
 function neuSichtbar(n){ return typeof n === 'string' || !n.admin || E.admin; }
 function neuText(n){ return typeof n === 'string' ? n : n.t; }
 const VERSIONEN = [
+  { v:'v2.18', datum:'13.12.2026', neu:[
+    { t:'Wer nutzt die App?: Ein Gerät, das die App einmal installiert hat, steht jetzt immer als „App“ – auch wenn es zwischendurch über den Browser hereinkommt (z. B. Android über einen WhatsApp-Link)', admin:true }
+  ]},
   { v:'v2.17', datum:'13.12.2026', neu:[
     'Verlauf jetzt für alle Mitspieler: Nach einem Update liest die App einmal alle Daten frisch ein – so erscheinen neue Angaben wie der „📜 Verlauf“ auch bei Partien, die das Gerät vorher schon abgeholt hatte'
   ]},
@@ -9136,7 +9139,9 @@ function geraetMelden(){
   if (!h || !E.token || S.neuereApp) return;
   geraetKennung();
   const jetzt = Date.now(), m = D.meta[hid] || {}, alt = (h.geraete || []).find(g => g.id === E.geraetId);
-  const art = geraetTyp(), app = istStandalone(), push = pushAn() ? E.push : null;
+  // Einmal als App installiert, bleibt das Gerät „App“ – auch wenn es mal über den Browser hereinkommt (Android: App und Chrome teilen sich die Kennung)
+  if (istStandalone() && !E.warApp){ E.warApp = true; einstSpeichern(); }
+  const art = geraetTyp(), app = istStandalone() || !!E.warApp || !!(alt && alt.app), push = pushAn() ? E.push : null;
   const pushGleich = JSON.stringify((alt && alt.push) || null) === JSON.stringify(push);
   // Unverändert und vor kurzem gemeldet? Dann nichts schreiben. Wird der Haushalt ohnehin hochgeladen, die Zeit gleich mitnehmen.
   if (alt && alt.art === art && alt.app === app && alt.version === VERSION && pushGleich && jetzt - alt.zuletzt < (m.dirty ? 60e3 : MELDEN_ALLE)) return;
@@ -9191,7 +9196,7 @@ function nutzungHtml(){
       <ul class="verlauf" style="margin-top:4px">${g.map(zeile).join('')}</ul></div>`).join('')}
     ${ohne.length ? `<p class="hinweis" style="margin-top:14px"><b>Noch kein Gerät gemeldet:</b> ${esc(ohne.map(h => h.name).join(', '))}<br>
       <span class="text-klein">Entweder wurde die App dort noch nicht geöffnet – oder es läuft noch eine Version vor v1.64.</span></p>` : ''}
-    <p class="block-hinweis">Jedes Gerät meldet sich beim Abgleich, höchstens alle 3 Stunden – die Zeit ist also ungefähr. „Nur im Browser“ heißt: Link geöffnet, aber (noch) nicht zum Home-Bildschirm hinzugefügt. Gespeichert werden nur Gerätetyp, App oder Browser, Version und Zeitpunkt.</p>`;
+    <p class="block-hinweis">Jedes Gerät meldet sich beim Abgleich, höchstens alle 3 Stunden – die Zeit ist also ungefähr. „Nur im Browser“ heißt: Link geöffnet, aber (noch) nicht zum Home-Bildschirm hinzugefügt. Wer einmal installiert hat, steht als „App“ – auch wenn er mal über den Browser hereinkommt. Gespeichert werden nur Gerätetyp, App oder Browser, Version und Zeitpunkt.</p>`;
 }
 function datumKurzTs(ts){ return ts ? new Date(ts).toLocaleDateString('de-DE', { day:'2-digit', month:'2-digit', year:'2-digit' }) : '?'; }
 function geraetSheet(wert){
