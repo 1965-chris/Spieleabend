@@ -1209,7 +1209,7 @@ details summary{cursor:pointer;color:var(--filz);font-weight:600;font-size:14.5p
    Daten:  daten/haushalt-<id>.json  (eine Datei pro Haushalt)
    Fotos:  bilder/<spiel>-<zeit>.jpg (eine Datei pro Foto)
    ===================================================================== */
-const VERSION = 'v2.16';
+const VERSION = 'v2.17';
 /* Erhöht sich, wenn neue Angaben dazukommen (2 = Mitspieler). Dann holt jedes Gerät einmal alle Dateien neu,
    damit nichts fehlt, was eine ältere App-Version beim Laden weggelassen hat. */
 const DATENSTAND = 2;
@@ -1334,9 +1334,11 @@ function datenVorbereiten(){
   D.verwaltung = verwaltungNorm(D.verwaltung); if (!D.metaV) D.metaV = {};
   if (!D.termine) D.termine = {}; if (!D.metaT) D.metaT = {};
   if (!D.runden) D.runden = {}; if (!D.metaR) D.metaR = {};
-  if ((D.datenstand || 1) < DATENSTAND){
+  // Nach einem App-Update alles einmal frisch einlesen: Daten, die eine ältere Version abgeholt hat, können neue Angaben
+  // (z. B. den Verlauf einer Partie) beim Einlesen weggelassen haben – ohne neues Einlesen blieben sie bis zur nächsten Änderung der Datei unsichtbar.
+  if ((D.datenstand || 1) < DATENSTAND || D.appVersion !== VERSION){
     for (const m of Object.values(D.meta)) m.sha = null;
-    D.metaV.sha = null; D.datenstand = DATENSTAND;
+    D.metaV.sha = null; D.datenstand = DATENSTAND; D.appVersion = VERSION;
     for (const m of Object.values(D.metaT)) m.sha = null;
     for (const m of Object.values(D.metaR)) m.sha = null;
   }
@@ -8209,7 +8211,7 @@ const HILFE = [
     <li><b>📷 Dixit-Karten sortieren:</b> Beim Spiel unter den Erweiterungen <b>Gemischte Karten sortieren</b> (oder im Dixit-Block „📷 sortieren“). Antippen, was gemischt ist, <b>Kamera starten</b>, erst kurz nur den Tisch zeigen, dann eine Karte nach der anderen in den Rahmen legen. Die App sagt die Erweiterung an („Quest 12“) und zählt bis 84. Ist sie unsicher, fragt sie mit zwei Knöpfen nach; doppelt gezeigte Karten erkennt sie („schon gezählt“). Ein Stapel von Hand antippen zählt eine Karte dazu, <b>Rückgängig</b> nimmt die letzte zurück. Spiegelt die Karte, das Handy etwas kippen. Der Zählstand bleibt auf dem Gerät, bis du „wieder bei 0 anfangen“ tippst.</li>
     <li>Damit das geht, braucht die App einmalig die <b>Kartendaten</b>: Dafür werden die Kartenübersichten des Verlags gelesen, und von jeder Karte bleibt nur ein grobes Farbmuster – keine Bilder. Das stößt der Admin im Sortier-Fenster an (dauert ein paar Minuten).</li>
     <li><b>Cabo – genau 100:</b> Wer nach einer Runde genau auf 100 landet, wird halbiert (50) und es geht weiter – in der Rundentabelle steht dann ½. Schluss ist erst, wenn jemand über 100 kommt – wer in dieser letzten Runde genau 100 hat, wird trotzdem halbiert und geht mit 50 in die Wertung. Bei „Bis zur Grenze“ lässt sich das für jedes Spiel ankreuzen.</li>
-    <li><b>📜 Verlauf:</b> Unter „Gespielt“ hat jede mit Spielblock gespeicherte Partie einen Verlauf zum Aufklappen – alle Runden bzw. das ganze Blatt, so wie es beim Speichern aussah. Gilt für Partien ab Version 2.16.</li>
+    <li><b>📜 Verlauf:</b> Unter „Gespielt“ hat jede mit Spielblock gespeicherte Partie einen Verlauf zum Aufklappen – alle Runden bzw. das ganze Blatt, so wie es beim Speichern aussah – für alle Mitspieler sichtbar, nicht nur für den, der geschrieben hat. Gilt für Partien ab Version 2.16.</li>
     <li><b>📡 Live teilen:</b> Beim Start eines Spielblocks ankreuzen (vorgewählt, sobald Spieler aus mehreren Haushalten mitspielen). Dann sehen die anderen im Spielkreis oben in ihrer App „📡 Dixit läuft bei … · Runde 4“ und können mit <b>Ansehen</b> das Blatt mitverfolgen – nur ansehen, eintragen kann weiter nur, wer zählt. Der Stand kommt etwa alle 10 bis 20 Sekunden an. Im laufenden Block lässt es sich aus- und wieder einschalten; nach dem Speichern oder Verwerfen ist es von selbst vorbei. Geht bei allen Blöcken außer denen, bei denen ohnehin jeder auf seinem Handy spielt.</li>
     <li><b>Wer sieht die Ergebnisse?</b> Nur die Haushalte des Spielkreises, in dem gespielt wurde (und der Admin). Die App nimmt den Kreis, zu dem alle Mitspieler gehören – passen mehrere, wählst du ihn im Punkteblock unter „Wer sieht das Ergebnis?“. Sind die Mitspieler in keinem gemeinsamen Kreis, sehen es nur ihre Haushalte.</li>
     <li>Ohne Punkteblock: <b>Nur Gewinner nachtragen</b> mit Datum und Gewinner (mehrere bei einem Team).</li>
@@ -8373,6 +8375,9 @@ function NUR_ADMIN(t){ return { t, admin:true }; }
 function neuSichtbar(n){ return typeof n === 'string' || !n.admin || E.admin; }
 function neuText(n){ return typeof n === 'string' ? n : n.t; }
 const VERSIONEN = [
+  { v:'v2.17', datum:'13.12.2026', neu:[
+    'Verlauf jetzt für alle Mitspieler: Nach einem Update liest die App einmal alle Daten frisch ein – so erscheinen neue Angaben wie der „📜 Verlauf“ auch bei Partien, die das Gerät vorher schon abgeholt hatte'
+  ]},
   { v:'v2.16', datum:'12.12.2026', neu:[
     'Gespielt: Partien mit Spielblock haben jetzt einen aufklappbaren „📜 Verlauf“ – alle Runden bzw. das ganze Blatt zum Nachvollziehen (für neu gespeicherte Partien)',
     'Cabo: Wer genau auf 100 landet, wird halbiert (50) – auch in der letzten Runde. Schluss ist, wenn jemand über 100 kommt. Geht bei „Bis zur Grenze“ auch für andere Spiele'
