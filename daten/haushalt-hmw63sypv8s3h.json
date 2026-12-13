@@ -42,16 +42,6 @@
  ],
  "geraete": [
   {
-   "id": "gmwgtzm2s2foq",
-   "art": "iPhone",
-   "app": false,
-   "version": "v2.14",
-   "erst": 1794686480691,
-   "zuletzt": 1794686480691,
-   "name": "Nele",
-   "nameStand": 1794689668358
-  },
-  {
    "id": "gmwhns3v4g0sb",
    "art": "iPhone",
    "app": false,
@@ -91,6 +81,7 @@
  ],
  "eingeladenAm": 1794686424626,
  "geloescht": {
-  "gmwhnw5v75uwo": 1794848886014
+  "gmwhnw5v75uwo": 1794848886014,
+  "gmwgtzm2s2foq": 1797161360888
  }
 }
