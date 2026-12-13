@@ -894,6 +894,160 @@
    "stand": 1792777753340
   }
  ],
+ "partien": [
+  {
+   "id": "gmxl37808cis3",
+   "datum": "2026-12-12",
+   "name": "Cabo",
+   "sid": "smvma0zpe7ly8",
+   "shid": "hmvlefhlj93r0",
+   "gewinner": [
+    "pmvl9l3p8z309"
+   ],
+   "tid": "",
+   "stand": 1797120592713,
+   "mit": [
+    "pmvl9layukjpl",
+    "pmvl9l3p8z309",
+    "pmvlefhlltfpt",
+    "pmvlefhlltxh1"
+   ],
+   "punkte": {
+    "pmvl9layukjpl": 102,
+    "pmvl9l3p8z309": 60,
+    "pmvlefhlltfpt": 87,
+    "pmvlefhlltxh1": 70
+   },
+   "runden": 13,
+   "wertung": {
+    "art": "grenze",
+    "grenze": 100,
+    "sieger": "tief",
+    "halb": true
+   },
+   "kreis": "kmvl9jqd69inu",
+   "block": {
+    "sid": "smvma0zpe7ly8",
+    "shid": "hmvlefhlj93r0",
+    "name": "Cabo",
+    "w": {
+     "art": "grenze",
+     "grenze": 100,
+     "sieger": "tief",
+     "halb": true
+    },
+    "mit": [
+     {
+      "pid": "pmvl9layukjpl",
+      "name": "Birgit",
+      "farbe": "#2F6FDE"
+     },
+     {
+      "pid": "pmvl9l3p8z309",
+      "name": "Christian",
+      "farbe": "#2F6FDE"
+     },
+     {
+      "pid": "pmvlefhlltfpt",
+      "name": "Petra",
+      "farbe": "#2E9E5B"
+     },
+     {
+      "pid": "pmvlefhlltxh1",
+      "name": "Rolf",
+      "farbe": "#2E9E5B"
+     }
+    ],
+    "runden": [
+     {
+      "pmvl9layukjpl": 8,
+      "pmvl9l3p8z309": 0,
+      "pmvlefhlltfpt": 28,
+      "pmvlefhlltxh1": 8
+     },
+     {
+      "pmvl9layukjpl": 4,
+      "pmvl9l3p8z309": 3,
+      "pmvlefhlltfpt": 4,
+      "pmvlefhlltxh1": 0
+     },
+     {
+      "pmvl9layukjpl": 14,
+      "pmvl9l3p8z309": 9,
+      "pmvlefhlltfpt": 0,
+      "pmvlefhlltxh1": 7
+     },
+     {
+      "pmvl9layukjpl": 8,
+      "pmvl9l3p8z309": 8,
+      "pmvlefhlltfpt": 8,
+      "pmvlefhlltxh1": 0
+     },
+     {
+      "pmvl9layukjpl": 5,
+      "pmvl9l3p8z309": 4,
+      "pmvlefhlltfpt": 3,
+      "pmvlefhlltxh1": 0
+     },
+     {
+      "pmvl9layukjpl": 5,
+      "pmvl9l3p8z309": 11,
+      "pmvlefhlltfpt": 0,
+      "pmvlefhlltxh1": 11
+     },
+     {
+      "pmvl9layukjpl": 8,
+      "pmvl9l3p8z309": 6,
+      "pmvlefhlltfpt": 1,
+      "pmvlefhlltxh1": 6
+     },
+     {
+      "pmvl9layukjpl": 17,
+      "pmvl9l3p8z309": 13,
+      "pmvlefhlltfpt": 6,
+      "pmvlefhlltxh1": 0
+     },
+     {
+      "pmvl9layukjpl": 7,
+      "pmvl9l3p8z309": 0,
+      "pmvlefhlltfpt": 12,
+      "pmvlefhlltxh1": 8
+     },
+     {
+      "pmvl9layukjpl": 5,
+      "pmvl9l3p8z309": 0,
+      "pmvlefhlltfpt": 12,
+      "pmvlefhlltxh1": 6
+     },
+     {
+      "pmvl9layukjpl": 2,
+      "pmvl9l3p8z309": 0,
+      "pmvlefhlltfpt": 6,
+      "pmvlefhlltxh1": 9
+     },
+     {
+      "pmvl9layukjpl": 12,
+      "pmvl9l3p8z309": 0,
+      "pmvlefhlltfpt": 7,
+      "pmvlefhlltxh1": 5
+     },
+     {
+      "pmvl9layukjpl": 7,
+      "pmvl9l3p8z309": 6,
+      "pmvlefhlltfpt": 0,
+      "pmvlefhlltxh1": 10
+     }
+    ],
+    "plaetze": [],
+    "gewinner": [],
+    "ende": true,
+    "datum": "2026-12-12",
+    "start": 1797114851650,
+    "kreis": "kmvl9jqd69inu",
+    "blatt": {}
+   }
+  }
+ ],
  "geraete": [
   {
    "id": "gmvlch98lgubm",
@@ -901,7 +1055,7 @@
    "app": true,
    "version": "v2.16",
    "erst": 1792864131177,
-   "zuletzt": 1797120172594,
+   "zuletzt": 1797120592787,
    "name": "iPhone 16pro Max / Christian",
    "nameStand": 1792941230430,
    "push": {
@@ -1080,120 +1234,8 @@
  ],
  "live": {
   "gmvlch98lgubm": {
-   "sid": "smvma0zpe7ly8",
-   "shid": "hmvlefhlj93r0",
-   "name": "Cabo",
-   "w": {
-    "art": "grenze",
-    "grenze": 100,
-    "sieger": "tief",
-    "halb": true
-   },
-   "mit": [
-    {
-     "pid": "pmvl9layukjpl",
-     "name": "Birgit",
-     "farbe": "#2F6FDE"
-    },
-    {
-     "pid": "pmvl9l3p8z309",
-     "name": "Christian",
-     "farbe": "#2F6FDE"
-    },
-    {
-     "pid": "pmvlefhlltfpt",
-     "name": "Petra",
-     "farbe": "#2E9E5B"
-    },
-    {
-     "pid": "pmvlefhlltxh1",
-     "name": "Rolf",
-     "farbe": "#2E9E5B"
-    }
-   ],
-   "runden": [
-    {
-     "pmvl9layukjpl": 8,
-     "pmvl9l3p8z309": 0,
-     "pmvlefhlltfpt": 28,
-     "pmvlefhlltxh1": 8
-    },
-    {
-     "pmvl9layukjpl": 4,
-     "pmvl9l3p8z309": 3,
-     "pmvlefhlltfpt": 4,
-     "pmvlefhlltxh1": 0
-    },
-    {
-     "pmvl9layukjpl": 14,
-     "pmvl9l3p8z309": 9,
-     "pmvlefhlltfpt": 0,
-     "pmvlefhlltxh1": 7
-    },
-    {
-     "pmvl9layukjpl": 8,
-     "pmvl9l3p8z309": 8,
-     "pmvlefhlltfpt": 8,
-     "pmvlefhlltxh1": 0
-    },
-    {
-     "pmvl9layukjpl": 5,
-     "pmvl9l3p8z309": 4,
-     "pmvlefhlltfpt": 3,
-     "pmvlefhlltxh1": 0
-    },
-    {
-     "pmvl9layukjpl": 5,
-     "pmvl9l3p8z309": 11,
-     "pmvlefhlltfpt": 0,
-     "pmvlefhlltxh1": 11
-    },
-    {
-     "pmvl9layukjpl": 8,
-     "pmvl9l3p8z309": 6,
-     "pmvlefhlltfpt": 1,
-     "pmvlefhlltxh1": 6
-    },
-    {
-     "pmvl9layukjpl": 17,
-     "pmvl9l3p8z309": 13,
-     "pmvlefhlltfpt": 6,
-     "pmvlefhlltxh1": 0
-    },
-    {
-     "pmvl9layukjpl": 7,
-     "pmvl9l3p8z309": 0,
-     "pmvlefhlltfpt": 12,
-     "pmvlefhlltxh1": 8
-    },
-    {
-     "pmvl9layukjpl": 5,
-     "pmvl9l3p8z309": 0,
-     "pmvlefhlltfpt": 12,
-     "pmvlefhlltxh1": 6
-    },
-    {
-     "pmvl9layukjpl": 2,
-     "pmvl9l3p8z309": 0,
-     "pmvlefhlltfpt": 6,
-     "pmvlefhlltxh1": 9
-    },
-    {
-     "pmvl9layukjpl": 12,
-     "pmvl9l3p8z309": 0,
-     "pmvlefhlltfpt": 7,
-     "pmvlefhlltxh1": 5
-    }
-   ],
-   "plaetze": [],
-   "gewinner": [],
-   "ende": false,
-   "datum": "2026-12-12",
-   "start": 1797114851650,
-   "kreis": "kmvl9jqd69inu",
-   "blatt": {},
-   "hid": "hmvl3fteujlp7",
-   "stand": 1797120170543
+   "aus": true,
+   "stand": 1797120592714
   }
  },
  "geloescht": {
