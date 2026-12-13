@@ -402,6 +402,12 @@ a.knopf{text-decoration:none}
 .nachricht-fuss{font-size:12.5px;color:var(--leise);display:flex;align-items:center;gap:6px}
 .nachricht-zeile.neu .nachricht-fuss{color:var(--filz);font-weight:700}
 .neu-punkt{width:8px;height:8px;border-radius:50%;background:var(--rot);flex:none}
+.aktiv-tag{font-weight:700;font-size:.85rem;margin:12px 0 4px;color:var(--leise)}
+.aktiv-liste{list-style:none;margin:0;padding:0}
+.aktiv-liste li{display:flex;align-items:flex-start;gap:8px;padding:6px 0;border-bottom:1px solid var(--linie)}
+.aktiv-liste li .neu-punkt{margin-top:7px}
+.aktiv-ic{flex:none;width:1.4em;text-align:center}
+.aktiv-text{flex:1;min-width:0;overflow-wrap:anywhere}
 .nachricht-meta{display:flex;align-items:center;gap:7px;margin:-4px 0 4px;flex-wrap:wrap}
 .nachricht-betrifft{display:flex;flex-wrap:wrap;gap:6px 12px;font-size:14px;margin:0 0 12px}
 .nachricht-betrifft span{display:inline-flex;align-items:center;gap:4px}
@@ -1209,7 +1215,7 @@ details summary{cursor:pointer;color:var(--filz);font-weight:600;font-size:14.5p
    Daten:  daten/haushalt-<id>.json  (eine Datei pro Haushalt)
    Fotos:  bilder/<spiel>-<zeit>.jpg (eine Datei pro Foto)
    ===================================================================== */
-const VERSION = 'v2.18';
+const VERSION = 'v2.19';
 /* Erhöht sich, wenn neue Angaben dazukommen (2 = Mitspieler). Dann holt jedes Gerät einmal alle Dateien neu,
    damit nichts fehlt, was eine ältere App-Version beim Laden weggelassen hat. */
 const DATENSTAND = 2;
@@ -1409,12 +1415,32 @@ const SPIEL_FELDER = new Set(['id','name','varianten','anleitungen','bild','spie
 const SPIELER_FELDER = new Set(['id','name','stand']);
 const HH_FELDER = new Set(['format','app','id','name','farbe','stand','spiele','spieler','anfragen','partien','geraete','nachrichten','chat','live','geloescht','eingeladenAm']);
 /* Geräte melden sich in der Datei ihres Haushalts: Gerätetyp, App oder Browser, App-Version, wann zuletzt online */
-const GERAET_FELDER = new Set(['id','art','app','version','erst','zuletzt','name','nameStand','push','personen','personenStand']);
+const GERAET_FELDER = new Set(['id','art','app','version','erst','zuletzt','name','nameStand','push','personen','personenStand','gesehen','update']);
+// Für den Admin: welche Spiele ein Gerät geöffnet hat (die letzten 30 Tage) – wird mit der Gerätemeldung hochgeladen
+const LS_GESEHEN = 'spieleabend.gesehen', GESEHEN_TAGE = 30, GESEHEN_MAX = 80, GESEHEN_MELDEN = 30 * 60e3;
+function gesehenNorm(a){
+  const grenze = Date.now() - GESEHEN_TAGE * 864e5, l = [], schon = new Set();
+  for (const x of (Array.isArray(a) ? a : [])){
+    if (!x || !x.s || !(zahl(x.z) > grenze)) continue;
+    const k = x.s + '|' + zahl(x.z); if (schon.has(k)) continue; schon.add(k);
+    l.push({ s:String(x.s).slice(0, 40), h:String(x.h || '').slice(0, 40), n:String(x.n || '').slice(0, 60), z:zahl(x.z) });
+  }
+  return l.sort((a, b) => a.z - b.z).slice(-GESEHEN_MAX);
+}
+function gesehenMerken(sp){
+  if (!sp || E.admin) return;                                   // der Admin beobachtet sich nicht selbst
+  const l = gesehenNorm(lesen(LS_GESEHEN, [])), letzt = [...l].reverse().find(x => x.s === sp.id);
+  if (letzt && Date.now() - letzt.z < 30 * 60e3) return;        // dasselbe Spiel innerhalb einer halben Stunde zählt einmal
+  l.push({ s:sp.id, h:sp.hid || '', n:sp.name, z:Date.now() });
+  schreiben(LS_GESEHEN, gesehenNorm(l));
+}
 const GERAET_ARTEN = ['iPhone','iPad','Android','Mac','Windows-PC','Computer'];
 function geraetNorm(g){
   return { ...unbekannte(g, GERAET_FELDER), id:String(g.id), art:GERAET_ARTEN.includes(g.art) ? g.art : 'Computer', app:!!g.app,
     version:String(g.version || '').slice(0, 12), erst:zahl(g.erst) || 0, zuletzt:zahl(g.zuletzt) || 0,
     name:String(g.name || '').trim().slice(0, 40), nameStand:zahl(g.nameStand) || 0, ...(pushAboNorm(g.push) ? { push:pushAboNorm(g.push) } : {}),
+    ...(gesehenNorm(g.gesehen).length ? { gesehen:gesehenNorm(g.gesehen) } : {}),
+    ...(g.update && g.update.v ? { update:{ v:String(g.update.v).slice(0, 12), z:zahl(g.update.z) || 0 } } : {}),
     // Wem gehört das Gerät? (für Chat-Nachrichten an einzelne Personen) – vom Gerät selbst oder vom Admin festgelegt
     ...(Array.isArray(g.personen) && g.personen.length ? { personen:[...new Set(g.personen.map(String))].slice(0, 12), personenStand:zahl(g.personenStand) || 0 } : zahl(g.personenStand) ? { personen:[], personenStand:zahl(g.personenStand) } : {}) };
 }
@@ -2852,6 +2878,7 @@ function empfehlungDetail(e){
 }
 function spielDetail(id){
   const sp = spielFinden(id); if (!sp) return;
+  try{ gesehenMerken(sp); }catch(e){}
   const h = D.haushalte[sp.hid], farbe = farbeVon(sp.hid);
   const kopien = alleSpiele().filter(x => x.id !== sp.id && nameSchluessel(x.name) === nameSchluessel(sp.name));
   const s = sheet(`<div class="sheet-kopf"><span></span><button class="knopf-rund" type="button" data-zu aria-label="Schließen">${ic('x')}</button></div>
@@ -8112,6 +8139,8 @@ function renderEinstellungen(){
 
     ${pushEingerichtet() || E.admin ? klapp('e-mitteilungen', 'Mitteilungen', `<div id="mitteilungen">${pushHtml()}</div>`, { klein:esc(pushKlein()), kleinId:'e-mitteilungen-klein', zwingend:pushZustand() === 'neu' }) : ''}
 
+    ${E.admin ? klapp('e-aktiv', 'Was ist los?', `<div id="aktiv">${aktivHtml()}</div>`, { klein:aktivKlein(), kleinId:'e-aktiv-klein' }) : ''}
+
     ${E.admin ? klapp('e-nutzung', 'Wer nutzt die App?', `<div id="nutzung">${nutzungHtml()}</div>`, { klein:`${nutzungZahl()} Gerät${nutzungZahl() === 1 ? '' : 'e'}` }) : ''}
 
     ${adminBereichSichtbar() ? klapp('e-admin', 'Spielkreise & Admin', `<div id="verwaltung">${verwaltungHtml()}</div>`,
@@ -8147,6 +8176,7 @@ function renderEinstellungen(){
   const imp = $('#e-import'); if (imp) imp.addEventListener('click', () => $('#e-import-datei').click());
   $('#e-import-datei').addEventListener('change', async e => { const f = e.target.files[0]; e.target.value = ''; if (f) await sicherungEinspielen(f); });
   $('#e-neu').addEventListener('click', allesNeuLaden);
+  aktivVerdrahten();
   const nu = $('#nutzung'); if (nu) nu.addEventListener('click', e => { const b = e.target.closest('[data-geraet]'); if (b) geraetSheet(b.dataset.geraet); });
   const mt = $('#mitteilungen'); if (mt) mt.addEventListener('click', e => { const b = e.target.closest('[data-push]'); if (b) pushAktion(b.dataset.push); });
   if (pushEingerichtet() && Date.now() - pushStandZeit > 60000) pushStandLaden().then(renderPushTeile);
@@ -8277,6 +8307,7 @@ const HILFE = [
     <li>Ein Haushalt in keinem Kreis sieht nur die eigenen Spiele.</li>
     <li>Der Admin sieht alles und kann sich mit seiner PIN auf weiteren Geräten anmelden.</li>
     <li>Unter <b>Admin-Geräte</b> sieht der Admin, wo er angemeldet ist, und kann andere Geräte aus der Ferne abmelden.</li>
+    <li data-nur-admin><b>Was ist los?</b> (Einstellungen, nur Admin): alles der letzten 30 Tage auf einen Blick – neue und geänderte Spiele, Partien, Termine und Abstimmungen, neue Geräte und Updates und welche Spiele sich wer angeschaut hat. Oben nach Art filtern; rote Punkte = neu seit deinem letzten Blick.</li>
     <li>Auf Geräten ohne Admin ist dieser Bereich ausgeblendet.</li>
     <li><b>Funktionen</b>: In jedem Spielkreis schaltet der Admin einzelne Funktionen ein oder aus – z. B. Termine, Würfeln, Verleihen. Ein Haushalt in mehreren Spielkreisen bekommt eine Funktion, sobald sie in einem davon an ist. Für Haushalte ohne Spielkreis gilt „Funktionen ohne Spielkreis“. Auf Admin-Geräten ist immer alles an.</li>
     <li><b>Nur eigene Spiele zeigen</b>: Ist das bei einem Spielkreis angehakt (z. B. „Mättigopoly“), sieht man in diesem Kreis nur die Spiele, die beim Eintragen auf genau diesen Kreis beschränkt wurden – die übrigen Spiele der beteiligten Haushalte bleiben dort ausgeblendet. Wer den Kreis oben bei „Spielkreis: …“ wechselt, sieht wieder alles Andere.</li></ul>
@@ -8375,6 +8406,9 @@ function NUR_ADMIN(t){ return { t, admin:true }; }
 function neuSichtbar(n){ return typeof n === 'string' || !n.admin || E.admin; }
 function neuText(n){ return typeof n === 'string' ? n : n.t; }
 const VERSIONEN = [
+  { v:'v2.19', datum:'13.12.2026', neu:[
+    { t:'Neu für den Admin: „Was ist los?“ unter Einstellungen – neue und geänderte Spiele, gespielte Partien, Termine und Abstimmungen, neue Geräte und Updates sowie welche Spiele sich wer angeschaut hat (30 Tage, mit Filter und „neu“-Punkten)', admin:true }
+  ]},
   { v:'v2.18', datum:'13.12.2026', neu:[
     { t:'Wer nutzt die App?: Ein Gerät, das die App einmal installiert hat, steht jetzt immer als „App“ – auch wenn es zwischendurch über den Browser hereinkommt (z. B. Android über einen WhatsApp-Link)', admin:true }
   ]},
@@ -9143,11 +9177,17 @@ function geraetMelden(){
   if (istStandalone() && !E.warApp){ E.warApp = true; einstSpeichern(); }
   const art = geraetTyp(), app = istStandalone() || !!E.warApp || !!(alt && alt.app), push = pushAn() ? E.push : null;
   const pushGleich = JSON.stringify((alt && alt.push) || null) === JSON.stringify(push);
+  const gesehen = gesehenNorm([...((alt && alt.gesehen) || []), ...(E.admin ? [] : lesen(LS_GESEHEN, []))]);
+  const gesehenGleich = JSON.stringify(gesehenNorm(alt && alt.gesehen)) === JSON.stringify(gesehen);
   // Unverändert und vor kurzem gemeldet? Dann nichts schreiben. Wird der Haushalt ohnehin hochgeladen, die Zeit gleich mitnehmen.
-  if (alt && alt.art === art && alt.app === app && alt.version === VERSION && pushGleich && jetzt - alt.zuletzt < (m.dirty ? 60e3 : MELDEN_ALLE)) return;
+  // Neu angeschaute Spiele: spätestens nach einer halben Stunde melden.
+  const frist = m.dirty ? 60e3 : gesehenGleich ? MELDEN_ALLE : GESEHEN_MELDEN;
+  if (alt && alt.art === art && alt.app === app && alt.version === VERSION && pushGleich && jetzt - alt.zuletzt < frist) return;
   const neu = { ...(alt || {}), id:E.geraetId, art, app, version:VERSION, erst:alt && alt.erst ? alt.erst : jetzt, zuletzt:jetzt,
     name:alt ? alt.name : '', nameStand:alt ? alt.nameStand : 0 };
   if (push) neu.push = push; else delete neu.push;
+  if (gesehen.length) neu.gesehen = gesehen; else delete neu.gesehen;
+  if (alt && alt.version && alt.version !== VERSION) neu.update = { v:alt.version, z:jetzt };
   h.geraete = [...(h.geraete || []).filter(g => g.id !== E.geraetId), neu].sort(geraeteSort);
   if (m.dirty) speichern(); else markiere(hid, 'Gerät meldet sich');
 }
@@ -9196,9 +9236,113 @@ function nutzungHtml(){
       <ul class="verlauf" style="margin-top:4px">${g.map(zeile).join('')}</ul></div>`).join('')}
     ${ohne.length ? `<p class="hinweis" style="margin-top:14px"><b>Noch kein Gerät gemeldet:</b> ${esc(ohne.map(h => h.name).join(', '))}<br>
       <span class="text-klein">Entweder wurde die App dort noch nicht geöffnet – oder es läuft noch eine Version vor v1.64.</span></p>` : ''}
-    <p class="block-hinweis">Jedes Gerät meldet sich beim Abgleich, höchstens alle 3 Stunden – die Zeit ist also ungefähr. „Nur im Browser“ heißt: Link geöffnet, aber (noch) nicht zum Home-Bildschirm hinzugefügt. Wer einmal installiert hat, steht als „App“ – auch wenn er mal über den Browser hereinkommt. Gespeichert werden nur Gerätetyp, App oder Browser, Version und Zeitpunkt.</p>`;
+    <p class="block-hinweis">Jedes Gerät meldet sich beim Abgleich, höchstens alle 3 Stunden – die Zeit ist also ungefähr. „Nur im Browser“ heißt: Link geöffnet, aber (noch) nicht zum Home-Bildschirm hinzugefügt. Wer einmal installiert hat, steht als „App“ – auch wenn er mal über den Browser hereinkommt. Gespeichert werden Gerätetyp, App oder Browser, Version, Zeitpunkt und – für „Was ist los?“ – welche Spiele in den letzten 30 Tagen angeschaut wurden.</p>`;
 }
 function datumKurzTs(ts){ return ts ? new Date(ts).toLocaleDateString('de-DE', { day:'2-digit', month:'2-digit', year:'2-digit' }) : '?'; }
+
+/* ---------- Admin: „Was ist los?“ – was in den letzten 30 Tagen passiert ist (nur auf Admin-Geräten) ---------- */
+const AKTIV = { art:'alle', max:60, ohneEigene:false, neuAb:0 };
+const AKTIV_ARTEN = [['alle', 'Alles'], ['spiele', 'Spiele'], ['gesehen', 'Angeschaut'], ['partien', 'Partien'], ['termine', 'Termine'], ['geraete', 'Geräte']];
+function hidVonPid(pid){ for (const h of Object.values(D.haushalte)) if ((h.spieler || []).some(p => p.id === pid)) return h.id; return ''; }
+function geraetWer(g){
+  const personen = (g.personen || []).map(spielerName).filter(n => n && n !== '?');
+  return g.name || (personen.length ? personen.join(' & ') : `${g.art} ohne Namen`);
+}
+function terminKurz(t){
+  const o = (t.optionen || []).find(x => x.id === t.festgelegt) || (t.optionen || [])[0];
+  return `${t.titel}${o ? ` am ${o.zeit.slice(8, 10)}.${o.zeit.slice(5, 7)}.` : ''}`;
+}
+function aktivitaeten(){
+  const grenze = Date.now() - GESEHEN_TAGE * 864e5, l = [];
+  for (const h of Object.values(D.haushalte)){
+    for (const sp of h.spiele || []){
+      if (sp.erstellt > grenze) l.push({ art:'spiele', z:sp.erstellt, hid:h.id, ic:'🆕', text:`hat <b>${esc(sp.name)}</b> eingetragen` });
+      if (sp.geaendert > grenze && sp.geaendert - (sp.erstellt || 0) > 15 * 60e3) l.push({ art:'spiele', z:sp.geaendert, hid:h.id, ic:'✏️', text:`hat <b>${esc(sp.name)}</b> geändert` });
+    }
+    for (const pa of h.partien || []) if (pa.stand > grenze){
+      const sieger = (pa.gewinner || []).map(spielerName).filter(n => n !== '?');
+      l.push({ art:'partien', z:pa.stand, hid:h.id, ic:'🎲', text:`hat <b>${esc(pa.name)}</b> gespielt${sieger.length ? ` – gewonnen: ${esc(sieger.join(', '))}` : ''}` });
+    }
+  }
+  // Geräte: je Gerät die neueste Meldung; angeschaute Spiele aus allen Meldungen desselben Geräts (Haushalt gewechselt)
+  const gesehenAlle = new Map();
+  for (const h of Object.values(D.haushalte)) for (const g of h.geraete || []) if ((g.gesehen || []).length) gesehenAlle.set(g.id, [...(gesehenAlle.get(g.id) || []), ...g.gesehen]);
+  for (const { g, h } of geraeteUebersicht()){
+    if (g.id === E.geraetId) continue;
+    const wer = `<b>${esc(geraetWer(g))}</b>`;
+    if (g.erst > grenze) l.push({ art:'geraete', z:g.erst, hid:h.id, ic:'📱', text:`neues Gerät: ${wer} (${esc(g.art)}, ${g.app ? 'als App' : 'im Browser'})` });
+    if (g.update && g.update.z > grenze) l.push({ art:'geraete', z:g.update.z, hid:h.id, ic:'⬆️', text:`${wer} hat aktualisiert: ${esc(g.update.v)} → ${esc(g.version)}` });
+    const tage = new Map();
+    for (const x of gesehenNorm(gesehenAlle.get(g.id))){
+      const k = new Date(x.z).toDateString(), t = tage.get(k) || { z:0, namen:[] };
+      const sp = spielFinden(x.s), n = sp ? sp.name : (x.n || 'ein gelöschtes Spiel');
+      t.z = Math.max(t.z, x.z); if (!t.namen.includes(n)) t.namen.push(n); tage.set(k, t);
+    }
+    for (const t of tage.values()) l.push({ art:'gesehen', z:t.z, hid:h.id, ic:'👀', text:`${wer} hat sich angeschaut: ${t.namen.map(n => `<b>${esc(n)}</b>`).join(', ')}` });
+  }
+  for (const t of Object.values(D.termine || {})){
+    if (!t || !t.id) continue;
+    const titel = `<b>${esc(terminKurz(t))}</b>`;
+    if (t.erstellt > grenze) l.push({ art:'termine', z:t.erstellt, hid:t.erstelltVon, ic:'📅', text:`hat ${titel} angelegt` });
+    if (t.festgelegt && t.festStand > grenze) l.push({ art:'termine', z:t.festStand, hid:t.gastgeber || t.erstelltVon, ic:'📌', text:`${titel} ist festgelegt` });
+    const pers = new Map();
+    for (const [k, v] of Object.entries(t.stimmen || {})){
+      const pid = k.split('|')[1]; if (!pid || !v || !v.a || !(v.stand > grenze)) continue;
+      const x = pers.get(pid) || { z:0, a:{} }; x.z = Math.max(x.z, v.stand); x.a[v.a] = (x.a[v.a] || 0) + 1; pers.set(pid, x);
+    }
+    for (const [pid, x] of pers){
+      const was = ['ja', 'vielleicht', 'nein'].filter(a => x.a[a]).map(a => `${ANTWORT_ZEICHEN[a]}${x.a[a] > 1 ? ' ' + x.a[a] + '×' : ''}`).join(' ');
+      l.push({ art:'termine', z:x.z, hid:hidVonPid(pid), ic:'🗳️', text:`<b>${esc(spielerName(pid))}</b> hat bei ${titel} abgestimmt (${was})` });
+    }
+  }
+  return l.filter(x => x.z > grenze && x.z <= Date.now() + 60e3).sort((a, b) => b.z - a.z);
+}
+function aktivSichtbar(){ return aktivitaeten().filter(x => !(AKTIV.ohneEigene && x.hid === E.meinHaushalt)); }
+function aktivNeuZahl(){ const ab = E.aktivStand || 0; return aktivSichtbar().filter(x => x.z > ab).length; }
+function aktivTag(z){
+  const tag = t => { const d = new Date(t); return new Date(d.getFullYear(), d.getMonth(), d.getDate()); };
+  const tage = Math.round((tag(Date.now()) - tag(z)) / 864e5), d = new Date(z);
+  return tage <= 0 ? 'Heute' : tage === 1 ? 'Gestern' : `${['So','Mo','Di','Mi','Do','Fr','Sa'][d.getDay()]}, ${zwei(d.getDate())}.${zwei(d.getMonth() + 1)}.`;
+}
+function aktivHtml(){
+  const alle = aktivSichtbar(), l = AKTIV.art === 'alle' ? alle : alle.filter(x => x.art === AKTIV.art);
+  const neuAb = AKTIV.neuAb || E.aktivStand || 0;
+  const meinName = (D.haushalte[E.meinHaushalt] || {}).name;
+  let tag = '', html = '';
+  for (const x of l.slice(0, AKTIV.max)){
+    const t = aktivTag(x.z);
+    if (t !== tag){ if (tag) html += '</ul>'; html += `<div class="aktiv-tag">${t}</div><ul class="aktiv-liste">`; tag = t; }
+    const h = D.haushalte[x.hid];
+    html += `<li>${x.z > neuAb ? '<span class="neu-punkt" title="neu"></span>' : ''}<span class="aktiv-ic">${x.ic}</span>
+      <span class="aktiv-text">${h && !/^<b>/.test(x.text) && !/^neues Gerät/.test(x.text) ? `<b>${esc(h.name)}</b> ` : ''}${/^neues Gerät/.test(x.text) && h ? `${esc(h.name)}: ` : ''}${x.text}
+        <span class="text-leise text-klein"> · ${uhrzeit(x.z)}${h && /^<b>/.test(x.text) ? ` · ${esc(h.name)}` : ''}</span></span></li>`;
+  }
+  if (tag) html += '</ul>';
+  return `<div class="chips" style="margin-bottom:8px">${AKTIV_ARTEN.map(([k, t]) => {
+      const n = k === 'alle' ? alle.length : alle.filter(x => x.art === k).length;
+      return `<button class="chip" type="button" data-aktiv-art="${k}" aria-pressed="${AKTIV.art === k}">${t}${n ? ` <small>${n}</small>` : ''}</button>`; }).join('')}</div>
+    ${meinName ? `<label class="schalter-zeile text-klein" style="margin:0 0 8px"><input type="checkbox" data-aktiv-eigene${AKTIV.ohneEigene ? ' checked' : ''}> ${esc(meinName)} ausblenden</label>` : ''}
+    ${l.length ? html : '<p class="text-leise">In den letzten 30 Tagen ist hier nichts passiert.</p>'}
+    ${l.length > AKTIV.max ? `<button class="knopf" type="button" data-aktiv-mehr style="margin-top:8px">Ältere zeigen (${l.length - AKTIV.max} weitere)</button>` : ''}
+    <p class="block-hinweis">Nur auf Admin-Geräten sichtbar. Spiele und Partien zeigen den Haushalt, „Angeschaut“ und „Geräte“ das Gerät bzw. wem es gehört (unter „Wer nutzt die App?“ festlegen). Angeschaute Spiele kommen mit der Gerätemeldung, also mit bis zu einer halben Stunde Verzögerung – oder beim nächsten Öffnen der App. Gezählt wird ab Version 2.19.</p>`;
+}
+function aktivKlein(){ const n = aktivNeuZahl(); return n ? `<span class="neu-punkt"></span>${n} neu` : `${aktivSichtbar().filter(x => x.z > Date.now() - 7 * 864e5).length} in 7 Tagen`; }
+function aktivVerdrahten(){
+  const el = $('#aktiv'); if (!el) return;
+  const neu = () => { el.innerHTML = aktivHtml(); };
+  el.addEventListener('click', e => {
+    const a = e.target.closest('[data-aktiv-art]'); if (a){ AKTIV.art = a.dataset.aktivArt; AKTIV.max = 60; neu(); return; }
+    if (e.target.closest('[data-aktiv-mehr]')){ AKTIV.max += 100; neu(); }
+  });
+  el.addEventListener('change', e => { if (e.target.matches('[data-aktiv-eigene]')){ AKTIV.ohneEigene = e.target.checked; neu(); } });
+  const d = el.closest('details');
+  if (d) d.addEventListener('toggle', () => {
+    if (!d.open) return;
+    AKTIV.neuAb = E.aktivStand || 0;                              // die Punkte bleiben sichtbar, solange der Bereich offen ist
+    E.aktivStand = Date.now(); einstSpeichern();
+    const k = $('#e-aktiv-klein'); if (k) k.textContent = `${aktivSichtbar().filter(x => x.z > Date.now() - 7 * 864e5).length} in 7 Tagen`;
+  });
+}
 function geraetSheet(wert){
   const [hid, gid] = String(wert).split('|'), h = D.haushalte[hid], g = h && (h.geraete || []).find(x => x.id === gid);
   if (!g) return;
