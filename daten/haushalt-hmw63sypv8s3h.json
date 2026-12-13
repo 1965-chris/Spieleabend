@@ -1,6 +1,6 @@
 {
  "format": 1,
- "app": "v2.15",
+ "app": "v2.17",
  "id": "hmw63sypv8s3h",
  "name": "Familie Nele Mättig",
  "farbe": "#2E9E5B",
@@ -85,8 +85,8 @@
    "version": "v2.15",
    "erst": 1795281074918,
    "zuletzt": 1795281074918,
-   "name": "",
-   "nameStand": 0
+   "name": "Nele",
+   "nameStand": 1797161355362
   }
  ],
  "eingeladenAm": 1794686424626,
