@@ -1055,7 +1055,7 @@
    "app": true,
    "version": "v2.19",
    "erst": 1792864131177,
-   "zuletzt": 1797190412730,
+   "zuletzt": 1797291558999,
    "name": "iPhone 16pro Max / Christian",
    "nameStand": 1792941230430,
    "push": {
@@ -1237,12 +1237,6 @@
    "geraet": "gmvlch98lgubm"
   }
  ],
- "live": {
-  "gmvlch98lgubm": {
-   "aus": true,
-   "stand": 1797120592714
-  }
- },
  "geloescht": {
   "smvl5fcpzf8ho": 1792790445845,
   "smvmkrhu8f0ir": 1792857440174,
