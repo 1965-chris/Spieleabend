@@ -55,6 +55,30 @@
    "geaendert": 1793268770253
   },
   {
+   "id": "smy0dndriw996",
+   "name": "Cabo",
+   "bild": "bilder/smvma0zpe7ly8-mvmas2jl.jpg",
+   "spielerMin": 2,
+   "spielerMax": 5,
+   "alterAb": 8,
+   "dauer": 30,
+   "kategorien": [
+    "Kartenspiel"
+   ],
+   "beschreibung": "CABO — Spielregel\nZiel - Eine Runde gewinnt, wer am Ende der Runde die kleinste Summe in seiner Auslage hat.",
+   "bemerkung": "",
+   "bildQuelle": "",
+   "link": "https://www.wikidata.org/wiki/Q3514630",
+   "anleitung": "http://www.smiling-monster.de/spiele/smg007/download/SMG-Cabo-DE.pdf",
+   "wertung": {
+    "art": "grenze",
+    "grenze": 100,
+    "sieger": "tief"
+   },
+   "erstellt": 1798045135470,
+   "geaendert": 1798045135470
+  },
+  {
    "id": "smvmysq1arcxg",
    "name": "Concept",
    "bild": "bilder/smvmysq1arcxg-mvmyunv1.jpg",
@@ -1080,7 +1104,7 @@
    "app": true,
    "version": "v2.19",
    "erst": 1792864131177,
-   "zuletzt": 1798045070704,
+   "zuletzt": 1798045137564,
    "name": "iPhone 16pro Max / Christian",
    "nameStand": 1792941230430,
    "push": {
