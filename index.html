@@ -272,6 +272,12 @@ a.knopf{text-decoration:none}
 .pb-tabelle th,.pb-tabelle td{padding:5px 6px;text-align:right;border-bottom:1px solid var(--linie);white-space:nowrap}
 .pb-tabelle th:first-child,.pb-tabelle td:first-child{text-align:left;color:var(--leise)}
 .pb-tabelle tfoot td{font-weight:800;border-bottom:0}
+.pb-tabelle.mark th:not(:first-child),.pb-tabelle.mark td:not(:first-child){text-align:left}
+.pb-z{display:inline-flex;align-items:center}
+.pb-pkt{display:inline-block;min-width:2.3em;text-align:right}
+.pb-mark{display:inline-flex;align-items:center;gap:3px;margin-left:5px;min-width:2.6em}
+.pb-mark small{margin-left:0!important}
+.pb-tabelle.mark th:not(:first-child){padding-left:6px}
 .pb-tabelle b.plus{color:#2E9E5B}.pb-tabelle b.minus{color:var(--rot)}
 .pb-zeile.kurz{grid-template-columns:minmax(0,1fr) auto}
 .kn-tabelle{border-collapse:collapse;font-size:14px;font-variant-numeric:tabular-nums;width:100%}
@@ -1222,7 +1228,7 @@ details summary{cursor:pointer;color:var(--filz);font-weight:600;font-size:14.5p
    Daten:  daten/haushalt-<id>.json  (eine Datei pro Haushalt)
    Fotos:  bilder/<spiel>-<zeit>.jpg (eine Datei pro Foto)
    ===================================================================== */
-const VERSION = 'v2.20';
+const VERSION = 'v2.21';
 /* Erhöht sich, wenn neue Angaben dazukommen (2 = Mitspieler). Dann holt jedes Gerät einmal alle Dateien neu,
    damit nichts fehlt, was eine ältere App-Version beim Laden weggelassen hat. */
 const DATENSTAND = 2;
@@ -5508,9 +5514,15 @@ function blockInhaltHtml(){
       : `<button class="knopf breit" type="button" data-pb="runde" style="margin-top:12px">Runde ${B.runden.length + 1} speichern</button>
         <div class="knopfreihe" style="margin-top:8px">${B.runden.length ? '<button class="knopf rahmen" type="button" data-pb="korrigieren">Letzte Runde ändern</button>' : ''}
           ${B.runden.length ? '<button class="knopf zweit" type="button" data-pb="beenden">Spiel beenden</button>' : ''}</div>`}
-    ${B.runden.length ? `<div style="margin-top:14px">${klapp('pb-runden', `Runden (${B.runden.length})`, `<div class="pb-tabelle-rahmen"><table class="pb-tabelle"><thead><tr><th></th>${B.mit.map(p => `<th>${esc(p.name)}</th>`).join('')}</tr></thead>
-        <tbody>${B.runden.map((r, i) => `<tr><td>${i + 1}</td>${B.mit.map(p => `<td>${r[p.pid] ?? 0}${caboZelle(r, p.pid)}${(r._halb || []).includes(p.pid) ? `<small class="pb-halb" title="genau ${B.w.grenze} – halbiert">½</small>` : ''}</td>`).join('')}</tr>`).join('')}</tbody>
-        <tfoot><tr><td>Σ</td>${B.mit.map(p => `<td>${sum[p.pid]}</td>`).join('')}</tr></tfoot></table></div>`, { klasse:'leicht' })}</div>` : ''}`;
+    ${B.runden.length ? `<div style="margin-top:14px">${klapp('pb-runden', `Runden (${B.runden.length})`, rundenTabelleHtml(sum), { klasse:'leicht' })}</div>` : ''}`;
+}
+/* Rundentabelle. Mit Markierungen (Cabo, ½) stehen die Punkte in einer festen Spalte untereinander, die Zeichen rechts daneben. */
+function rundenTabelleHtml(sum){
+  const mark = B.runden.some(r => r._roh || (r._halb || []).length);
+  const zelle = (pkt, m) => mark ? `<span class="pb-z"><span class="pb-pkt">${pkt}</span><span class="pb-mark">${m}</span></span>` : `${pkt}${m}`;
+  return `<div class="pb-tabelle-rahmen"><table class="pb-tabelle${mark ? ' mark' : ''}"><thead><tr><th></th>${B.mit.map(p => `<th>${esc(p.name)}</th>`).join('')}</tr></thead>
+    <tbody>${B.runden.map((r, i) => `<tr><td>${i + 1}</td>${B.mit.map(p => `<td>${zelle(r[p.pid] ?? 0, caboZelle(r, p.pid) + ((r._halb || []).includes(p.pid) ? `<small class="pb-halb" title="genau ${B.w.grenze} – halbiert">½</small>` : ''))}</td>`).join('')}</tr>`).join('')}</tbody>
+    <tfoot><tr><td>Σ</td>${B.mit.map(p => `<td>${zelle(sum[p.pid], '')}</td>`).join('')}</tr></tfoot></table></div>`;
 }
 /* Rundentabelle bei Cabo: C = hat Cabo gesagt (C+5 = ohne kleinste Summe), 💥 = Kamikaze, (7) = die Kartensumme, wenn sie nicht die Punkte sind */
 function caboZelle(r, pid){
@@ -5580,7 +5592,8 @@ function punkteblockZeigen(){
       }
       if (meld.length) toast(meld.join(' · '));
       blockSpeichern(); zeichnen();
-      if (!B.ende){ const erstes = $('.pb-wert', el); if (erstes) erstes.focus(); }
+      // Am Handy nicht gleich wieder die Zahlentastatur aufklappen – die nächste Runde wird ja erst gespielt
+      if (!B.ende && matchMedia('(hover: hover) and (pointer: fine)').matches){ const erstes = $('.pb-wert', el); if (erstes) erstes.focus(); }
     }
     if (was === 'korrigieren'){
       const r = B.runden.pop(); B.ende = false;
@@ -8469,6 +8482,10 @@ function NUR_ADMIN(t){ return { t, admin:true }; }
 function neuSichtbar(n){ return typeof n === 'string' || !n.admin || E.admin; }
 function neuText(n){ return typeof n === 'string' ? n : n.t; }
 const VERSIONEN = [
+  { v:'v2.21', datum:'24.12.2026', neu:[
+    'Rundentabelle: Die Punkte stehen jetzt sauber untereinander, die Zeichen (C, C+5, 💥, Kartensumme, ½) rechts daneben',
+    'Spielblock: Nach „Runde speichern“ klappt am Handy nicht mehr gleich wieder die Zahlentastatur auf'
+  ]},
   { v:'v2.20', datum:'24.12.2026', neu:[
     'Cabo-Spielblock nach der Spielregel: Kartensummen eintragen, wie sie liegen, und antippen, wer Cabo gesagt hat – die App rechnet die Punkte aus (kleinste Summe 0, Ansager ohne kleinste Summe +5, Gleichstand, Kamikaze 50 für alle anderen); in der Rundentabelle stehen C, C+5, 💥 und die Kartensumme'
   ]},
