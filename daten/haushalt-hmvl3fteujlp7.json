@@ -1,6 +1,6 @@
 {
  "format": 1,
- "app": "v2.19",
+ "app": "v2.20",
  "id": "hmvl3fteujlp7",
  "name": "Familie Mättig Baumberg",
  "farbe": "#2F6FDE",
@@ -1207,9 +1207,9 @@
    "id": "gmvlch98lgubm",
    "art": "iPhone",
    "app": true,
-   "version": "v2.19",
+   "version": "v2.20",
    "erst": 1792864131177,
-   "zuletzt": 1798145483883,
+   "zuletzt": 1798146686196,
    "name": "iPhone 16pro Max / Christian",
    "nameStand": 1792941230430,
    "push": {
@@ -1220,8 +1220,8 @@
     "stand": 1794762452606
    },
    "update": {
-    "v": "v2.18",
-    "z": 1797163540153
+    "v": "v2.19",
+    "z": 1798146686196
    },
    "personen": [
     "pmvl9l3p8z309"
