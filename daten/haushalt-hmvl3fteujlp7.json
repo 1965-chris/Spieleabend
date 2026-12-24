@@ -1243,9 +1243,9 @@
    "id": "gmvmqo3ysy448",
    "art": "iPhone",
    "app": true,
-   "version": "v2.15",
+   "version": "v2.20",
    "erst": 1792866917428,
-   "zuletzt": 1796843999096,
+   "zuletzt": 1798147739618,
    "name": "Birgit",
    "nameStand": 1792866954685,
    "push": {
@@ -1254,6 +1254,10 @@
     "auth": "cJKLolmMPhQSVrh2sb1GHg",
     "schluessel": "BPPMZep4YiX4VPKOERRelmH6qIF0sc0icBtYZUB0w_PFKbF1YS-w5vVolg79bpqJFqd32ngHnUlltwNzUQxJG-U",
     "stand": 1794238814655
+   },
+   "update": {
+    "v": "v2.15",
+    "z": 1798147739618
    },
    "personen": [
     "pmvl9layukjpl"
