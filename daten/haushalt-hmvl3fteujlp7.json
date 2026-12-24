@@ -1096,6 +1096,110 @@
     "kreis": "kmvl9jqd69inu",
     "blatt": {}
    }
+  },
+  {
+   "id": "gmy21e5k7cekm",
+   "datum": "2026-12-24",
+   "name": "Cabo",
+   "sid": "smy0dndriw996",
+   "shid": "hmvl3fteujlp7",
+   "gewinner": [
+    "pmvl9layukjpl"
+   ],
+   "tid": "",
+   "stand": 1798145481896,
+   "mit": [
+    "pmvl9layukjpl",
+    "pmvl9l3p8z309"
+   ],
+   "punkte": {
+    "pmvl9layukjpl": 51,
+    "pmvl9l3p8z309": 104
+   },
+   "runden": 11,
+   "wertung": {
+    "art": "grenze",
+    "grenze": 100,
+    "sieger": "tief",
+    "halb": true
+   },
+   "kreis": "kmvl9j0zyt6wq",
+   "block": {
+    "sid": "smy0dndriw996",
+    "shid": "hmvl3fteujlp7",
+    "name": "Cabo",
+    "w": {
+     "art": "grenze",
+     "grenze": 100,
+     "sieger": "tief",
+     "halb": true
+    },
+    "mit": [
+     {
+      "pid": "pmvl9layukjpl",
+      "name": "Birgit",
+      "farbe": "#2F6FDE"
+     },
+     {
+      "pid": "pmvl9l3p8z309",
+      "name": "Christian",
+      "farbe": "#2F6FDE"
+     }
+    ],
+    "runden": [
+     {
+      "pmvl9layukjpl": 10,
+      "pmvl9l3p8z309": 5
+     },
+     {
+      "pmvl9layukjpl": 4,
+      "pmvl9l3p8z309": 22
+     },
+     {
+      "pmvl9layukjpl": 4,
+      "pmvl9l3p8z309": 18
+     },
+     {
+      "pmvl9layukjpl": 7,
+      "pmvl9l3p8z309": 3
+     },
+     {
+      "pmvl9layukjpl": 3,
+      "pmvl9l3p8z309": 2
+     },
+     {
+      "pmvl9layukjpl": 3,
+      "pmvl9l3p8z309": 5
+     },
+     {
+      "pmvl9layukjpl": 0,
+      "pmvl9l3p8z309": 7
+     },
+     {
+      "pmvl9layukjpl": 2,
+      "pmvl9l3p8z309": 4
+     },
+     {
+      "pmvl9layukjpl": 10,
+      "pmvl9l3p8z309": 26
+     },
+     {
+      "pmvl9layukjpl": 6,
+      "pmvl9l3p8z309": 4
+     },
+     {
+      "pmvl9layukjpl": 2,
+      "pmvl9l3p8z309": 8
+     }
+    ],
+    "plaetze": [],
+    "gewinner": [],
+    "ende": true,
+    "datum": "2026-12-24",
+    "start": 1798141810570,
+    "kreis": "kmvl9j0zyt6wq",
+    "blatt": {}
+   }
   }
  ],
  "geraete": [
@@ -1105,7 +1209,7 @@
    "app": true,
    "version": "v2.19",
    "erst": 1792864131177,
-   "zuletzt": 1798141812487,
+   "zuletzt": 1798145483883,
    "name": "iPhone 16pro Max / Christian",
    "nameStand": 1792941230430,
    "push": {
