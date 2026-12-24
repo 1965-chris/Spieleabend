@@ -370,6 +370,13 @@ a.knopf{text-decoration:none}
 .partie-verlauf > summary::-webkit-details-marker{display:none}
 .partie-verlauf[open] > summary{margin-bottom:8px}
 .partie-verlauf .verlauf{border:1px solid var(--linie);border-radius:12px;padding:10px;overflow-x:auto}
+.pb-zeile.cabo{grid-template-columns:minmax(0,1fr) auto 58px 76px;gap:8px}
+.pb-cabo{height:40px;border-radius:999px;border:1.5px solid var(--linie);background:var(--karte);color:var(--leise);font-weight:700;font-size:13px;padding:0 6px}
+.pb-cabo[aria-pressed="true"]{background:var(--filz);border-color:var(--filz);color:var(--filz-tinte)}
+.pb-c{display:inline-block;margin-left:3px;padding:0 4px;border-radius:6px;background:var(--filz);color:var(--filz-tinte);font-weight:800;font-size:11px}
+.pb-c.strafe{background:var(--rot);color:#fff}
+.pb-roh{margin-left:3px;color:var(--leise);font-size:11px}
+.pb-kami{margin-left:2px;font-size:11px}
 .pb-halb{display:inline-block;margin-left:3px;padding:0 4px;border-radius:6px;background:#FFE7A3;color:#7A5600;font-weight:800;font-size:11px}
 .partie-datum{flex:none;color:var(--leise);font-variant-numeric:tabular-nums}
 .partie-sieger{flex:1;min-width:0}
@@ -1215,7 +1222,7 @@ details summary{cursor:pointer;color:var(--filz);font-weight:600;font-size:14.5p
    Daten:  daten/haushalt-<id>.json  (eine Datei pro Haushalt)
    Fotos:  bilder/<spiel>-<zeit>.jpg (eine Datei pro Foto)
    ===================================================================== */
-const VERSION = 'v2.19';
+const VERSION = 'v2.20';
 /* Erhöht sich, wenn neue Angaben dazukommen (2 = Mitspieler). Dann holt jedes Gerät einmal alle Dateien neu,
    damit nichts fehlt, was eine ältere App-Version beim Laden weggelassen hat. */
 const DATENSTAND = 2;
@@ -1290,7 +1297,7 @@ const VORLAGEN = [
   { passt:n => ['uno', 'unoflip', 'unodeluxe'].includes(n), w:{ art:'grenze', grenze:500, sieger:'hoch' } },
   { passt:n => /^(6|sechs)nimmt/.test(n) || n === 'take5', w:{ art:'grenze', grenze:66, sieger:'tief' } },
   { passt:n => n.startsWith('ligretto'), w:{ art:'grenze', grenze:99, sieger:'hoch' } },
-  { passt:n => n === 'cabo', w:{ art:'grenze', grenze:100, sieger:'tief', halb:true } },
+  { passt:n => n === 'cabo', w:{ art:'grenze', grenze:100, sieger:'tief', halb:true, cabo:true } },
   { passt:n => n.startsWith('canasta'), w:{ art:'grenze', grenze:5000, sieger:'hoch' } },
   { passt:n => n.startsWith('rummikub'), w:{ art:'hoch' } },
   { passt:n => ['romme', 'rommee', 'rommecup'].includes(n), w:{ art:'tief' } },
@@ -4938,7 +4945,7 @@ function verlaufNorm(v){
 }
 function verlaufSchnappschuss(){
   if (!B || ['gewinner', 'platz'].includes(B.w.art)) return null;
-  const x = JSON.parse(JSON.stringify(B)); delete x.live; delete x.tid;
+  const x = JSON.parse(JSON.stringify(B)); delete x.live; delete x.tid; delete x.caboWahl;
   return verlaufNorm(x);
 }
 function verlaufHtml(v){
@@ -5022,7 +5029,7 @@ function gespieltHtml(sp){
   return `<div class="anleitung">
     <p class="anleitung-kopf">${ic('pokal')}Gespielt</p>
     <p class="gespielt-zahl">${liste.length ? `${liste.length}× gespielt · zuletzt am ${datumText(liste[0].datum)}` : 'Noch nie gespielt'}</p>
-    ${(() => { let w = wertungNorm(sp.wertung) || vorlageFuer(sp.name); if (w && w.art === 'grenze' && w.halb === undefined && nameSchluessel(sp.name) === 'cabo') w = { ...w, halb:true }; return w && w.art !== 'gewinner' ? `<p class="wertung-text">${spezialVon(w) ? 'Spielblock' : 'Wertung'}: ${esc(wertungText(w))}</p>` : ''; })()}
+    ${(() => { const w = caboStandard(wertungNorm(sp.wertung) || vorlageFuer(sp.name), sp.name); return w && w.art !== 'gewinner' ? `<p class="wertung-text">${spezialVon(w) ? 'Spielblock' : 'Wertung'}: ${esc(wertungText(w))}</p>` : ''; })()}
     ${liste.length ? `<ul class="partien">${liste.slice(0, 6).map(p => `<li><span class="partie-datum">${datumText(p.datum)}</span>
         <span class="partie-sieger">${nameSchluessel(p.name) !== k ? `<span class="partie-variante">${esc(p.name)}</span> ` : ''}${partieErgebnisText(p)}${erwText(p.name, p.erweiterungen) ? `<small class="partie-erw">mit ${esc(erwText(p.name, p.erweiterungen))}</small>` : ''}</span>
         ${p.eigen ? `<button class="knopf-rund" type="button" data-gsp="bearbeiten" data-id="${esc(p.id)}" aria-label="Partie ändern">${ic('stift')}</button>` : ''}
@@ -5252,11 +5259,32 @@ function wertungNorm(w){
   if (w && typeof w === 'object' && SPEZIAL.some(x => x.k === w.art)) return { art:w.art };
   if (!w || typeof w !== 'object' || !WERTUNGEN.some(x => x.k === w.art)) return null;
   return { art:w.art, grenze:Math.max(1, Math.min(100000, zahl(w.grenze) || 100)), sieger:w.sieger === 'hoch' ? 'hoch' : 'tief',
-    ...(w.art === 'grenze' && typeof w.halb === 'boolean' ? { halb:w.halb } : {}) };
+    ...(w.art === 'grenze' && typeof w.halb === 'boolean' ? { halb:w.halb } : {}),
+    ...(w.art === 'grenze' && typeof w.cabo === 'boolean' ? { cabo:w.cabo } : {}) };
+}
+/* Cabo: ohne eigene Angabe gelten die Cabo-Regeln (genau 100 → 50, Cabo-Ansager markieren, App rechnet die Punkte) */
+function caboStandard(w, name){
+  if (!w || w.art !== 'grenze' || nameSchluessel(name || '') !== 'cabo') return w;
+  return { ...w, ...(w.halb === undefined ? { halb:true } : {}), ...(w.cabo === undefined ? { cabo:true } : {}) };
+}
+/* Cabo-Regeln einer Runde: eingetragen werden die Kartensummen, wie sie liegen – daraus die Punkte.
+   Kleinste Summe → 0. Gleichstand: der Cabo-Ansager gewinnt allein (die anderen bekommen ihre Summe); ist er nicht dabei, bekommen alle mit der kleinsten Summe 0.
+   Ansager ohne kleinste Summe: Summe + 5. Kamikaze (12, 12, 13, 13 = 50 – mehr geht mit 4 Karten nicht): er 0, alle anderen 50. */
+function caboPunkte(roh, ansager){
+  const pids = Object.keys(roh), p = {};
+  const kami = pids.find(pid => roh[pid] === 50);
+  if (kami){ for (const pid of pids) p[pid] = pid === kami ? 0 : 50; return { p, kami, sieger:[kami], strafe:false }; }
+  const min = Math.min(...pids.map(pid => roh[pid])), tief = pids.filter(pid => roh[pid] === min);
+  const sieger = ansager && tief.includes(ansager) ? [ansager] : tief;
+  for (const pid of pids) p[pid] = sieger.includes(pid) ? 0 : roh[pid];
+  const strafe = !!ansager && !sieger.includes(ansager);
+  if (strafe) p[ansager] = roh[ansager] + 5;
+  return { p, kami:null, sieger, strafe };
 }
 function wertungText(w){
   if (!w || w.art === 'gewinner') return 'Nur Gewinner';
   if (spezialVon(w)) return spezialVon(w).t;
+  if (w.art === 'grenze' && w.cabo) return `Cabo-Regeln: Kartensummen eintragen und den Cabo-Ansager markieren – kleinste Summe 0, Ansager ohne kleinste Summe +5, Kamikaze 50 für die anderen${w.halb ? `, genau ${w.grenze} → ${w.grenze / 2}` : ''}. Schluss über ${w.grenze}`;
   if (w.art === 'grenze' && w.halb) return `Bis über ${w.grenze} Punkte – dann gewinnen die ${w.sieger === 'tief' ? 'wenigsten' : 'meisten'}. Wer genau ${w.grenze} hat, wird halbiert`;
   if (w.art === 'grenze') return `Bis ${w.grenze} Punkte – dann gewinnen die ${w.sieger === 'tief' ? 'wenigsten' : 'meisten'} Punkte`;
   return WERTUNGEN.find(x => x.k === w.art).t;
@@ -5302,7 +5330,7 @@ async function punkteblockStart(sp, { nurEintragenAnbieten = false, variante = '
   const namen = [sp.name, ...variantenVon(sp)];
   let spielName = namen.find(n => nameSchluessel(n) === nameSchluessel(variante)) || sp.name;
   const startWertung = name => { const w = { grenze:100, sieger:'tief', ...((name === sp.name ? wertungNorm(sp.wertung) : null) || vorlageFuer(name) || { art:'gewinner' }) };
-    return w.art === 'grenze' && w.halb === undefined && nameSchluessel(name) === 'cabo' ? { ...w, halb:true } : w; };
+    return caboStandard(w, name); };
   // Spezieller Spielblock: der gemerkte oder der am Namen erkannte – er steht dann vorne in der Auswahl
   const artenFuer = (name, w) => {
     const nk = nameSchluessel(name), nk2 = nk.replace(/ae/g, 'a').replace(/oe/g, 'o').replace(/ue/g, 'u');
@@ -5323,6 +5351,7 @@ async function punkteblockStart(sp, { nurEintragenAnbieten = false, variante = '
     <div data-grenze${w0.art === 'grenze' ? '' : ' hidden'}>
       <label class="feld"><span class="feld-titel">Grenze (Punkte)</span><input class="eingabe" type="number" name="grenze" value="${w0.grenze}" min="1"></label>
       <label class="foto-wahl" style="margin:-4px 0 12px"><input type="checkbox" name="halb" ${w0.halb ? 'checked' : ''}>Wer genau auf der Grenze landet, wird halbiert und es geht weiter – Schluss erst, wenn jemand darüber kommt (z. B. Cabo)</label>
+      <label class="foto-wahl" style="margin:-4px 0 12px"><input type="checkbox" name="cabo" ${w0.cabo ? 'checked' : ''}>Cabo-Regeln: Kartensummen eintragen und antippen, wer Cabo gesagt hat – die App rechnet die Punkte aus (kleinste Summe 0, Ansager sonst +5, Kamikaze)</label>
       <div class="feld"><span class="feld-titel">Wer gewinnt, wenn jemand die Grenze erreicht?</span>${chipsHtml('pb-sieger', [{ w:'tief', t:'Wenigste Punkte' }, { w:'hoch', t:'Meiste Punkte' }], [w0.sieger], { mehrfach:false, pflicht:true })}</div></div>
     <div data-gsc-opt${w0.art === 'gsc' || CF[w0.art] ? '' : ' hidden'}>
       <div class="feld"><span class="feld-titel">Wo wird gespielt?</span>${chipsHtml('gsc-modus', [{ w:'jeder', t:'Jeder auf seinem Handy' }, { w:'eins', t:'Alle auf diesem Gerät' }], ['jeder'], { mehrfach:false, pflicht:true })}
@@ -5427,7 +5456,7 @@ async function punkteblockStart(sp, { nurEintragenAnbieten = false, variante = '
   f.addEventListener('submit', e => {
     e.preventDefault();
     const art = gewaehlteChips($('[data-gruppe="pb-art"]', s))[0] || 'gewinner';
-    const w = wertungNorm({ art, grenze:feldVon(f, 'grenze').value, sieger:gewaehlteChips($('[data-gruppe="pb-sieger"]', s))[0], halb:!!(feldVon(f, 'halb') && feldVon(f, 'halb').checked) });
+    const w = wertungNorm({ art, grenze:feldVon(f, 'grenze').value, sieger:gewaehlteChips($('[data-gruppe="pb-sieger"]', s))[0], halb:!!(feldVon(f, 'halb') && feldVon(f, 'halb').checked), cabo:!!(feldVon(f, 'cabo') && feldVon(f, 'cabo').checked) });
     const mit = $$('[data-gruppe="pb-mit"] .chip[aria-pressed="true"]', s).map(c => ({ pid:c.dataset.wert, name:c.dataset.name, farbe:c.dataset.farbe }));
     const sx = spezialVon(w), min = sx ? sx.min : art === 'gewinner' ? 1 : 2, max = sx && sx.max ? sx.max : 99;
     if (mit.length < min){ toast(min === 1 ? 'Bitte antippen, wer mitspielt.' : `Bitte mindestens ${min === 2 ? 'zwei' : min === 3 ? 'drei' : min} Mitspieler antippen.`, 'fehler'); return; }
@@ -5466,10 +5495,13 @@ function blockInhaltHtml(){
   const sum = blockSummen(), werte = Object.values(sum), wenig = wenigGewinnt(B.w);
   const fuehrt = B.runden.length ? (wenig ? Math.min(...werte) : Math.max(...werte)) : null;
   const erg = B.ende ? blockErgebnis() : null;
-  return `<div class="pb-liste">${B.mit.map(p => `<div class="pb-zeile${fuehrt !== null && sum[p.pid] === fuehrt ? ' fuehrt' : ''}">
+  const cabo = art === 'grenze' && !!B.w.cabo;
+  return `<div class="pb-liste">${B.mit.map(p => `<div class="pb-zeile${cabo && !B.ende ? ' cabo' : ''}${fuehrt !== null && sum[p.pid] === fuehrt ? ' fuehrt' : ''}">
       <span class="pb-name">${pName(p)}${fuehrt !== null && sum[p.pid] === fuehrt ? ' 👑' : ''}</span>
       <span class="pb-summe">${sum[p.pid]}${art === 'grenze' ? `<small>/${B.w.grenze}</small>` : ''}</span>
-      ${B.ende ? '<span></span>' : `<input class="eingabe pb-wert" type="number" step="any" data-pid="${esc(p.pid)}" placeholder="Punkte" aria-label="Punkte für ${esc(p.name)}">`}</div>`).join('')}</div>
+      ${cabo && !B.ende ? `<button type="button" class="pb-cabo" data-pb="cabo" data-pid="${esc(p.pid)}" aria-pressed="${B.caboWahl === p.pid}" title="${esc(p.name)} hat Cabo gesagt">Cabo</button>` : ''}
+      ${B.ende ? '<span></span>' : `<input class="eingabe pb-wert" type="number" step="any" inputmode="numeric" data-pid="${esc(p.pid)}" placeholder="${cabo ? 'Summe' : 'Punkte'}" aria-label="${cabo ? 'Kartensumme' : 'Punkte'} für ${esc(p.name)}">`}</div>`).join('')}</div>
+    ${cabo && !B.ende ? '<p class="block-hinweis" style="margin:6px 0 0">Kartensummen eintragen, wie sie liegen, und beim Ansager <b>Cabo</b> antippen – die App rechnet die Punkte aus.</p>' : ''}
     ${erg ? `<div class="pb-ende"><b>Spielende!</b><p style="margin:6px 0 12px">🏆 ${esc(erg.gewinner.map(pid => (B.mit.find(p => p.pid === pid) || {}).name).join(', '))} mit ${erg.punkte[erg.gewinner[0]]} Punkten</p>
         <button class="knopf breit" type="button" data-pb="speichern">Ergebnis speichern</button>
         <button class="knopf rahmen breit" type="button" data-pb="weiter" style="margin-top:8px">Doch weiterspielen</button></div>`
@@ -5477,8 +5509,16 @@ function blockInhaltHtml(){
         <div class="knopfreihe" style="margin-top:8px">${B.runden.length ? '<button class="knopf rahmen" type="button" data-pb="korrigieren">Letzte Runde ändern</button>' : ''}
           ${B.runden.length ? '<button class="knopf zweit" type="button" data-pb="beenden">Spiel beenden</button>' : ''}</div>`}
     ${B.runden.length ? `<div style="margin-top:14px">${klapp('pb-runden', `Runden (${B.runden.length})`, `<div class="pb-tabelle-rahmen"><table class="pb-tabelle"><thead><tr><th></th>${B.mit.map(p => `<th>${esc(p.name)}</th>`).join('')}</tr></thead>
-        <tbody>${B.runden.map((r, i) => `<tr><td>${i + 1}</td>${B.mit.map(p => `<td>${r[p.pid] ?? 0}${(r._halb || []).includes(p.pid) ? `<small class="pb-halb" title="genau ${B.w.grenze} – halbiert">½</small>` : ''}</td>`).join('')}</tr>`).join('')}</tbody>
+        <tbody>${B.runden.map((r, i) => `<tr><td>${i + 1}</td>${B.mit.map(p => `<td>${r[p.pid] ?? 0}${caboZelle(r, p.pid)}${(r._halb || []).includes(p.pid) ? `<small class="pb-halb" title="genau ${B.w.grenze} – halbiert">½</small>` : ''}</td>`).join('')}</tr>`).join('')}</tbody>
         <tfoot><tr><td>Σ</td>${B.mit.map(p => `<td>${sum[p.pid]}</td>`).join('')}</tr></tfoot></table></div>`, { klasse:'leicht' })}</div>` : ''}`;
+}
+/* Rundentabelle bei Cabo: C = hat Cabo gesagt (C+5 = ohne kleinste Summe), 💥 = Kamikaze, (7) = die Kartensumme, wenn sie nicht die Punkte sind */
+function caboZelle(r, pid){
+  if (!r || !r._roh || !(pid in r._roh)) return '';
+  const roh = r._roh[pid], strafe = r._cabo === pid && r[pid] === roh + 5 && !r._kami;
+  return (r._kami === pid ? '<small class="pb-kami" title="Kamikaze: 12, 12, 13, 13">💥</small>' : '')
+    + (r._cabo === pid ? `<small class="pb-c${strafe ? ' strafe' : ''}" title="${strafe ? `Cabo gesagt, aber nicht die kleinste Summe: ${roh} + 5` : 'hat Cabo gesagt'}">${strafe ? 'C+5' : 'C'}</small>` : '')
+    + (!strafe && roh !== r[pid] ? `<small class="pb-roh" title="Kartensumme ${roh}">(${roh})</small>` : '');
 }
 function punkteblockZeigen(){
   if (!B) return;
@@ -5502,6 +5542,11 @@ function punkteblockZeigen(){
     const b = e.target.closest('[data-pb]'); if (!b || b.disabled) return;
     const was = b.dataset.pb;
     if (was.startsWith('x-') && BLOECKE[B.w.art]){ BLOECKE[B.w.art].klick(b, zeichnen, el); return; }
+    if (was === 'cabo'){   // ohne neu zu zeichnen, damit eingetippte Summen stehen bleiben
+      B.caboWahl = B.caboWahl === b.dataset.pid ? '' : b.dataset.pid; blockSpeichern();
+      for (const x of $$('.pb-cabo', el)) x.setAttribute('aria-pressed', String(x.dataset.pid === B.caboWahl));
+      return;
+    }
     if (was === 'sieger'){ const pid = b.dataset.pid; B.gewinner = B.gewinner.includes(pid) ? B.gewinner.filter(x => x !== pid) : [...B.gewinner, pid]; blockSpeichern(); zeichnen(); }
     if (was === 'platz'){ B.plaetze.push(b.dataset.pid); blockSpeichern(); zeichnen(); }
     if (was === 'platz-zurueck'){ B.plaetze.pop(); blockSpeichern(); zeichnen(); }
@@ -5509,23 +5554,40 @@ function punkteblockZeigen(){
       const felder = $$('.pb-wert', el);
       if (!felder.some(x => x.value.trim() !== '')){ toast('Bitte die Punkte der Runde eintragen.', 'fehler'); if (felder[0]) felder[0].focus(); return; }
       if (felder.some(x => x.value.trim() !== '' && !Number.isFinite(Number(x.value.replace(',', '.'))))){ toast('Bitte nur Zahlen eintragen.', 'fehler'); return; }
-      const r = {}; for (const x of felder) r[x.dataset.pid] = Number(x.value.replace(',', '.')) || 0;
+      let r = {}; for (const x of felder) r[x.dataset.pid] = Number(x.value.replace(',', '.')) || 0;
+      const meld = [], nm = pid => (B.mit.find(p => p.pid === pid) || {}).name || '?';
+      if (B.w.art === 'grenze' && B.w.cabo){
+        const leer = felder.find(x => x.value.trim() === '');
+        if (leer){ toast('Bitte bei allen die Kartensumme eintragen (auch 0).', 'fehler'); leer.focus(); return; }
+        if (Object.values(r).some(v => !Number.isInteger(v) || v < 0 || v > 50)){ toast('Eine Kartensumme liegt bei Cabo zwischen 0 und 50 (höchstens 12 + 12 + 13 + 13).', 'fehler'); return; }
+        if (!B.caboWahl || !(B.caboWahl in r)){ toast('Bitte beim Ansager „Cabo“ antippen.', 'fehler'); return; }
+        const c = caboPunkte(r, B.caboWahl);
+        r = { ...c.p, _roh:r, _cabo:B.caboWahl, ...(c.kami ? { _kami:c.kami } : {}) };
+        if (c.kami) meld.push(`💥 Kamikaze von ${nm(c.kami)} – alle anderen bekommen 50`);
+        else if (c.strafe) meld.push(`${c.sieger.map(nm).join(' und ')} ${c.sieger.length > 1 ? 'haben' : 'hat'} die kleinste Summe – ${nm(r._cabo)} bekommt +5`);
+        else meld.push(`✓ Cabo! ${nm(r._cabo)} hat die kleinste Summe – 0 Punkte`);
+        delete B.caboWahl;
+      }
       B.runden.push(r);
       if (B.w.art === 'grenze'){
         const sum = blockSummen();
         if (B.w.halb){
           // Wer genau auf der Grenze landet, wird immer halbiert – auch wenn jemand anderes in dieser Runde darüber kommt (dann zählt er mit der Hälfte)
           const genau = B.mit.filter(p => sum[p.pid] === B.w.grenze);
-          if (genau.length){ r._halb = genau.map(p => p.pid); toast(`🎯 Genau ${B.w.grenze}! ${genau.map(p => p.name).join(' und ')} ${genau.length > 1 ? 'fallen' : 'fällt'} auf ${B.w.grenze / 2} zurück`); }
+          if (genau.length){ r._halb = genau.map(p => p.pid); meld.push(`🎯 Genau ${B.w.grenze}! ${genau.map(p => p.name).join(' und ')} ${genau.length > 1 ? 'fallen' : 'fällt'} auf ${B.w.grenze / 2} zurück`); }
           if (Object.values(blockSummen()).some(v => v > B.w.grenze)) B.ende = true;   // jemand ist darüber: Schluss
         } else if (Object.values(sum).some(v => v >= B.w.grenze)) B.ende = true;
       }
+      if (meld.length) toast(meld.join(' · '));
       blockSpeichern(); zeichnen();
       if (!B.ende){ const erstes = $('.pb-wert', el); if (erstes) erstes.focus(); }
     }
     if (was === 'korrigieren'){
-      const r = B.runden.pop(); B.ende = false; blockSpeichern(); zeichnen();
-      if (r) for (const x of $$('.pb-wert', el)) if (x.dataset.pid in r) x.value = r[x.dataset.pid];
+      const r = B.runden.pop(); B.ende = false;
+      if (r && r._roh) B.caboWahl = r._cabo || '';       // Cabo: wieder die Kartensummen und den Ansager zeigen
+      blockSpeichern(); zeichnen();
+      const werte = r && r._roh ? r._roh : r;
+      if (werte) for (const x of $$('.pb-wert', el)) if (x.dataset.pid in werte) x.value = werte[x.dataset.pid];
     }
     if (was === 'beenden'){ B.ende = true; blockSpeichern(); zeichnen(); }
     if (was === 'weiter'){ B.ende = false; blockSpeichern(); zeichnen(); }
@@ -8240,6 +8302,7 @@ const HILFE = [
     <li>Der Punkteblock bleibt auf dem Gerät erhalten, auch wenn die App zwischendurch zu ist – oben steht dann <b>Punkteblock läuft … Weiter</b>.</li>
     <li><b>📷 Dixit-Karten sortieren:</b> Beim Spiel unter den Erweiterungen <b>Gemischte Karten sortieren</b> (oder im Dixit-Block „📷 sortieren“). Antippen, was gemischt ist, <b>Kamera starten</b>, erst kurz nur den Tisch zeigen, dann eine Karte nach der anderen in den Rahmen legen. Die App sagt die Erweiterung an („Quest 12“) und zählt bis 84. Ist sie unsicher, fragt sie mit zwei Knöpfen nach; doppelt gezeigte Karten erkennt sie („schon gezählt“). Ein Stapel von Hand antippen zählt eine Karte dazu, <b>Rückgängig</b> nimmt die letzte zurück. Spiegelt die Karte, das Handy etwas kippen. Der Zählstand bleibt auf dem Gerät, bis du „wieder bei 0 anfangen“ tippst.</li>
     <li>Damit das geht, braucht die App einmalig die <b>Kartendaten</b>: Dafür werden die Kartenübersichten des Verlags gelesen, und von jeder Karte bleibt nur ein grobes Farbmuster – keine Bilder. Das stößt der Admin im Sortier-Fenster an (dauert ein paar Minuten).</li>
+    <li><b>Cabo – Punkte:</b> Trag die Kartensummen ein, wie sie liegen, und tippe beim Ansager auf <b>Cabo</b>. Die App rechnet nach der Spielregel: Die kleinste Summe bekommt 0, alle anderen ihre Summe. Hat der Ansager nicht die kleinste Summe, bekommt er seine Summe + 5. Bei Gleichstand gewinnt der Ansager allein – ist er nicht dabei, bekommen alle mit der kleinsten Summe 0. <b>Kamikaze</b> (12, 12, 13, 13 = 50) erkennt die App von selbst: er 0, alle anderen 50. In der Rundentabelle steht C beim Ansager (C+5 rot, wenn er nicht die kleinste hatte), 💥 bei Kamikaze und in Klammern die Kartensumme, wenn sie nicht gleich den Punkten ist. „Letzte Runde ändern“ holt Summen und Ansager zurück.</li>
     <li><b>Cabo – genau 100:</b> Wer nach einer Runde genau auf 100 landet, wird halbiert (50) und es geht weiter – in der Rundentabelle steht dann ½. Schluss ist erst, wenn jemand über 100 kommt – wer in dieser letzten Runde genau 100 hat, wird trotzdem halbiert und geht mit 50 in die Wertung. Bei „Bis zur Grenze“ lässt sich das für jedes Spiel ankreuzen.</li>
     <li><b>📜 Verlauf:</b> Unter „Gespielt“ hat jede mit Spielblock gespeicherte Partie einen Verlauf zum Aufklappen – alle Runden bzw. das ganze Blatt, so wie es beim Speichern aussah – für alle Mitspieler sichtbar, nicht nur für den, der geschrieben hat. Gilt für Partien ab Version 2.16.</li>
     <li><b>📡 Live teilen:</b> Beim Start eines Spielblocks ankreuzen (vorgewählt, sobald Spieler aus mehreren Haushalten mitspielen). Dann sehen die anderen im Spielkreis oben in ihrer App „📡 Dixit läuft bei … · Runde 4“ und können mit <b>Ansehen</b> das Blatt mitverfolgen – nur ansehen, eintragen kann weiter nur, wer zählt. Der Stand kommt etwa alle 10 bis 20 Sekunden an. Im laufenden Block lässt es sich aus- und wieder einschalten; nach dem Speichern oder Verwerfen ist es von selbst vorbei. Geht bei allen Blöcken außer denen, bei denen ohnehin jeder auf seinem Handy spielt.</li>
@@ -8406,6 +8469,9 @@ function NUR_ADMIN(t){ return { t, admin:true }; }
 function neuSichtbar(n){ return typeof n === 'string' || !n.admin || E.admin; }
 function neuText(n){ return typeof n === 'string' ? n : n.t; }
 const VERSIONEN = [
+  { v:'v2.20', datum:'24.12.2026', neu:[
+    'Cabo-Spielblock nach der Spielregel: Kartensummen eintragen, wie sie liegen, und antippen, wer Cabo gesagt hat – die App rechnet die Punkte aus (kleinste Summe 0, Ansager ohne kleinste Summe +5, Gleichstand, Kamikaze 50 für alle anderen); in der Rundentabelle stehen C, C+5, 💥 und die Kartensumme'
+  ]},
   { v:'v2.19', datum:'13.12.2026', neu:[
     { t:'Neu für den Admin: „Was ist los?“ unter Einstellungen – neue und geänderte Spiele, gespielte Partien, Termine und Abstimmungen, neue Geräte und Updates sowie welche Spiele sich wer angeschaut hat (30 Tage, mit Filter und „neu“-Punkten)', admin:true }
   ]},
