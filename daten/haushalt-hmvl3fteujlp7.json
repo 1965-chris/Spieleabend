@@ -73,10 +73,11 @@
    "wertung": {
     "art": "grenze",
     "grenze": 100,
-    "sieger": "tief"
+    "sieger": "tief",
+    "halb": true
    },
    "erstellt": 1798045135470,
-   "geaendert": 1798045135470
+   "geaendert": 1798141810545
   },
   {
    "id": "smvmysq1arcxg",
@@ -1104,7 +1105,7 @@
    "app": true,
    "version": "v2.19",
    "erst": 1792864131177,
-   "zuletzt": 1798141744903,
+   "zuletzt": 1798141812487,
    "name": "iPhone 16pro Max / Christian",
    "nameStand": 1792941230430,
    "push": {
