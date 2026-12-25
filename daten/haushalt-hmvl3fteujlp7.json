@@ -1839,6 +1839,17 @@
       "gast:Micharla": 2
      },
      "_cabo": "gast:Micharla"
+    },
+    {
+     "pmvl9layukjpl": 5,
+     "pmvl9l3p8z309": 45,
+     "gast:Micharla": 0,
+     "_roh": {
+      "pmvl9layukjpl": 5,
+      "pmvl9l3p8z309": 45,
+      "gast:Micharla": 2
+     },
+     "_cabo": "gast:Micharla"
     }
    ],
    "plaetze": [],
@@ -1848,9 +1859,8 @@
    "start": 1798211323440,
    "kreis": "kmvl9jqd69inu",
    "blatt": {},
-   "caboWahl": "gast:Micharla",
    "hid": "hmvl3fteujlp7",
-   "stand": 1798215975834
+   "stand": 1798215991403
   }
  },
  "geloescht": {
