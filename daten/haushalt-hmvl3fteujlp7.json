@@ -1525,7 +1525,7 @@
    "app": true,
    "version": "v2.22",
    "erst": 1792864131177,
-   "zuletzt": 1798215978809,
+   "zuletzt": 1798219593682,
    "name": "iPhone 16pro Max / Christian",
    "nameStand": 1792941230430,
    "push": {
@@ -1854,13 +1854,13 @@
    ],
    "plaetze": [],
    "gewinner": [],
-   "ende": false,
+   "ende": true,
    "datum": "2026-12-25",
    "start": 1798211323440,
    "kreis": "kmvl9jqd69inu",
    "blatt": {},
    "hid": "hmvl3fteujlp7",
-   "stand": 1798215991403
+   "stand": 1798219591756
   }
  },
  "geloescht": {
