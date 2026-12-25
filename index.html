@@ -36,12 +36,16 @@
 html{-webkit-text-size-adjust:100%;touch-action:manipulation}
 /* Schnelles Tippen (z. B. auf + und −) soll weder zoomen noch Text markieren */
 button,summary,.chip,.stepper,.tabs,.karte,.zeile,.knopf,.knopf-rund,.hh,.treffer,.vorschlag,label.schalter-zeile{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;touch-action:manipulation}
+/* App-Gerüst: Kopf oben, Leiste unten, dazwischen scrollt nur der Inhalt (#rolle).
+   Die Seite selbst scrollt nicht – so kann iOS die untere Leiste beim Scrollen nicht mehr mitten in die App schieben. */
+html,body{height:100%;overflow:hidden;overscroll-behavior:none}
 body{
   margin:0; background:var(--grund); color:var(--tinte);
   font:16px/1.45 var(--text);
-  padding-bottom:calc(var(--tabhoehe) + env(safe-area-inset-bottom) + 24px);
+  display:flex; flex-direction:column;
   -webkit-tap-highlight-color:transparent;
 }
+.rolle{flex:1 1 auto;min-height:0;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;overscroll-behavior-y:contain;padding-bottom:24px}
 body.modal-offen{overflow:hidden}
 button,input,select,textarea{font:inherit;color:inherit}
 button{cursor:pointer}
@@ -53,9 +57,8 @@ button{cursor:pointer}
 
 /* ---------- Kopf ---------- */
 .kopf{
-  position:sticky; top:0; z-index:20;
-  background:color-mix(in srgb, var(--grund) 92%, transparent);
-  -webkit-backdrop-filter:blur(12px); backdrop-filter:blur(12px);
+  position:relative; z-index:20; flex:none;
+  background:var(--grund);
   padding:calc(env(safe-area-inset-top) + 10px) 16px 10px;
 }
 .kopf-innen{max-width:1000px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:12px}
@@ -455,7 +458,7 @@ a.knopf{text-decoration:none}
 
 /* ---------- Tableiste ---------- */
 .tabs{
-  position:fixed;left:0;right:0;bottom:0;z-index:30;background:var(--karte);border-top:1px solid var(--linie);
+  position:relative;flex:none;z-index:30;background:var(--karte);border-top:1px solid var(--linie);
   padding-bottom:env(safe-area-inset-bottom);
 }
 .tabs-innen{max-width:640px;margin:0 auto;display:grid;grid-auto-flow:column;grid-auto-columns:1fr;height:var(--tabhoehe)}
@@ -1154,6 +1157,7 @@ details summary{cursor:pointer;color:var(--filz);font-weight:600;font-size:14.5p
   </div>
 </header>
 
+<div class="rolle" id="rolle">
 <main>
   <div id="update-hinweis"></div>
   <div id="install-hinweis"></div>
@@ -1206,6 +1210,7 @@ details summary{cursor:pointer;color:var(--filz);font-weight:600;font-size:14.5p
     <div id="einstellungen-inhalt"></div>
   </section>
 </main>
+</div>
 
 <button class="plus" id="plus" type="button" aria-label="Spiel eintragen"><svg class="ic" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button>
 
@@ -1228,7 +1233,7 @@ details summary{cursor:pointer;color:var(--filz);font-weight:600;font-size:14.5p
    Daten:  daten/haushalt-<id>.json  (eine Datei pro Haushalt)
    Fotos:  bilder/<spiel>-<zeit>.jpg (eine Datei pro Foto)
    ===================================================================== */
-const VERSION = 'v2.21';
+const VERSION = 'v2.22';
 /* Erhöht sich, wenn neue Angaben dazukommen (2 = Mitspieler). Dann holt jedes Gerät einmal alle Dateien neu,
    damit nichts fehlt, was eine ältere App-Version beim Laden weggelassen hat. */
 const DATENSTAND = 2;
@@ -8482,6 +8487,9 @@ function NUR_ADMIN(t){ return { t, admin:true }; }
 function neuSichtbar(n){ return typeof n === 'string' || !n.admin || E.admin; }
 function neuText(n){ return typeof n === 'string' ? n : n.t; }
 const VERSIONEN = [
+  { v:'v2.22', datum:'25.12.2026', neu:[
+    'Flüssigeres Scrollen: Die untere Leiste und der Kopf stehen jetzt fest – iOS kann die Leiste beim Scrollen nicht mehr mitten in die App schieben'
+  ]},
   { v:'v2.21', datum:'24.12.2026', neu:[
     'Rundentabelle: Die Punkte stehen jetzt sauber untereinander, die Zeichen (C, C+5, 💥, Kartensumme, ½) rechts daneben',
     'Spielblock: Nach „Runde speichern“ klappt am Handy nicht mehr gleich wieder die Zahlentastatur auf'
@@ -10864,7 +10872,7 @@ function seiteZeigen(name){
   $('#plus').classList.toggle('versteckt', name !== 'spiele' || !Object.keys(D.haushalte).length);
   kreisLeisteZeigen();
   renderSeite(name);
-  window.scrollTo(0, 0);
+  window.scrollTo(0, 0); const ro = $('#rolle'); if (ro) ro.scrollTop = 0;
 }
 function renderSeite(name){
   if (name === 'spiele') renderSpiele();
@@ -10978,12 +10986,13 @@ hoeheMerken();
 function eingabeAktiv(){ const a = document.activeElement; return !!(a && a.matches && a.matches('input:not([type=range]):not([type=checkbox]), textarea, select, [contenteditable]')); }
 function ansichtPruefen(){
   if (eingabeAktiv()) return;
+  if (window.scrollY || window.scrollX) window.scrollTo(0, 0);    // die Seite selbst scrollt nie – iOS schiebt sie beim Tippen manchmal hoch
   const vv = window.visualViewport;
   const zuKlein = (hoechsteHoehe[ausrichtung()] || 0) - window.innerHeight > 4 || (vv && vv.scale < 1.02 && window.innerHeight - vv.height > 4);
   if (!zuKlein) return;
-  const y = window.scrollY, rollen = $$('.sheet').map(x => [x, x.scrollTop]);
+  const rollen = [...$$('.sheet'), $('#rolle')].filter(Boolean).map(x => [x, x.scrollTop]);
   document.body.style.display = 'none'; void document.body.offsetHeight; document.body.style.display = '';
-  window.scrollTo(window.scrollX, y); for (const [x, t] of rollen) x.scrollTop = t;
+  window.scrollTo(0, 0); for (const [x, t] of rollen) x.scrollTop = t;
 }
 addEventListener('resize', () => { if (!eingabeAktiv()) hoeheMerken(); });
 document.addEventListener('focusout', () => setTimeout(ansichtPruefen, 160));
