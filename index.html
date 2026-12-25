@@ -379,6 +379,10 @@ a.knopf{text-decoration:none}
 .partie-verlauf > summary::-webkit-details-marker{display:none}
 .partie-verlauf[open] > summary{margin-bottom:8px}
 .partie-verlauf .verlauf{border:1px solid var(--linie);border-radius:12px;padding:10px;overflow-x:auto}
+.gaeste-namen{margin-top:8px}
+.gaeste-namen summary{list-style:none;cursor:pointer;display:inline-block;margin-bottom:6px}
+.gaeste-namen summary::-webkit-details-marker{display:none}
+.gaeste-namen .eingabe{margin-bottom:6px}
 .pb-zeile.cabo{grid-template-columns:minmax(0,1fr) auto 58px 76px;gap:8px}
 .pb-cabo{height:40px;border-radius:999px;border:1.5px solid var(--linie);background:var(--karte);color:var(--leise);font-weight:700;font-size:13px;padding:0 6px}
 .pb-cabo[aria-pressed="true"]{background:var(--filz);border-color:var(--filz);color:var(--filz-tinte)}
@@ -1233,7 +1237,7 @@ details summary{cursor:pointer;color:var(--filz);font-weight:600;font-size:14.5p
    Daten:  daten/haushalt-<id>.json  (eine Datei pro Haushalt)
    Fotos:  bilder/<spiel>-<zeit>.jpg (eine Datei pro Foto)
    ===================================================================== */
-const VERSION = 'v2.22';
+const VERSION = 'v2.23';
 /* Erhöht sich, wenn neue Angaben dazukommen (2 = Mitspieler). Dann holt jedes Gerät einmal alle Dateien neu,
    damit nichts fehlt, was eine ältere App-Version beim Laden weggelassen hat. */
 const DATENSTAND = 2;
@@ -5025,6 +5029,34 @@ function allePartien(){
 }
 function partienZu(name){ const k = nameSchluessel(name); return allePartien().filter(p => nameSchluessel(p.name) === k); }
 function zuletztMap(){ const m = new Map(); for (const p of allePartien()){ const k = nameSchluessel(p.name); if (!m.has(k) || m.get(k) < p.datum) m.set(k, p.datum); } return m; }
+/* Gast umbenennen: Gäste haben keine eigene Kennung, ihr Name steckt in „gast:Name“. Also überall genau diese Angabe ersetzen
+   (Mitspieler, Punkte, Runden, Gewinner, Blatt …) – als ganze JSON-Zeichenkette, damit nichts anderes getroffen wird. */
+function gastUmbenennen(obj, alt, neu){
+  if (!obj || alt === neu) return obj;
+  const x = JSON.parse(JSON.stringify(obj).split(JSON.stringify('gast:' + alt)).join(JSON.stringify('gast:' + neu)));
+  if (Array.isArray(x.mit)) for (const m of x.mit) if (m && typeof m === 'object' && m.pid === 'gast:' + neu) m.name = neu;
+  return x;
+}
+/* Neue Gästenamen prüfen: nicht leer, höchstens 20 Zeichen, keine zwei gleich. Liefert [[alt, neu], …] oder eine Fehlermeldung. */
+function gaesteNamenPruefen(paare){
+  const neu = paare.map(([a, n]) => [a, String(n || '').trim().slice(0, 20)]);
+  if (neu.some(([, n]) => !n)) return 'Ein Gast braucht einen Namen.';
+  const k = neu.map(([, n]) => n.toLowerCase());
+  if (new Set(k).size !== k.length) return 'Zwei Gäste können nicht gleich heißen.';
+  return neu.filter(([a, n]) => a !== n);
+}
+function gaesteSheet(namen, beimSpeichern){
+  const s = sheet(`<form novalidate><div class="sheet-kopf"><h2>Gäste bearbeiten</h2><button class="knopf-rund" type="button" data-zu aria-label="Schließen">${ic('x')}</button></div>
+    <p class="text-leise" style="margin-top:-6px">Namen der Gäste ändern – Punkte und Runden bleiben erhalten.</p>
+    ${namen.map((n, i) => `<label class="feld"><span class="feld-titel">Gast ${i + 1}</span><input class="eingabe" data-gast-alt="${esc(n)}" value="${esc(n)}" maxlength="20" autocomplete="off" autocapitalize="words"></label>`).join('')}
+    <div class="sheet-fuss"><button class="knopf rahmen" type="button" data-zu>Abbrechen</button><button class="knopf" type="submit">Speichern</button></div></form>`);
+  $('form', s).addEventListener('submit', e => {
+    e.preventDefault();
+    const erg = gaesteNamenPruefen($$('[data-gast-alt]', s).map(x => [x.dataset.gastAlt, x.value]));
+    if (typeof erg === 'string'){ toast(erg, 'fehler'); return; }
+    s.schliessen(); if (erg.length) beimSpeichern(erg);
+  });
+}
 function spielerName(pid){
   if (pid.startsWith('gast:')) return pid.slice(5);
   if (pid.startsWith('hh:')) return (D.haushalte[pid.slice(3)] || {}).name || '?';
@@ -5056,6 +5088,7 @@ function gewinnerGruppen(){
 function partieSheet(sp, { datum = '', tid = '', eintrag = null, danach = null } = {}){
   if (!meinHaushaltGueltig()){ toast('Wähle zuerst deinen Haushalt.', 'fehler'); return; }
   const vor = eintrag ? eintrag.gewinner : [];
+  const gaesteP = eintrag ? [...new Set([...(eintrag.mit || []), ...(eintrag.gewinner || [])])].filter(x => x.startsWith('gast:')) : [];
   const anwesend = new Set(R.anwesend || []);
   const gruppen = gewinnerGruppen().map(g => ({ ...g, leute:anwesend.size && !eintrag ? [...g.leute].sort((a, b) => (anwesend.has(b.pid) ? 1 : 0) - (anwesend.has(a.pid) ? 1 : 0)) : g.leute }));
   const namen = [sp.name, ...variantenVon(sp)];
@@ -5066,6 +5099,10 @@ function partieSheet(sp, { datum = '', tid = '', eintrag = null, danach = null }
     <div class="feld"><span class="feld-titel">Wer hat gewonnen?</span>
       ${gruppen.map(g => `<div class="spieler-gruppe"><p class="spieler-hh">${figur(g.h.farbe, 14)}${esc(g.h.name)}</p>
         <div class="chips" data-gruppe="gewinner" data-mehrfach="1">${g.leute.map(p => `<button type="button" class="chip anw-chip" style="--hf:${esc(g.h.farbe)}" data-wert="${esc(p.pid)}" aria-pressed="${vor.includes(p.pid)}">${esc(p.name)}</button>`).join('')}</div></div>`).join('')}
+      ${gaesteP.length ? `<div class="spieler-gruppe"><p class="spieler-hh">Gäste</p>
+        <div class="chips" data-gruppe="gewinner" data-mehrfach="1">${gaesteP.map(pid => `<button type="button" class="chip anw-chip" style="--hf:#8A93A0" data-wert="${esc(pid)}" aria-pressed="${vor.includes(pid)}">${esc(pid.slice(5))}</button>`).join('')}</div>
+        <details class="gaeste-namen"><summary class="knopf-link">✏️ Namen der Gäste ändern</summary>
+          ${gaesteP.map(pid => `<input class="eingabe" data-gast-alt="${esc(pid.slice(5))}" value="${esc(pid.slice(5))}" maxlength="20" autocomplete="off" autocapitalize="words" aria-label="Name von ${esc(pid.slice(5))}">`).join('')}</details></div>` : ''}
       <p class="block-hinweis">Mehrere antippen bei einem Team. Ohne Gewinner geht auch.</p></div>
     <div class="sheet-fuss">${eintrag ? `<button class="knopf gefahr" type="button" data-weg>${ic('muell')}Löschen</button>` : '<button class="knopf rahmen" type="button" data-zu>Abbrechen</button>'}<button class="knopf" type="submit">Speichern</button></div></form>`, { klasse:'gross' });
   const f = $('form', s);
@@ -5079,7 +5116,10 @@ function partieSheet(sp, { datum = '', tid = '', eintrag = null, danach = null }
     const kreis = eintrag && eintrag.kreis ? eintrag.kreis
       : kreisVorschlag(kreisKandidaten([...new Set([...partieHaushalte(mein.id, [...((eintrag && eintrag.mit) || []), ...gewinner]), ...(tt ? tt.haushalte : [])])]));
     const name = (namen.length > 1 && gewaehlteChips($('[data-gruppe="p-variante"]', s))[0]) || name0;
-    const p = partieNorm({ ...(eintrag || {}), kreis, id:eintrag ? eintrag.id : neueId('g'), datum:d, name, sid:sp.id, shid:sp.ausgeliehenVon || sp.hid, gewinner, tid:eintrag ? eintrag.tid : tid, stand:Date.now() });
+    const umb = gaesteNamenPruefen($$('[data-gast-alt]', s).map(x => [x.dataset.gastAlt, x.value]));
+    if (typeof umb === 'string'){ toast(umb, 'fehler'); return; }
+    let p = partieNorm({ ...(eintrag || {}), kreis, id:eintrag ? eintrag.id : neueId('g'), datum:d, name, sid:sp.id, shid:sp.ausgeliehenVon || sp.hid, gewinner, tid:eintrag ? eintrag.tid : tid, stand:Date.now() });
+    for (const [a, n] of umb) p = partieNorm(gastUmbenennen(p, a, n));
     mein.partien = [...(mein.partien || []).filter(x => x.id !== p.id), p];
     toast(gewinner.length ? `Eingetragen – 🏆 ${gewinner.map(spielerName).join(', ')}` : 'Eingetragen');
     fertig(`${name} gespielt`);
@@ -5543,12 +5583,18 @@ function punkteblockZeigen(){
     <p class="text-leise" style="margin-top:-6px">${esc(wertungText(B.w))}${erwText(B.name, B.erw) ? ` · mit ${esc(erwText(B.name, B.erw))}` : ''}</p>
     ${blockKartenHtml(B)}
     <p class="text-klein" style="margin:-4px 0 10px" data-live-zeile>${B.live ? '📡 <b>Live geteilt</b> – die anderen sehen mit' : 'Nicht live geteilt'} · <button class="knopf-link" type="button" data-live-um>${B.live ? 'ausschalten' : 'live teilen'}</button></p>
+    ${B.mit.some(p => p.pid.startsWith('gast:')) ? `<p class="text-klein" style="margin:-6px 0 10px"><button class="knopf-link" type="button" data-gaeste-um>✏️ Gäste bearbeiten</button></p>` : ''}
     <div data-pb-inhalt></div>
     <button class="knopf gefahr breit" type="button" data-pb-weg style="margin-top:18px">${ic('muell')}Punkteblock verwerfen</button>
     <p class="block-hinweis">Schließen geht jederzeit – der Punkteblock bleibt auf diesem Gerät erhalten.</p>`, { klasse:'gross', beimSchliessen:blockHinweisZeigen });
   const el = $('[data-pb-inhalt]', s);
   const zeichnen = () => { el.innerHTML = blockInhaltHtml(); };
   zeichnen();
+  const gk = $('[data-gaeste-um]', s);
+  if (gk) gk.addEventListener('click', () => gaesteSheet(B.mit.filter(p => p.pid.startsWith('gast:')).map(p => p.pid.slice(5)), paare => {
+    for (const [a, n] of paare) B = gastUmbenennen(B, a, n);
+    blockSpeichern(); zeichnen(); toast(paare.length > 1 ? 'Gäste umbenannt' : `Jetzt „${paare[0][1]}“`);
+  }));
   el.addEventListener('keydown', e => {
     if (e.key !== 'Enter' || !e.target.matches('.pb-wert')) return;
     e.preventDefault();
@@ -8323,6 +8369,7 @@ const HILFE = [
     <li><b>Cabo – Punkte:</b> Trag die Kartensummen ein, wie sie liegen, und tippe beim Ansager auf <b>Cabo</b>. Die App rechnet nach der Spielregel: Die kleinste Summe bekommt 0, alle anderen ihre Summe. Hat der Ansager nicht die kleinste Summe, bekommt er seine Summe + 5. Bei Gleichstand gewinnt der Ansager allein – ist er nicht dabei, bekommen alle mit der kleinsten Summe 0. <b>Kamikaze</b> (12, 12, 13, 13 = 50) erkennt die App von selbst: er 0, alle anderen 50. In der Rundentabelle steht C beim Ansager (C+5 rot, wenn er nicht die kleinste hatte), 💥 bei Kamikaze und in Klammern die Kartensumme, wenn sie nicht gleich den Punkten ist. „Letzte Runde ändern“ holt Summen und Ansager zurück.</li>
     <li><b>Cabo – genau 100:</b> Wer nach einer Runde genau auf 100 landet, wird halbiert (50) und es geht weiter – in der Rundentabelle steht dann ½. Schluss ist erst, wenn jemand über 100 kommt – wer in dieser letzten Runde genau 100 hat, wird trotzdem halbiert und geht mit 50 in die Wertung. Bei „Bis zur Grenze“ lässt sich das für jedes Spiel ankreuzen.</li>
     <li><b>📜 Verlauf:</b> Unter „Gespielt“ hat jede mit Spielblock gespeicherte Partie einen Verlauf zum Aufklappen – alle Runden bzw. das ganze Blatt, so wie es beim Speichern aussah – für alle Mitspieler sichtbar, nicht nur für den, der geschrieben hat. Gilt für Partien ab Version 2.16.</li>
+    <li><b>Gäste:</b> Wer nicht in der App ist, kommt beim Start mit „Name eines Gastes“ und <b>+</b> dazu. Vertippt? Im laufenden Spielblock oben auf <b>✏️ Gäste bearbeiten</b> tippen – Punkte und Runden bleiben. Bei einer gespeicherten Partie geht das über den Stift (Partie ändern) und <b>✏️ Namen der Gäste ändern</b>; dort lassen sich Gäste auch als Gewinner antippen.</li>
     <li><b>📡 Live teilen:</b> Beim Start eines Spielblocks ankreuzen (vorgewählt, sobald Spieler aus mehreren Haushalten mitspielen). Dann sehen die anderen im Spielkreis oben in ihrer App „📡 Dixit läuft bei … · Runde 4“ und können mit <b>Ansehen</b> das Blatt mitverfolgen – nur ansehen, eintragen kann weiter nur, wer zählt. Der Stand kommt etwa alle 10 bis 20 Sekunden an. Im laufenden Block lässt es sich aus- und wieder einschalten; nach dem Speichern oder Verwerfen ist es von selbst vorbei. Geht bei allen Blöcken außer denen, bei denen ohnehin jeder auf seinem Handy spielt.</li>
     <li><b>Wer sieht die Ergebnisse?</b> Nur die Haushalte des Spielkreises, in dem gespielt wurde (und der Admin). Die App nimmt den Kreis, zu dem alle Mitspieler gehören – passen mehrere, wählst du ihn im Punkteblock unter „Wer sieht das Ergebnis?“. Sind die Mitspieler in keinem gemeinsamen Kreis, sehen es nur ihre Haushalte.</li>
     <li>Ohne Punkteblock: <b>Nur Gewinner nachtragen</b> mit Datum und Gewinner (mehrere bei einem Team).</li>
@@ -8487,6 +8534,10 @@ function NUR_ADMIN(t){ return { t, admin:true }; }
 function neuSichtbar(n){ return typeof n === 'string' || !n.admin || E.admin; }
 function neuText(n){ return typeof n === 'string' ? n : n.t; }
 const VERSIONEN = [
+  { v:'v2.23', datum:'25.12.2026', neu:[
+    'Gäste bearbeiten: Im laufenden Spielblock oben „✏️ Gäste bearbeiten“ – Namen ändern, Punkte und Runden bleiben',
+    'Partie ändern: Gäste stehen jetzt mit drin – als Gewinner wählbar und unter „✏️ Namen der Gäste ändern“ umbenennbar (vorher ging ein Gast als Gewinner beim Ändern verloren)'
+  ]},
   { v:'v2.22', datum:'25.12.2026', neu:[
     'Flüssigeres Scrollen: Die untere Leiste und der Kopf stehen jetzt fest – iOS kann die Leiste beim Scrollen nicht mehr mitten in die App schieben'
   ]},
