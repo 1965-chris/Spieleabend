@@ -1525,7 +1525,7 @@
    "app": true,
    "version": "v2.22",
    "erst": 1792864131177,
-   "zuletzt": 1798215310007,
+   "zuletzt": 1798215716070,
    "name": "iPhone 16pro Max / Christian",
    "nameStand": 1792941230430,
    "push": {
@@ -1837,8 +1837,9 @@
    "start": 1798211323440,
    "kreis": "kmvl9jqd69inu",
    "blatt": {},
+   "caboWahl": "gast:Micharla",
    "hid": "hmvl3fteujlp7",
-   "stand": 1798215323579
+   "stand": 1798215714225
   }
  },
  "geloescht": {
