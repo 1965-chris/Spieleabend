@@ -1786,7 +1786,7 @@
    "app": true,
    "version": "v2.24",
    "erst": 1792875164293,
-   "zuletzt": 1798294005920,
+   "zuletzt": 1798294518321,
    "name": "iPad Christian",
    "nameStand": 1792875867192,
    "push": {
@@ -1996,8 +1996,9 @@
    "start": 1798293202890,
    "kreis": "kmvl9jqd69inu",
    "blatt": {},
+   "caboWahl": "pmvl9l3p8z309",
    "hid": "hmvl3fteujlp7",
-   "stand": 1798294022313
+   "stand": 1798294516406
   }
  },
  "geloescht": {
