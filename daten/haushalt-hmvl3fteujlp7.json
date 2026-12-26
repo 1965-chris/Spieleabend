@@ -1974,6 +1974,19 @@
       "pmvlefhlltxh1": 2
      },
      "_cabo": "pmvlefhlltfpt"
+    },
+    {
+     "pmvl9layukjpl": 17,
+     "pmvl9l3p8z309": 12,
+     "pmvlefhlltfpt": 13,
+     "pmvlefhlltxh1": 0,
+     "_roh": {
+      "pmvl9layukjpl": 17,
+      "pmvl9l3p8z309": 12,
+      "pmvlefhlltfpt": 8,
+      "pmvlefhlltxh1": 5
+     },
+     "_cabo": "pmvlefhlltfpt"
     }
    ],
    "plaetze": [],
@@ -1983,9 +1996,8 @@
    "start": 1798293202890,
    "kreis": "kmvl9jqd69inu",
    "blatt": {},
-   "caboWahl": "pmvlefhlltfpt",
    "hid": "hmvl3fteujlp7",
-   "stand": 1798294003986
+   "stand": 1798294022313
   }
  },
  "geloescht": {
