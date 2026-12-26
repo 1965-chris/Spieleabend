@@ -1947,6 +1947,18 @@
       "pmvl9l3p8z309": 3,
       "pmvlefhlltxh1": 0
      }
+    },
+    {
+     "erz": "pmvlefhlltxh1",
+     "tipps": {
+      "pmvl9layukjpl": "pmvlefhlltxh1",
+      "pmvl9l3p8z309": "pmvlefhlltxh1"
+     },
+     "p": {
+      "pmvl9layukjpl": 2,
+      "pmvl9l3p8z309": 2,
+      "pmvlefhlltxh1": 0
+     }
     }
    ],
    "plaetze": [],
@@ -1960,14 +1972,12 @@
     "quest"
    ],
    "dx": {
-    "erz": 2,
-    "tipps": {
-     "pmvl9layukjpl": "pmvlefhlltxh1"
-    },
+    "erz": 3,
+    "tipps": {},
     "ziel": 30
    },
    "hid": "hmvl3fteujlp7",
-   "stand": 1798286482194
+   "stand": 1798286492196
   }
  },
  "geloescht": {
