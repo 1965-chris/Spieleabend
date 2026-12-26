@@ -16,6 +16,7 @@
   "n:nmvnon9z9bovg",
   "t:tmwbt9adxz3bk",
   "t:tmxezdly6a8gr",
+  "t:tmy4pfc592goj",
   "v:amvnq9o9n63es",
   "v:amvnxqo9ezzjk",
   "v:amvqp2hnokqeq",
@@ -130,10 +131,16 @@
    "titel": "Neuer Termin: 🎲 Spieleabend",
    "an": 4,
    "ok": 4
+  },
+  {
+   "zeit": 1798306792522,
+   "titel": "Neuer Termin: 🎲 Spieleabend",
+   "an": 4,
+   "ok": 4
   }
  ],
  "geraete": 5,
- "zeit": 1796751383447,
+ "zeit": 1798306792522,
  "karten": {
   "id": "kartenmwb3hm7a",
   "zeit": 1794339654324,
