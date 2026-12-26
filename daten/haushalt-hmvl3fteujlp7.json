@@ -1784,9 +1784,9 @@
    "id": "gmvlcjlfyw1x1",
    "art": "iPad",
    "app": true,
-   "version": "v2.17",
+   "version": "v2.24",
    "erst": 1792875164293,
-   "zuletzt": 1797122085165,
+   "zuletzt": 1798293178310,
    "name": "iPad Christian",
    "nameStand": 1792875867192,
    "push": {
@@ -1795,6 +1795,10 @@
     "auth": "7-KUREb0Sg2RAEJcq8nmiQ",
     "schluessel": "BPPMZep4YiX4VPKOERRelmH6qIF0sc0icBtYZUB0w_PFKbF1YS-w5vVolg79bpqJFqd32ngHnUlltwNzUQxJG-U",
     "stand": 1794234761912
+   },
+   "update": {
+    "v": "v2.17",
+    "z": 1798293178310
    },
    "personen": [
     "pmvl9l3p8z309"
