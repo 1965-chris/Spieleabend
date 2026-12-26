@@ -39,7 +39,16 @@
    "stand": 0
   }
  ],
- "spiele": [],
+ "spiele": [
+  {
+   "id": "vmy4pg3bca59s",
+   "name": "Mättigopoly",
+   "sid": "smw7oid3kr2nw",
+   "shid": "hmvl3fteujlp7",
+   "von": "hmvl3fteujlp7",
+   "stand": 1798306815432
+  }
+ ],
  "stimmen": {},
  "festgelegt": "",
  "festOrt": "",
