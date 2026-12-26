@@ -1900,84 +1900,8 @@
  ],
  "live": {
   "gmvlch98lgubm": {
-   "sid": "smvmpi5egc06c",
-   "shid": "hmvl3fteujlp7",
-   "name": "Dixit",
-   "w": {
-    "art": "dixit"
-   },
-   "mit": [
-    {
-     "pid": "pmvl9layukjpl",
-     "name": "Birgit",
-     "farbe": "#2F6FDE"
-    },
-    {
-     "pid": "pmvl9l3p8z309",
-     "name": "Christian",
-     "farbe": "#2F6FDE"
-    },
-    {
-     "pid": "pmvlefhlltxh1",
-     "name": "Rolf",
-     "farbe": "#2E9E5B"
-    }
-   ],
-   "runden": [
-    {
-     "erz": "pmvl9layukjpl",
-     "tipps": {
-      "pmvl9l3p8z309": "pmvlefhlltxh1",
-      "pmvlefhlltxh1": "pmvl9l3p8z309"
-     },
-     "p": {
-      "pmvl9layukjpl": 0,
-      "pmvl9l3p8z309": 3,
-      "pmvlefhlltxh1": 3
-     }
-    },
-    {
-     "erz": "pmvl9l3p8z309",
-     "tipps": {
-      "pmvl9layukjpl": "pmvl9l3p8z309",
-      "pmvlefhlltxh1": "pmvl9layukjpl"
-     },
-     "p": {
-      "pmvl9layukjpl": 4,
-      "pmvl9l3p8z309": 3,
-      "pmvlefhlltxh1": 0
-     }
-    },
-    {
-     "erz": "pmvlefhlltxh1",
-     "tipps": {
-      "pmvl9layukjpl": "pmvlefhlltxh1",
-      "pmvl9l3p8z309": "pmvlefhlltxh1"
-     },
-     "p": {
-      "pmvl9layukjpl": 2,
-      "pmvl9l3p8z309": 2,
-      "pmvlefhlltxh1": 0
-     }
-    }
-   ],
-   "plaetze": [],
-   "gewinner": [],
-   "ende": false,
-   "datum": "2026-12-26",
-   "start": 1798286390660,
-   "kreis": "kmvl9jqd69inu",
-   "blatt": {},
-   "erw": [
-    "quest"
-   ],
-   "dx": {
-    "erz": 3,
-    "tipps": {},
-    "ziel": 30
-   },
-   "hid": "hmvl3fteujlp7",
-   "stand": 1798286492196
+   "aus": true,
+   "stand": 1798286495592
   }
  },
  "geloescht": {
