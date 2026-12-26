@@ -1737,9 +1737,9 @@
    "id": "gmvmqo3ysy448",
    "art": "iPhone",
    "app": true,
-   "version": "v2.21",
+   "version": "v2.23",
    "erst": 1792866917428,
-   "zuletzt": 1798150011623,
+   "zuletzt": 1798274293202,
    "name": "Birgit",
    "nameStand": 1792866954685,
    "push": {
@@ -1749,9 +1749,17 @@
     "schluessel": "BPPMZep4YiX4VPKOERRelmH6qIF0sc0icBtYZUB0w_PFKbF1YS-w5vVolg79bpqJFqd32ngHnUlltwNzUQxJG-U",
     "stand": 1794238814655
    },
+   "gesehen": [
+    {
+     "s": "smy0dndriw996",
+     "h": "hmvl3fteujlp7",
+     "n": "Cabo",
+     "z": 1798151501795
+    }
+   ],
    "update": {
-    "v": "v2.20",
-    "z": 1798150011623
+    "v": "v2.21",
+    "z": 1798274293202
    },
    "personen": [
     "pmvl9layukjpl"
