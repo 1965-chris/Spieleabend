@@ -43,16 +43,7 @@
    "stand": 0
   }
  ],
- "spiele": [
-  {
-   "id": "vmwbtgmp99uki",
-   "name": "Dixit",
-   "sid": "smvmpi5egc06c",
-   "shid": "hmvl3fteujlp7",
-   "von": "hmvl3fteujlp7",
-   "stand": 1794383257581
-  }
- ],
+ "spiele": [],
  "stimmen": {
   "omwbt70zg50dr|pmvl9l3p8z309": {
    "a": "ja",
@@ -94,5 +85,7 @@
  "festgelegt": "",
  "festOrt": "",
  "festStand": 1794382915028,
- "geloescht": {}
+ "geloescht": {
+  "vmwbtgmp99uki": 1798306832354
+ }
 }
