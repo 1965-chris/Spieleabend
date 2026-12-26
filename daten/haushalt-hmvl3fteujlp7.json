@@ -78,7 +78,7 @@
     "cabo": true
    },
    "erstellt": 1798045135470,
-   "geaendert": 1798146795846
+   "geaendert": 1798293202866
   },
   {
    "id": "smvmysq1arcxg",
@@ -1906,6 +1906,50 @@
   "gmvlch98lgubm": {
    "aus": true,
    "stand": 1798286495592
+  },
+  "gmvlcjlfyw1x1": {
+   "sid": "smy0dndriw996",
+   "shid": "hmvl3fteujlp7",
+   "name": "Cabo",
+   "w": {
+    "art": "grenze",
+    "grenze": 100,
+    "sieger": "tief",
+    "halb": true,
+    "cabo": true
+   },
+   "mit": [
+    {
+     "pid": "pmvl9layukjpl",
+     "name": "Birgit",
+     "farbe": "#2F6FDE"
+    },
+    {
+     "pid": "pmvl9l3p8z309",
+     "name": "Christian",
+     "farbe": "#2F6FDE"
+    },
+    {
+     "pid": "pmvlefhlltfpt",
+     "name": "Petra",
+     "farbe": "#2E9E5B"
+    },
+    {
+     "pid": "pmvlefhlltxh1",
+     "name": "Rolf",
+     "farbe": "#2E9E5B"
+    }
+   ],
+   "runden": [],
+   "plaetze": [],
+   "gewinner": [],
+   "ende": false,
+   "datum": "2026-12-26",
+   "start": 1798293202890,
+   "kreis": "kmvl9jqd69inu",
+   "blatt": {},
+   "hid": "hmvl3fteujlp7",
+   "stand": 1798293202891
   }
  },
  "geloescht": {
