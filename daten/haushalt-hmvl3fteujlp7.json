@@ -1923,7 +1923,20 @@
      "farbe": "#2E9E5B"
     }
    ],
-   "runden": [],
+   "runden": [
+    {
+     "erz": "pmvl9layukjpl",
+     "tipps": {
+      "pmvl9l3p8z309": "pmvlefhlltxh1",
+      "pmvlefhlltxh1": "pmvl9l3p8z309"
+     },
+     "p": {
+      "pmvl9layukjpl": 0,
+      "pmvl9l3p8z309": 3,
+      "pmvlefhlltxh1": 3
+     }
+    }
+   ],
    "plaetze": [],
    "gewinner": [],
    "ende": false,
@@ -1935,14 +1948,12 @@
     "quest"
    ],
    "dx": {
-    "erz": 0,
-    "tipps": {
-     "pmvl9l3p8z309": "pmvlefhlltxh1"
-    },
+    "erz": 1,
+    "tipps": {},
     "ziel": 30
    },
    "hid": "hmvl3fteujlp7",
-   "stand": 1798286421189
+   "stand": 1798286431190
   }
  },
  "geloescht": {
