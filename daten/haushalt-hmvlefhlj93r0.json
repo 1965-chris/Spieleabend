@@ -1,6 +1,6 @@
 {
  "format": 1,
- "app": "v2.23",
+ "app": "v2.24",
  "id": "hmvlefhlj93r0",
  "name": "Familie Mättig Hilden",
  "farbe": "#2E9E5B",
@@ -213,9 +213,9 @@
    "id": "gmvlfo7oo0u75",
    "art": "iPhone",
    "app": true,
-   "version": "v2.23",
+   "version": "v2.24",
    "erst": 1792865586242,
-   "zuletzt": 1798282933007,
+   "zuletzt": 1798306814473,
    "name": "Rolf",
    "nameStand": 1792866969029,
    "push": {
@@ -246,8 +246,8 @@
     }
    ],
    "update": {
-    "v": "v2.22",
-    "z": 1798282933007
+    "v": "v2.23",
+    "z": 1798306814473
    },
    "personen": [
     "pmvlefhlltxh1"
