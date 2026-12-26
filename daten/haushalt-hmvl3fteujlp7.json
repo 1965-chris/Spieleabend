@@ -1704,7 +1704,7 @@
    "app": true,
    "version": "v2.23",
    "erst": 1792864131177,
-   "zuletzt": 1798286101676,
+   "zuletzt": 1798286392516,
    "name": "iPhone 16pro Max / Christian",
    "nameStand": 1792941230430,
    "push": {
@@ -1900,8 +1900,42 @@
  ],
  "live": {
   "gmvlch98lgubm": {
-   "aus": true,
-   "stand": 1798219595500
+   "sid": "smvmpi5egc06c",
+   "shid": "hmvl3fteujlp7",
+   "name": "Dixit",
+   "w": {
+    "art": "dixit"
+   },
+   "mit": [
+    {
+     "pid": "pmvl9layukjpl",
+     "name": "Birgit",
+     "farbe": "#2F6FDE"
+    },
+    {
+     "pid": "pmvl9l3p8z309",
+     "name": "Christian",
+     "farbe": "#2F6FDE"
+    },
+    {
+     "pid": "pmvlefhlltxh1",
+     "name": "Rolf",
+     "farbe": "#2E9E5B"
+    }
+   ],
+   "runden": [],
+   "plaetze": [],
+   "gewinner": [],
+   "ende": false,
+   "datum": "2026-12-26",
+   "start": 1798286390660,
+   "kreis": "kmvl9jqd69inu",
+   "blatt": {},
+   "erw": [
+    "quest"
+   ],
+   "hid": "hmvl3fteujlp7",
+   "stand": 1798286390661
   }
  },
  "geloescht": {
