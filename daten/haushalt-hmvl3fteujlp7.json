@@ -2206,6 +2206,21 @@
       "gast:Hans-Jörg": 12
      },
      "_cabo": "pmvlefhlltfpt"
+    },
+    {
+     "pmvl9layukjpl": 9,
+     "pmvl9l3p8z309": 0,
+     "pmvlefhlltfpt": 5,
+     "pmvlefhlltxh1": 7,
+     "gast:Hans-Jörg": 12,
+     "_roh": {
+      "pmvl9layukjpl": 9,
+      "pmvl9l3p8z309": 2,
+      "pmvlefhlltfpt": 5,
+      "pmvlefhlltxh1": 7,
+      "gast:Hans-Jörg": 12
+     },
+     "_cabo": "pmvl9l3p8z309"
     }
    ],
    "plaetze": [],
@@ -2215,9 +2230,8 @@
    "start": 1798326680092,
    "kreis": "kmvl9jqd69inu",
    "blatt": {},
-   "caboWahl": "pmvl9l3p8z309",
    "hid": "hmvl3fteujlp7",
-   "stand": 1798328497361
+   "stand": 1798328536711
   },
   "gmvlcjlfyw1x1": {
    "aus": true,
