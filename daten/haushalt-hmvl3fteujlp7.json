@@ -1704,7 +1704,7 @@
    "app": true,
    "version": "v2.23",
    "erst": 1792864131177,
-   "zuletzt": 1798286392516,
+   "zuletzt": 1798286453198,
    "name": "iPhone 16pro Max / Christian",
    "nameStand": 1792941230430,
    "push": {
@@ -1935,6 +1935,18 @@
       "pmvl9l3p8z309": 3,
       "pmvlefhlltxh1": 3
      }
+    },
+    {
+     "erz": "pmvl9l3p8z309",
+     "tipps": {
+      "pmvl9layukjpl": "pmvl9l3p8z309",
+      "pmvlefhlltxh1": "pmvl9layukjpl"
+     },
+     "p": {
+      "pmvl9layukjpl": 4,
+      "pmvl9l3p8z309": 3,
+      "pmvlefhlltxh1": 0
+     }
     }
    ],
    "plaetze": [],
@@ -1948,14 +1960,12 @@
     "quest"
    ],
    "dx": {
-    "erz": 1,
-    "tipps": {
-     "pmvl9layukjpl": "pmvl9l3p8z309"
-    },
+    "erz": 2,
+    "tipps": {},
     "ziel": 30
    },
    "hid": "hmvl3fteujlp7",
-   "stand": 1798286441191
+   "stand": 1798286451192
   }
  },
  "geloescht": {
