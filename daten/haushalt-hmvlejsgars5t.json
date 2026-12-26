@@ -1,6 +1,6 @@
 {
  "format": 1,
- "app": "v2.11",
+ "app": "v2.24",
  "id": "hmvlejsgars5t",
  "name": "Familie Joester Schwelm",
  "farbe": "#8E5BD8",
@@ -71,8 +71,15 @@
    "link": "https://de.wikipedia.org/wiki/Flip_7",
    "anleitung": "https://drive.google.com/file/d/17eusYGh-1qA99MZ5bm9_m5LC33RpufDn/view?usp=drivesdk",
    "verlag": "The Op Games, Kosmos Spiele",
+   "wertung": {
+    "art": "grenze",
+    "grenze": 200,
+    "sieger": "hoch",
+    "halb": false,
+    "flip7": true
+   },
    "erstellt": 1792863333223,
-   "geaendert": 1793544541482
+   "geaendert": 1798290043441
   },
   {
    "id": "smvmot2pjae6z",
