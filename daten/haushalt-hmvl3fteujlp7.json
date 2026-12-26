@@ -1786,7 +1786,7 @@
    "app": true,
    "version": "v2.24",
    "erst": 1792875164293,
-   "zuletzt": 1798293178310,
+   "zuletzt": 1798293328584,
    "name": "iPad Christian",
    "nameStand": 1792875867192,
    "push": {
@@ -1796,6 +1796,14 @@
     "schluessel": "BPPMZep4YiX4VPKOERRelmH6qIF0sc0icBtYZUB0w_PFKbF1YS-w5vVolg79bpqJFqd32ngHnUlltwNzUQxJG-U",
     "stand": 1794234761912
    },
+   "gesehen": [
+    {
+     "s": "smy0dndriw996",
+     "h": "hmvl3fteujlp7",
+     "n": "Cabo",
+     "z": 1798293183998
+    }
+   ],
    "update": {
     "v": "v2.17",
     "z": 1798293178310
@@ -1948,8 +1956,9 @@
    "start": 1798293202890,
    "kreis": "kmvl9jqd69inu",
    "blatt": {},
+   "caboWahl": "pmvlefhlltxh1",
    "hid": "hmvl3fteujlp7",
-   "stand": 1798293202891
+   "stand": 1798293326472
   }
  },
  "geloescht": {
