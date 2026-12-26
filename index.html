@@ -384,6 +384,19 @@ a.knopf{text-decoration:none}
 .gaeste-namen summary::-webkit-details-marker{display:none}
 .gaeste-namen .eingabe{margin-bottom:6px}
 .pb-zeile.cabo{grid-template-columns:minmax(0,1fr) auto 58px 76px;gap:8px}
+.pb-zeile.cabo.breit{grid-template-columns:minmax(0,1fr) auto 72px 72px;gap:7px}
+.pb-zeile.cabo .pb-wert{padding-left:4px;padding-right:4px;text-align:center}
+.pb-zeile.cabo .pb-wert{-webkit-appearance:none;appearance:textfield}
+.pb-zeile.cabo .pb-wert::-webkit-inner-spin-button,.pb-zeile.cabo .pb-wert::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
+.pb-zeile.cabo .pb-wert::placeholder{font-size:14px}
+.zuschau .pb-cabo{display:none}
+.f7-karten{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
+.f7-karte{min-height:46px;border-radius:10px;border:1.5px solid var(--linie);background:var(--karte);color:var(--tinte);font-weight:750;font-size:17px;padding:0}
+.f7-karte[aria-pressed="true"]{background:var(--filz);border-color:var(--filz);color:var(--filz-tinte)}
+.f7-karte:disabled{opacity:.35}
+.f7-summe{margin:16px 0 4px;text-align:center;font-size:17px}
+.f7-summe b{font-size:30px}
+.f7-summe small{display:block;color:var(--leise);min-height:1.4em}
 .pb-cabo{height:40px;border-radius:999px;border:1.5px solid var(--linie);background:var(--karte);color:var(--leise);font-weight:700;font-size:13px;padding:0 6px}
 .pb-cabo[aria-pressed="true"]{background:var(--filz);border-color:var(--filz);color:var(--filz-tinte)}
 .pb-c{display:inline-block;margin-left:3px;padding:0 4px;border-radius:6px;background:var(--filz);color:var(--filz-tinte);font-weight:800;font-size:11px}
@@ -1237,7 +1250,7 @@ details summary{cursor:pointer;color:var(--filz);font-weight:600;font-size:14.5p
    Daten:  daten/haushalt-<id>.json  (eine Datei pro Haushalt)
    Fotos:  bilder/<spiel>-<zeit>.jpg (eine Datei pro Foto)
    ===================================================================== */
-const VERSION = 'v2.23';
+const VERSION = 'v2.24';
 /* Erhöht sich, wenn neue Angaben dazukommen (2 = Mitspieler). Dann holt jedes Gerät einmal alle Dateien neu,
    damit nichts fehlt, was eine ältere App-Version beim Laden weggelassen hat. */
 const DATENSTAND = 2;
@@ -1309,6 +1322,7 @@ const SPEZIAL = [
 /* Bekannte Spiele mit üblicher Wertung – beim Anlegen schon voreingestellt */
 const VORLAGEN = [
   { passt:n => n.startsWith('skyjo'), w:{ art:'grenze', grenze:100, sieger:'tief' } },
+  { passt:n => n.startsWith('flip7'), w:{ art:'grenze', grenze:200, sieger:'hoch' } },
   { passt:n => ['uno', 'unoflip', 'unodeluxe'].includes(n), w:{ art:'grenze', grenze:500, sieger:'hoch' } },
   { passt:n => /^(6|sechs)nimmt/.test(n) || n === 'take5', w:{ art:'grenze', grenze:66, sieger:'tief' } },
   { passt:n => n.startsWith('ligretto'), w:{ art:'grenze', grenze:99, sieger:'hoch' } },
@@ -4960,7 +4974,7 @@ function verlaufNorm(v){
 }
 function verlaufSchnappschuss(){
   if (!B || ['gewinner', 'platz'].includes(B.w.art)) return null;
-  const x = JSON.parse(JSON.stringify(B)); delete x.live; delete x.tid; delete x.caboWahl;
+  const x = JSON.parse(JSON.stringify(B)); delete x.live; delete x.tid; delete x.caboWahl; delete x.f7;
   return verlaufNorm(x);
 }
 function verlaufHtml(v){
@@ -5037,6 +5051,12 @@ function gastUmbenennen(obj, alt, neu){
   if (Array.isArray(x.mit)) for (const m of x.mit) if (m && typeof m === 'object' && m.pid === 'gast:' + neu) m.name = neu;
   return x;
 }
+/* Mehrere auf einmal, über Zwischennamen – sonst würden beim Tauschen (Uwe ↔ Anna) zwei Gäste zu einem */
+function gaesteUmbenennen(obj, paare){
+  paare.forEach(([a], i) => { obj = gastUmbenennen(obj, a, '\u0001' + i); });
+  paare.forEach(([, n], i) => { obj = gastUmbenennen(obj, '\u0001' + i, n); });
+  return obj;
+}
 /* Neue Gästenamen prüfen: nicht leer, höchstens 20 Zeichen, keine zwei gleich. Liefert [[alt, neu], …] oder eine Fehlermeldung. */
 function gaesteNamenPruefen(paare){
   const neu = paare.map(([a, n]) => [a, String(n || '').trim().slice(0, 20)]);
@@ -5072,7 +5092,7 @@ function gespieltHtml(sp){
   return `<div class="anleitung">
     <p class="anleitung-kopf">${ic('pokal')}Gespielt</p>
     <p class="gespielt-zahl">${liste.length ? `${liste.length}× gespielt · zuletzt am ${datumText(liste[0].datum)}` : 'Noch nie gespielt'}</p>
-    ${(() => { const w = caboStandard(wertungNorm(sp.wertung) || vorlageFuer(sp.name), sp.name); return w && w.art !== 'gewinner' ? `<p class="wertung-text">${spezialVon(w) ? 'Spielblock' : 'Wertung'}: ${esc(wertungText(w))}</p>` : ''; })()}
+    ${(() => { const w = regelStandard(wertungNorm(sp.wertung) || vorlageFuer(sp.name), sp.name); return w && w.art !== 'gewinner' ? `<p class="wertung-text">${spezialVon(w) ? 'Spielblock' : 'Wertung'}: ${esc(wertungText(w))}</p>` : ''; })()}
     ${liste.length ? `<ul class="partien">${liste.slice(0, 6).map(p => `<li><span class="partie-datum">${datumText(p.datum)}</span>
         <span class="partie-sieger">${nameSchluessel(p.name) !== k ? `<span class="partie-variante">${esc(p.name)}</span> ` : ''}${partieErgebnisText(p)}${erwText(p.name, p.erweiterungen) ? `<small class="partie-erw">mit ${esc(erwText(p.name, p.erweiterungen))}</small>` : ''}</span>
         ${p.eigen ? `<button class="knopf-rund" type="button" data-gsp="bearbeiten" data-id="${esc(p.id)}" aria-label="Partie ändern">${ic('stift')}</button>` : ''}
@@ -5119,7 +5139,7 @@ function partieSheet(sp, { datum = '', tid = '', eintrag = null, danach = null }
     const umb = gaesteNamenPruefen($$('[data-gast-alt]', s).map(x => [x.dataset.gastAlt, x.value]));
     if (typeof umb === 'string'){ toast(umb, 'fehler'); return; }
     let p = partieNorm({ ...(eintrag || {}), kreis, id:eintrag ? eintrag.id : neueId('g'), datum:d, name, sid:sp.id, shid:sp.ausgeliehenVon || sp.hid, gewinner, tid:eintrag ? eintrag.tid : tid, stand:Date.now() });
-    for (const [a, n] of umb) p = partieNorm(gastUmbenennen(p, a, n));
+    if (umb.length) p = partieNorm(gaesteUmbenennen(p, umb));
     mein.partien = [...(mein.partien || []).filter(x => x.id !== p.id), p];
     toast(gewinner.length ? `Eingetragen – 🏆 ${gewinner.map(spielerName).join(', ')}` : 'Eingetragen');
     fertig(`${name} gespielt`);
@@ -5311,12 +5331,53 @@ function wertungNorm(w){
   if (!w || typeof w !== 'object' || !WERTUNGEN.some(x => x.k === w.art)) return null;
   return { art:w.art, grenze:Math.max(1, Math.min(100000, zahl(w.grenze) || 100)), sieger:w.sieger === 'hoch' ? 'hoch' : 'tief',
     ...(w.art === 'grenze' && typeof w.halb === 'boolean' ? { halb:w.halb } : {}),
-    ...(w.art === 'grenze' && typeof w.cabo === 'boolean' ? { cabo:w.cabo } : {}) };
+    ...(w.art === 'grenze' ? Object.fromEntries(['cabo', 'skyjo', 'flip7'].filter(k => typeof w[k] === 'boolean').map(k => [k, w[k]])) : {}) };
 }
 /* Cabo: ohne eigene Angabe gelten die Cabo-Regeln (genau 100 → 50, Cabo-Ansager markieren, App rechnet die Punkte) */
-function caboStandard(w, name){
-  if (!w || w.art !== 'grenze' || nameSchluessel(name || '') !== 'cabo') return w;
-  return { ...w, ...(w.halb === undefined ? { halb:true } : {}), ...(w.cabo === undefined ? { cabo:true } : {}) };
+function regelStandard(w, name){
+  if (!w || w.art !== 'grenze') return w;
+  const n = nameSchluessel(name || '');
+  if (n === 'cabo') return { ...w, ...(w.halb === undefined ? { halb:true } : {}), ...(w.cabo === undefined ? { cabo:true } : {}) };
+  if (n === 'skyjo' && w.skyjo === undefined && w.sieger === 'tief') return { ...w, skyjo:true };
+  if (n === 'flip7' && w.flip7 === undefined && w.sieger === 'hoch') return { ...w, flip7:true };
+  return w;
+}
+/* Skyjo: Wer die Runde beendet hat, muss allein die kleinste Summe haben. Hat ein anderer weniger oder gleich viel, zählen seine Punkte doppelt –
+   aber nur Pluspunkte, nicht 0 oder Minuspunkte. */
+function skyjoPunkte(roh, ende){
+  const p = { ...roh }, doppelt = roh[ende] > 0 && Object.keys(roh).some(pid => pid !== ende && roh[pid] <= roh[ende]);
+  if (doppelt) p[ende] = roh[ende] * 2;
+  return { p, doppelt };
+}
+/* Flip 7: Zahlenkarten zusammenzählen, ×2 verdoppelt nur diese, dann die Pluskarten dazu, bei sieben Zahlenkarten +15. Verzockt = 0. */
+function flip7Punkte(k){
+  if (!k || k.weg) return 0;
+  const su = a => (a || []).reduce((x, y) => x + y, 0);
+  return su(k.z) * (k.x2 ? 2 : 1) + su(k.p) + ((k.z || []).length === 7 ? 15 : 0);
+}
+function flip7Sheet(name, alt, beimUebernehmen){
+  const k = { z:[...((alt && alt.z) || [])], p:[...((alt && alt.p) || [])], x2:!!(alt && alt.x2) };
+  const s = sheet(`<div class="sheet-kopf"><h2>Karten von ${esc(name)}</h2><button class="knopf-rund" type="button" data-zu aria-label="Schließen">${ic('x')}</button></div><div data-f7></div>`);
+  const el = $('[data-f7]', s);
+  const karte = (art, w, t, an, zu) => `<button type="button" class="f7-karte${art === 'z' ? '' : ' plus7'}" data-f7-art="${art}" data-w="${w}" aria-pressed="${an}"${zu ? ' disabled' : ''}>${t}</button>`;
+  const zeichnen = () => {
+    const voll = k.z.length === 7, zs = k.z.reduce((a, b) => a + b, 0);
+    el.innerHTML = `<p class="block-hinweis" style="margin:0 0 6px">Zahlenkarten (${k.z.length} von 7)</p>
+      <div class="f7-karten">${Array.from({ length:13 }, (_, i) => karte('z', i, i, k.z.includes(i), voll && !k.z.includes(i))).join('')}</div>
+      <p class="block-hinweis" style="margin:12px 0 6px">Bonuskarten</p>
+      <div class="f7-karten">${karte('x2', 1, '×2', k.x2)}${[2, 4, 6, 8, 10].map(i => karte('p', i, '+' + i, k.p.includes(i))).join('')}</div>
+      <p class="f7-summe"><b>${flip7Punkte(k)}</b> Punkte<small>${k.z.length || k.p.length ? `${zs}${k.x2 ? ' × 2' : ''}${k.p.map(x => ' + ' + x).join('')}${voll ? ' + 15 für Flip 7 🎉' : ''}` : 'Karten antippen'}</small></p>
+      <div class="sheet-fuss"><button class="knopf rahmen" type="button" data-f7-weg>Verzockt (0)</button><button class="knopf" type="button" data-f7-ok${k.z.length || k.p.length ? '' : ' disabled'}>Übernehmen</button></div>`;
+  };
+  zeichnen();
+  el.addEventListener('click', e => {
+    const b = e.target.closest('button'); if (!b || b.disabled) return;
+    if ('f7Weg' in b.dataset){ s.schliessen(); beimUebernehmen({ z:[], p:[], x2:false, weg:true }); return; }
+    if ('f7Ok' in b.dataset){ s.schliessen(); beimUebernehmen(k); return; }
+    const w = Number(b.dataset.w), art = b.dataset.f7Art;
+    if (art === 'x2') k.x2 = !k.x2; else k[art] = (k[art].includes(w) ? k[art].filter(x => x !== w) : [...k[art], w]).sort((a, c) => a - c);
+    zeichnen();
+  });
 }
 /* Cabo-Regeln einer Runde: eingetragen werden die Kartensummen, wie sie liegen – daraus die Punkte.
    Kleinste Summe → 0. Gleichstand: der Cabo-Ansager gewinnt allein (die anderen bekommen ihre Summe); ist er nicht dabei, bekommen alle mit der kleinsten Summe 0.
@@ -5336,6 +5397,8 @@ function wertungText(w){
   if (!w || w.art === 'gewinner') return 'Nur Gewinner';
   if (spezialVon(w)) return spezialVon(w).t;
   if (w.art === 'grenze' && w.cabo) return `Cabo-Regeln: Kartensummen eintragen und den Cabo-Ansager markieren – kleinste Summe 0, Ansager ohne kleinste Summe +5, Kamikaze 50 für die anderen${w.halb ? `, genau ${w.grenze} → ${w.grenze / 2}` : ''}. Schluss über ${w.grenze}`;
+  if (w.art === 'grenze' && w.skyjo) return `Skyjo-Regeln: Hat der, der die Runde beendet, nicht allein die kleinste Summe, zählen seine Pluspunkte doppelt. Schluss ab ${w.grenze}, die wenigsten Punkte gewinnen`;
+  if (w.art === 'grenze' && w.flip7) return `Flip-7-Regeln: ×2 gilt nur für die Zahlenkarten, sieben verschiedene Zahlen bringen 15 extra. Schluss ab ${w.grenze}, die meisten Punkte gewinnen – bei Gleichstand noch eine Runde`;
   if (w.art === 'grenze' && w.halb) return `Bis über ${w.grenze} Punkte – dann gewinnen die ${w.sieger === 'tief' ? 'wenigsten' : 'meisten'}. Wer genau ${w.grenze} hat, wird halbiert`;
   if (w.art === 'grenze') return `Bis ${w.grenze} Punkte – dann gewinnen die ${w.sieger === 'tief' ? 'wenigsten' : 'meisten'} Punkte`;
   return WERTUNGEN.find(x => x.k === w.art).t;
@@ -5381,7 +5444,7 @@ async function punkteblockStart(sp, { nurEintragenAnbieten = false, variante = '
   const namen = [sp.name, ...variantenVon(sp)];
   let spielName = namen.find(n => nameSchluessel(n) === nameSchluessel(variante)) || sp.name;
   const startWertung = name => { const w = { grenze:100, sieger:'tief', ...((name === sp.name ? wertungNorm(sp.wertung) : null) || vorlageFuer(name) || { art:'gewinner' }) };
-    return caboStandard(w, name); };
+    return regelStandard(w, name); };
   // Spezieller Spielblock: der gemerkte oder der am Namen erkannte – er steht dann vorne in der Auswahl
   const artenFuer = (name, w) => {
     const nk = nameSchluessel(name), nk2 = nk.replace(/ae/g, 'a').replace(/oe/g, 'o').replace(/ue/g, 'u');
@@ -5394,6 +5457,11 @@ async function punkteblockStart(sp, { nurEintragenAnbieten = false, variante = '
   const gruppen = gewinnerGruppen();
   const artFeld = (w) => `<span class="feld-titel">Wie wird gewertet?</span>${chipsHtml('pb-art', arten.map(x => ({ w:x.k, t:x.t })), [w.art], { mehrfach:false, pflicht:true })}
       <p class="block-hinweis" data-art-text style="margin-top:6px">${esc((arten.find(x => x.k === w.art) || arten[0]).b)}</p>`;
+  const regelFeld = (name, w) => { const n = nameSchluessel(name); return [
+      ['cabo', 'Cabo-Regeln: Kartensummen eintragen und antippen, wer Cabo gesagt hat – die App rechnet die Punkte aus (kleinste Summe 0, Ansager sonst +5, Kamikaze)'],
+      ['skyjo', 'Skyjo-Regeln: Kartensummen eintragen und antippen, wer die Runde beendet hat – hat er nicht allein die kleinste Summe, verdoppelt die App seine Pluspunkte'],
+      ['flip7', 'Flip-7-Regeln: Karten antippen statt rechnen – die App zählt ×2, Pluskarten und den Flip-7-Bonus richtig zusammen']
+    ].filter(([k]) => w[k] || n.startsWith(k)).map(([k, t]) => `<label class="foto-wahl" style="margin:-4px 0 12px"><input type="checkbox" name="${k}" ${w[k] ? 'checked' : ''}>${t}</label>`).join(''); };
   const s = sheet(`<form novalidate><div class="sheet-kopf"><h2>Punkteblock: <span data-pb-titel>${esc(spielName)}</span></h2><button class="knopf-rund" type="button" data-zu aria-label="Schließen">${ic('x')}</button></div>
     ${namen.length > 1 ? `<div class="feld"><span class="feld-titel">Was wird gespielt?</span>${chipsHtml('pb-variante', namen.map(n => ({ w:n, t:n })), [spielName], { mehrfach:false, pflicht:true })}</div>` : ''}
     <div class="feld" data-art-feld>${artFeld(w0)}</div>
@@ -5402,7 +5470,7 @@ async function punkteblockStart(sp, { nurEintragenAnbieten = false, variante = '
     <div data-grenze${w0.art === 'grenze' ? '' : ' hidden'}>
       <label class="feld"><span class="feld-titel">Grenze (Punkte)</span><input class="eingabe" type="number" name="grenze" value="${w0.grenze}" min="1"></label>
       <label class="foto-wahl" style="margin:-4px 0 12px"><input type="checkbox" name="halb" ${w0.halb ? 'checked' : ''}>Wer genau auf der Grenze landet, wird halbiert und es geht weiter – Schluss erst, wenn jemand darüber kommt (z. B. Cabo)</label>
-      <label class="foto-wahl" style="margin:-4px 0 12px"><input type="checkbox" name="cabo" ${w0.cabo ? 'checked' : ''}>Cabo-Regeln: Kartensummen eintragen und antippen, wer Cabo gesagt hat – die App rechnet die Punkte aus (kleinste Summe 0, Ansager sonst +5, Kamikaze)</label>
+      <div data-regel>${regelFeld(spielName, w0)}</div>
       <div class="feld"><span class="feld-titel">Wer gewinnt, wenn jemand die Grenze erreicht?</span>${chipsHtml('pb-sieger', [{ w:'tief', t:'Wenigste Punkte' }, { w:'hoch', t:'Meiste Punkte' }], [w0.sieger], { mehrfach:false, pflicht:true })}</div></div>
     <div data-gsc-opt${w0.art === 'gsc' || CF[w0.art] ? '' : ' hidden'}>
       <div class="feld"><span class="feld-titel">Wo wird gespielt?</span>${chipsHtml('gsc-modus', [{ w:'jeder', t:'Jeder auf seinem Handy' }, { w:'eins', t:'Alle auf diesem Gerät' }], ['jeder'], { mehrfach:false, pflicht:true })}
@@ -5431,7 +5499,7 @@ async function punkteblockStart(sp, { nurEintragenAnbieten = false, variante = '
       spielName = e.detail[0] || sp.name;
       const w = startWertung(spielName); arten = artenFuer(spielName, w);
       $('[data-art-feld]', s).innerHTML = artFeld(w); artGewaehlt(w.art);
-      $('[data-pb-titel]', s).textContent = spielName;
+      $('[data-pb-titel]', s).textContent = spielName; $('[data-regel]', s).innerHTML = regelFeld(spielName, w);
       const mk = $('[data-merken-feld]', s); if (mk) mk.hidden = spielName !== sp.name;
     }
   });
@@ -5507,7 +5575,9 @@ async function punkteblockStart(sp, { nurEintragenAnbieten = false, variante = '
   f.addEventListener('submit', e => {
     e.preventDefault();
     const art = gewaehlteChips($('[data-gruppe="pb-art"]', s))[0] || 'gewinner';
-    const w = wertungNorm({ art, grenze:feldVon(f, 'grenze').value, sieger:gewaehlteChips($('[data-gruppe="pb-sieger"]', s))[0], halb:!!(feldVon(f, 'halb') && feldVon(f, 'halb').checked), cabo:!!(feldVon(f, 'cabo') && feldVon(f, 'cabo').checked) });
+    const an = k => { const x = $(`input[name="${k}"]`, f); return !!(x && x.checked); };
+    const regeln = Object.fromEntries(['cabo', 'skyjo', 'flip7'].filter(k => $(`input[name="${k}"]`, f)).map(k => [k, an(k)]));
+    const w = wertungNorm({ art, grenze:feldVon(f, 'grenze').value, sieger:regeln.flip7 ? 'hoch' : regeln.cabo || regeln.skyjo ? 'tief' : gewaehlteChips($('[data-gruppe="pb-sieger"]', s))[0], halb:an('halb'), ...regeln });
     const mit = $$('[data-gruppe="pb-mit"] .chip[aria-pressed="true"]', s).map(c => ({ pid:c.dataset.wert, name:c.dataset.name, farbe:c.dataset.farbe }));
     const sx = spezialVon(w), min = sx ? sx.min : art === 'gewinner' ? 1 : 2, max = sx && sx.max ? sx.max : 99;
     if (mit.length < min){ toast(min === 1 ? 'Bitte antippen, wer mitspielt.' : `Bitte mindestens ${min === 2 ? 'zwei' : min === 3 ? 'drei' : min} Mitspieler antippen.`, 'fehler'); return; }
@@ -5546,13 +5616,20 @@ function blockInhaltHtml(){
   const sum = blockSummen(), werte = Object.values(sum), wenig = wenigGewinnt(B.w);
   const fuehrt = B.runden.length ? (wenig ? Math.min(...werte) : Math.max(...werte)) : null;
   const erg = B.ende ? blockErgebnis() : null;
-  const cabo = art === 'grenze' && !!B.w.cabo;
-  return `<div class="pb-liste">${B.mit.map(p => `<div class="pb-zeile${cabo && !B.ende ? ' cabo' : ''}${fuehrt !== null && sum[p.pid] === fuehrt ? ' fuehrt' : ''}">
+  const grenze = art === 'grenze', cabo = grenze && !!B.w.cabo, skyjo = grenze && !!B.w.skyjo, flip7 = grenze && !!B.w.flip7, regel = !B.ende && (cabo || skyjo || flip7);
+  const f7 = pid => (flip7 && B.f7 && B.f7[pid]) || null;
+  const knopf = p => flip7
+    ? `<button type="button" class="pb-cabo" data-pb="f7" data-pid="${esc(p.pid)}" aria-pressed="${!!f7(p.pid)}" aria-label="Karten von ${esc(p.name)} antippen">Karten</button>`
+    : `<button type="button" class="pb-cabo" data-pb="cabo" data-pid="${esc(p.pid)}" aria-pressed="${B.caboWahl === p.pid}" title="${esc(p.name)} hat ${cabo ? 'Cabo gesagt' : 'die Runde beendet'}">${cabo ? 'Cabo' : 'Beendet'}</button>`;
+  // Reine Zifferntastatur nur, wo es keine Minuspunkte gibt – auf dem iPhone fehlt dort die Minustaste (Skyjo!)
+  return `<div class="pb-liste">${B.mit.map(p => `<div class="pb-zeile${regel ? ' cabo' : ''}${regel && !cabo ? ' breit' : ''}${fuehrt !== null && sum[p.pid] === fuehrt ? ' fuehrt' : ''}">
       <span class="pb-name">${pName(p)}${fuehrt !== null && sum[p.pid] === fuehrt ? ' 👑' : ''}</span>
-      <span class="pb-summe">${sum[p.pid]}${art === 'grenze' ? `<small>/${B.w.grenze}</small>` : ''}</span>
-      ${cabo && !B.ende ? `<button type="button" class="pb-cabo" data-pb="cabo" data-pid="${esc(p.pid)}" aria-pressed="${B.caboWahl === p.pid}" title="${esc(p.name)} hat Cabo gesagt">Cabo</button>` : ''}
-      ${B.ende ? '<span></span>' : `<input class="eingabe pb-wert" type="number" step="any" inputmode="numeric" data-pid="${esc(p.pid)}" placeholder="${cabo ? 'Summe' : 'Punkte'}" aria-label="${cabo ? 'Kartensumme' : 'Punkte'} für ${esc(p.name)}">`}</div>`).join('')}</div>
-    ${cabo && !B.ende ? '<p class="block-hinweis" style="margin:6px 0 0">Kartensummen eintragen, wie sie liegen, und beim Ansager <b>Cabo</b> antippen – die App rechnet die Punkte aus.</p>' : ''}
+      <span class="pb-summe">${sum[p.pid]}${grenze ? `<small>/${B.w.grenze}</small>` : ''}</span>
+      ${regel ? knopf(p) : ''}
+      ${B.ende ? '<span></span>' : `<input class="eingabe pb-wert" type="number" step="any"${cabo || flip7 ? ' inputmode="numeric"' : ''} data-pid="${esc(p.pid)}" value="${f7(p.pid) ? flip7Punkte(f7(p.pid)) : ''}" placeholder="${cabo || skyjo ? 'Summe' : 'Punkte'}" aria-label="${cabo || skyjo ? 'Kartensumme' : 'Punkte'} für ${esc(p.name)}">`}</div>`).join('')}</div>
+    ${regel ? `<p class="block-hinweis" style="margin:6px 0 0">${cabo ? 'Kartensummen eintragen, wie sie liegen, und beim Ansager <b>Cabo</b> antippen – die App rechnet die Punkte aus.'
+      : skyjo ? 'Kartensummen eintragen, wie sie liegen, und <b>Beendet</b> antippen bei dem, der die Runde beendet hat – verdoppelt wird von selbst.'
+      : 'Auf <b>Karten</b> tippen und die Karten auswählen – oder die Punkte direkt eintragen. Leer = verzockt (0).'}</p>` : ''}
     ${erg ? `<div class="pb-ende"><b>Spielende!</b><p style="margin:6px 0 12px">🏆 ${esc(erg.gewinner.map(pid => (B.mit.find(p => p.pid === pid) || {}).name).join(', '))} mit ${erg.punkte[erg.gewinner[0]]} Punkten</p>
         <button class="knopf breit" type="button" data-pb="speichern">Ergebnis speichern</button>
         <button class="knopf rahmen breit" type="button" data-pb="weiter" style="margin-top:8px">Doch weiterspielen</button></div>`
@@ -5563,14 +5640,19 @@ function blockInhaltHtml(){
 }
 /* Rundentabelle. Mit Markierungen (Cabo, ½) stehen die Punkte in einer festen Spalte untereinander, die Zeichen rechts daneben. */
 function rundenTabelleHtml(sum){
-  const mark = B.runden.some(r => r._roh || (r._halb || []).length);
+  const mark = B.runden.some(r => r._roh || (r._halb || []).length || flip7Drin(r));
   const zelle = (pkt, m) => mark ? `<span class="pb-z"><span class="pb-pkt">${pkt}</span><span class="pb-mark">${m}</span></span>` : `${pkt}${m}`;
   return `<div class="pb-tabelle-rahmen"><table class="pb-tabelle${mark ? ' mark' : ''}"><thead><tr><th></th>${B.mit.map(p => `<th>${esc(p.name)}</th>`).join('')}</tr></thead>
     <tbody>${B.runden.map((r, i) => `<tr><td>${i + 1}</td>${B.mit.map(p => `<td>${zelle(r[p.pid] ?? 0, caboZelle(r, p.pid) + ((r._halb || []).includes(p.pid) ? `<small class="pb-halb" title="genau ${B.w.grenze} – halbiert">½</small>` : ''))}</td>`).join('')}</tr>`).join('')}</tbody>
     <tfoot><tr><td>Σ</td>${B.mit.map(p => `<td>${zelle(sum[p.pid], '')}</td>`).join('')}</tr></tfoot></table></div>`;
 }
 /* Rundentabelle bei Cabo: C = hat Cabo gesagt (C+5 = ohne kleinste Summe), 💥 = Kamikaze, (7) = die Kartensumme, wenn sie nicht die Punkte sind */
+/* Skyjo: B = hat die Runde beendet, rot 2×10 = beendet ohne die kleinste Summe, also verdoppelt. Flip 7: grüne 7 = sieben verschiedene Zahlen (+15) */
+function flip7Drin(r){ return Object.values((r && r._f7) || {}).some(k => k && (k.z || []).length === 7); }
 function caboZelle(r, pid){
+  if (r && r._f7) return r._f7[pid] && (r._f7[pid].z || []).length === 7 ? '<small class="pb-c" title="Flip 7: sieben verschiedene Zahlen, +15">7</small>' : '';
+  if (r && r._ende) return r._ende !== pid ? '' : r[pid] === r._roh[pid] ? '<small class="pb-c" title="hat die Runde beendet">B</small>'
+    : `<small class="pb-c strafe" title="Runde beendet, aber nicht allein die kleinste Summe: 2 × ${r._roh[pid]}">2×${r._roh[pid]}</small>`;
   if (!r || !r._roh || !(pid in r._roh)) return '';
   const roh = r._roh[pid], strafe = r._cabo === pid && r[pid] === roh + 5 && !r._kami;
   return (r._kami === pid ? '<small class="pb-kami" title="Kamikaze: 12, 12, 13, 13">💥</small>' : '')
@@ -5592,9 +5674,17 @@ function punkteblockZeigen(){
   zeichnen();
   const gk = $('[data-gaeste-um]', s);
   if (gk) gk.addEventListener('click', () => gaesteSheet(B.mit.filter(p => p.pid.startsWith('gast:')).map(p => p.pid.slice(5)), paare => {
-    for (const [a, n] of paare) B = gastUmbenennen(B, a, n);
-    blockSpeichern(); zeichnen(); toast(paare.length > 1 ? 'Gäste umbenannt' : `Jetzt „${paare[0][1]}“`);
+    const neuPid = pid => { const x = paare.find(([a]) => pid === 'gast:' + a); return x ? 'gast:' + x[1] : pid; };
+    const getippt = new Map($$('.pb-wert', el).map(x => [neuPid(x.dataset.pid), x.value]));
+    B = gaesteUmbenennen(B, paare);
+    blockSpeichern(); zeichnen();
+    for (const x of $$('.pb-wert', el)) if (getippt.get(x.dataset.pid)) x.value = getippt.get(x.dataset.pid);   // angefangene Eingaben bleiben stehen toast(paare.length > 1 ? 'Gäste umbenannt' : `Jetzt „${paare[0][1]}“`);
   }));
+  el.addEventListener('input', e => {      // Flip 7: von Hand geändert → die angetippten Karten gelten nicht mehr
+    const pid = e.target.dataset && e.target.dataset.pid; if (!pid || !B || !B.f7 || !B.f7[pid]) return;
+    delete B.f7[pid]; blockSpeichern();
+    const k = e.target.parentElement.querySelector('.pb-cabo'); if (k) k.setAttribute('aria-pressed', 'false');
+  });
   el.addEventListener('keydown', e => {
     if (e.key !== 'Enter' || !e.target.matches('.pb-wert')) return;
     e.preventDefault();
@@ -5610,11 +5700,21 @@ function punkteblockZeigen(){
       for (const x of $$('.pb-cabo', el)) x.setAttribute('aria-pressed', String(x.dataset.pid === B.caboWahl));
       return;
     }
+    if (was === 'f7'){
+      const pid = b.dataset.pid, feld = b.parentElement.querySelector('.pb-wert');
+      flip7Sheet((B.mit.find(p => p.pid === pid) || {}).name || '?', (B.f7 || {})[pid], k => {
+        B.f7 = { ...(B.f7 || {}), [pid]:k }; blockSpeichern();
+        feld.value = flip7Punkte(k); b.setAttribute('aria-pressed', 'true');
+      });
+      return;
+    }
     if (was === 'sieger'){ const pid = b.dataset.pid; B.gewinner = B.gewinner.includes(pid) ? B.gewinner.filter(x => x !== pid) : [...B.gewinner, pid]; blockSpeichern(); zeichnen(); }
     if (was === 'platz'){ B.plaetze.push(b.dataset.pid); blockSpeichern(); zeichnen(); }
     if (was === 'platz-zurueck'){ B.plaetze.pop(); blockSpeichern(); zeichnen(); }
     if (was === 'runde'){
       const felder = $$('.pb-wert', el);
+      const keineZahl = felder.find(x => x.validity && x.validity.badInput);
+      if (keineZahl){ toast('Bitte nur Zahlen eintragen.', 'fehler'); keineZahl.focus(); return; }
       if (!felder.some(x => x.value.trim() !== '')){ toast('Bitte die Punkte der Runde eintragen.', 'fehler'); if (felder[0]) felder[0].focus(); return; }
       if (felder.some(x => x.value.trim() !== '' && !Number.isFinite(Number(x.value.replace(',', '.'))))){ toast('Bitte nur Zahlen eintragen.', 'fehler'); return; }
       let r = {}; for (const x of felder) r[x.dataset.pid] = Number(x.value.replace(',', '.')) || 0;
@@ -5631,6 +5731,24 @@ function punkteblockZeigen(){
         else meld.push(`✓ Cabo! ${nm(r._cabo)} hat die kleinste Summe – 0 Punkte`);
         delete B.caboWahl;
       }
+      if (B.w.art === 'grenze' && B.w.skyjo){
+        const leer = felder.find(x => x.value.trim() === '');
+        if (leer){ toast('Bitte bei allen die Kartensumme eintragen (auch 0).', 'fehler'); leer.focus(); return; }
+        if (Object.values(r).some(v => !Number.isInteger(v) || v < -17 || v > 142)){ toast('Eine Kartensumme liegt bei Skyjo zwischen −17 und 142.', 'fehler'); return; }
+        if (!B.caboWahl || !(B.caboWahl in r)){ toast('Bitte „Beendet“ antippen bei dem, der die Runde beendet hat.', 'fehler'); return; }
+        const ende = B.caboWahl, c = skyjoPunkte(r, ende);
+        if (c.doppelt) meld.push(`${nm(ende)} hat beendet, aber nicht allein die kleinste Summe: 2 × ${r[ende]} = ${c.p[ende]}`);
+        r = { ...c.p, _roh:r, _ende:ende };
+        delete B.caboWahl;
+      }
+      if (B.w.art === 'grenze' && B.w.flip7){
+        if (Object.values(r).some(v => !Number.isInteger(v) || v < 0 || v > 171)){ toast('Bei Flip 7 sind in einer Runde 0 bis 171 Punkte möglich.', 'fehler'); return; }
+        const f7 = B.f7 || {}, sieben = Object.keys(f7).filter(pid => (f7[pid].z || []).length === 7);
+        if (sieben.length > 1){ toast(`Nur einer kann in einer Runde Flip 7 schaffen – eingetragen ist es bei ${sieben.map(nm).join(' und ')}.`, 'fehler'); return; }
+        if (sieben.length) meld.push(`🎉 Flip 7! ${nm(sieben[0])} bekommt 15 extra`);
+        if (Object.keys(f7).length) r = { ...r, _f7:f7 };
+        delete B.f7;
+      }
       B.runden.push(r);
       if (B.w.art === 'grenze'){
         const sum = blockSummen();
@@ -5639,7 +5757,12 @@ function punkteblockZeigen(){
           const genau = B.mit.filter(p => sum[p.pid] === B.w.grenze);
           if (genau.length){ r._halb = genau.map(p => p.pid); meld.push(`🎯 Genau ${B.w.grenze}! ${genau.map(p => p.name).join(' und ')} ${genau.length > 1 ? 'fallen' : 'fällt'} auf ${B.w.grenze / 2} zurück`); }
           if (Object.values(blockSummen()).some(v => v > B.w.grenze)) B.ende = true;   // jemand ist darüber: Schluss
-        } else if (Object.values(sum).some(v => v >= B.w.grenze)) B.ende = true;
+        } else if (Object.values(sum).some(v => v >= B.w.grenze)){
+          // Flip 7: es kann nur einer gewinnen – bei Gleichstand an der Spitze noch eine Runde mit allen
+          const top = Math.max(...Object.values(sum)), vorn = B.mit.filter(p => sum[p.pid] === top);
+          if (B.w.flip7 && vorn.length > 1) meld.push(`Gleichstand mit ${top}: ${vorn.map(p => p.name).join(' und ')} – noch eine Runde mit allen`);
+          else B.ende = true;
+        }
       }
       if (meld.length) toast(meld.join(' · '));
       blockSpeichern(); zeichnen();
@@ -5648,7 +5771,8 @@ function punkteblockZeigen(){
     }
     if (was === 'korrigieren'){
       const r = B.runden.pop(); B.ende = false;
-      if (r && r._roh) B.caboWahl = r._cabo || '';       // Cabo: wieder die Kartensummen und den Ansager zeigen
+      if (r && r._roh) B.caboWahl = r._cabo || r._ende || '';       // Cabo, Skyjo: wieder die Kartensummen und den Ansager/Beender zeigen
+      if (r && r._f7) B.f7 = r._f7; else delete B.f7;
       blockSpeichern(); zeichnen();
       const werte = r && r._roh ? r._roh : r;
       if (werte) for (const x of $$('.pb-wert', el)) if (x.dataset.pid in werte) x.value = werte[x.dataset.pid];
@@ -8366,6 +8490,8 @@ const HILFE = [
     <li>Der Punkteblock bleibt auf dem Gerät erhalten, auch wenn die App zwischendurch zu ist – oben steht dann <b>Punkteblock läuft … Weiter</b>.</li>
     <li><b>📷 Dixit-Karten sortieren:</b> Beim Spiel unter den Erweiterungen <b>Gemischte Karten sortieren</b> (oder im Dixit-Block „📷 sortieren“). Antippen, was gemischt ist, <b>Kamera starten</b>, erst kurz nur den Tisch zeigen, dann eine Karte nach der anderen in den Rahmen legen. Die App sagt die Erweiterung an („Quest 12“) und zählt bis 84. Ist sie unsicher, fragt sie mit zwei Knöpfen nach; doppelt gezeigte Karten erkennt sie („schon gezählt“). Ein Stapel von Hand antippen zählt eine Karte dazu, <b>Rückgängig</b> nimmt die letzte zurück. Spiegelt die Karte, das Handy etwas kippen. Der Zählstand bleibt auf dem Gerät, bis du „wieder bei 0 anfangen“ tippst.</li>
     <li>Damit das geht, braucht die App einmalig die <b>Kartendaten</b>: Dafür werden die Kartenübersichten des Verlags gelesen, und von jeder Karte bleibt nur ein grobes Farbmuster – keine Bilder. Das stößt der Admin im Sortier-Fenster an (dauert ein paar Minuten).</li>
+    <li><b>Skyjo – Punkte:</b> Trag die Kartensummen ein, wie sie liegen (auch Minus), und tippe auf <b>Beendet</b> bei dem, der die Runde beendet hat. Hat ein anderer weniger oder gleich viele Punkte, verdoppelt die App seine Punkte – aber nur Pluspunkte, nicht 0 oder Minus. In der Rundentabelle steht dann ein grünes B oder rot zum Beispiel 2×10. Schluss ist, sobald jemand 100 oder mehr hat.</li>
+    <li><b>Flip 7 – Punkte:</b> Tippe bei jedem Spieler auf <b>Karten</b> und wähle aus, was vor ihm liegt – die App rechnet: Zahlenkarten zusammen, ×2 verdoppelt nur diese, dann die Pluskarten, bei sieben verschiedenen Zahlen 15 extra. Du kannst die Punkte auch direkt eintragen; leer heißt verzockt (0). Schluss ist, sobald jemand 200 oder mehr hat – bei Gleichstand an der Spitze geht es mit allen noch eine Runde weiter.</li>
     <li><b>Cabo – Punkte:</b> Trag die Kartensummen ein, wie sie liegen, und tippe beim Ansager auf <b>Cabo</b>. Die App rechnet nach der Spielregel: Die kleinste Summe bekommt 0, alle anderen ihre Summe. Hat der Ansager nicht die kleinste Summe, bekommt er seine Summe + 5. Bei Gleichstand gewinnt der Ansager allein – ist er nicht dabei, bekommen alle mit der kleinsten Summe 0. <b>Kamikaze</b> (12, 12, 13, 13 = 50) erkennt die App von selbst: er 0, alle anderen 50. In der Rundentabelle steht C beim Ansager (C+5 rot, wenn er nicht die kleinste hatte), 💥 bei Kamikaze und in Klammern die Kartensumme, wenn sie nicht gleich den Punkten ist. „Letzte Runde ändern“ holt Summen und Ansager zurück.</li>
     <li><b>Cabo – genau 100:</b> Wer nach einer Runde genau auf 100 landet, wird halbiert (50) und es geht weiter – in der Rundentabelle steht dann ½. Schluss ist erst, wenn jemand über 100 kommt – wer in dieser letzten Runde genau 100 hat, wird trotzdem halbiert und geht mit 50 in die Wertung. Bei „Bis zur Grenze“ lässt sich das für jedes Spiel ankreuzen.</li>
     <li><b>📜 Verlauf:</b> Unter „Gespielt“ hat jede mit Spielblock gespeicherte Partie einen Verlauf zum Aufklappen – alle Runden bzw. das ganze Blatt, so wie es beim Speichern aussah – für alle Mitspieler sichtbar, nicht nur für den, der geschrieben hat. Gilt für Partien ab Version 2.16.</li>
@@ -8534,6 +8660,12 @@ function NUR_ADMIN(t){ return { t, admin:true }; }
 function neuSichtbar(n){ return typeof n === 'string' || !n.admin || E.admin; }
 function neuText(n){ return typeof n === 'string' ? n : n.t; }
 const VERSIONEN = [
+  { v:'v2.24', datum:'26.12.2026', neu:[
+    'Skyjo-Spielblock nach der Spielregel: Kartensummen eintragen und antippen, wer die Runde beendet hat – hat er nicht allein die kleinste Summe, verdoppelt die App seine Pluspunkte',
+    'Neu: Flip-7-Spielblock – Karten antippen statt rechnen, die App zählt ×2, Pluskarten und den Bonus für sieben Zahlen zusammen (bis 200 Punkte)',
+    'Behoben: In den Punktefeldern ist auf dem iPhone die Minustaste wieder da (fehlte seit v2.20)',
+    'Behoben: Beim Umbenennen eines Gastes bleiben angefangene Eingaben stehen'
+  ]},
   { v:'v2.23', datum:'25.12.2026', neu:[
     'Gäste bearbeiten: Im laufenden Spielblock oben „✏️ Gäste bearbeiten“ – Namen ändern, Punkte und Runden bleiben',
     'Partie ändern: Gäste stehen jetzt mit drin – als Gewinner wählbar und unter „✏️ Namen der Gäste ändern“ umbenennbar (vorher ging ein Gast als Gewinner beim Ändern verloren)'
