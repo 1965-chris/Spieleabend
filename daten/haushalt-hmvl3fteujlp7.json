@@ -2623,6 +2623,24 @@
       "pmvlefhlltfpt": 0,
       "pmvlefhlltxh1": 1
      }
+    },
+    {
+     "erz": "pmvlefhlltxh1",
+     "tipps": {
+      "pmvl9layukjpl": "pmvlefhlltxh1",
+      "pmvl9l3p8z309": "pmvlefhlltxh1",
+      "pmvlf8xro0ld8": "pmvlefhlltxh1",
+      "pmvlf8xrosytd": "pmvlefhlltxh1",
+      "pmvlefhlltfpt": "pmvlefhlltxh1"
+     },
+     "p": {
+      "pmvl9layukjpl": 2,
+      "pmvl9l3p8z309": 2,
+      "pmvlf8xro0ld8": 2,
+      "pmvlf8xrosytd": 2,
+      "pmvlefhlltfpt": 2,
+      "pmvlefhlltxh1": 0
+     }
     }
    ],
    "plaetze": [],
@@ -2636,16 +2654,12 @@
     "revelations"
    ],
    "dx": {
-    "erz": 5,
-    "tipps": {
-     "pmvl9layukjpl": "pmvlefhlltxh1",
-     "pmvl9l3p8z309": "pmvlefhlltxh1",
-     "pmvlf8xro0ld8": "pmvlefhlltxh1"
-    },
+    "erz": 6,
+    "tipps": {},
     "ziel": 30
    },
    "hid": "hmvl3fteujlp7",
-   "stand": 1798406513473
+   "stand": 1798406523473
   }
  },
  "geloescht": {
