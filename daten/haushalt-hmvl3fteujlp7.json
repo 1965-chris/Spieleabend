@@ -349,9 +349,9 @@
    "bemerkung": "",
    "bildQuelle": "",
    "link": "https://de.wikipedia.org/wiki/Hitster",
-   "anleitung": "https://www.spielregeln.de/hitster.html",
+   "anleitung": "https://hitstergame.com/de-de/pages/spielregeln-original",
    "erstellt": 1792789118351,
-   "geaendert": 1794769698758
+   "geaendert": 1798370138170
   },
   {
    "id": "smvmnryentu3e",
@@ -2104,7 +2104,7 @@
    "app": true,
    "version": "v2.24",
    "erst": 1792864131177,
-   "zuletzt": 1798369846759,
+   "zuletzt": 1798370140253,
    "name": "iPhone 16pro Max / Christian",
    "nameStand": 1792941230430,
    "push": {
