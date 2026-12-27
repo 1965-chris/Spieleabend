@@ -2476,6 +2476,24 @@
       "pmvlefhlltfpt": 5,
       "pmvlefhlltxh1": 3
      }
+    },
+    {
+     "erz": "pmvl9l3p8z309",
+     "tipps": {
+      "pmvl9layukjpl": "pmvlefhlltfpt",
+      "pmvlf8xro0ld8": "pmvl9l3p8z309",
+      "pmvlf8xrosytd": "pmvlefhlltxh1",
+      "pmvlefhlltfpt": "pmvl9l3p8z309",
+      "pmvlefhlltxh1": "pmvl9l3p8z309"
+     },
+     "p": {
+      "pmvl9layukjpl": 0,
+      "pmvl9l3p8z309": 3,
+      "pmvlf8xro0ld8": 3,
+      "pmvlf8xrosytd": 0,
+      "pmvlefhlltfpt": 4,
+      "pmvlefhlltxh1": 4
+     }
     }
    ],
    "plaetze": [],
@@ -2489,18 +2507,12 @@
     "anniversary"
    ],
    "dx": {
-    "erz": 1,
-    "tipps": {
-     "pmvl9layukjpl": "pmvlefhlltfpt",
-     "pmvlf8xro0ld8": "pmvl9l3p8z309",
-     "pmvlf8xrosytd": "pmvlefhlltxh1",
-     "pmvlefhlltfpt": "pmvl9l3p8z309",
-     "pmvlefhlltxh1": "pmvl9l3p8z309"
-    },
+    "erz": 2,
+    "tipps": {},
     "ziel": 30
    },
    "hid": "hmvl3fteujlp7",
-   "stand": 1798405258838
+   "stand": 1798405270973
   }
  },
  "geloescht": {
