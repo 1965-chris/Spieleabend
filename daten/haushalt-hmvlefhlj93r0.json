@@ -215,7 +215,7 @@
    "app": true,
    "version": "v2.24",
    "erst": 1792865586242,
-   "zuletzt": 1798383405051,
+   "zuletzt": 1798384037652,
    "name": "Rolf",
    "nameStand": 1792866969029,
    "push": {
@@ -398,8 +398,9 @@
    "start": 1798382939002,
    "kreis": "kmw63pk36uumu",
    "blatt": {},
+   "caboWahl": "pmvl9l3p8z309",
    "hid": "hmvlefhlj93r0",
-   "stand": 1798383424095
+   "stand": 1798384035497
   }
  },
  "geloescht": {
