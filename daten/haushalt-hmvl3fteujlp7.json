@@ -2095,6 +2095,261 @@
     "kreis": "kmvl9jqd69inu",
     "blatt": {}
    }
+  },
+  {
+   "id": "gmy6ccolst8ge",
+   "datum": "2026-12-27",
+   "name": "Dixit",
+   "sid": "smvmpi5egc06c",
+   "shid": "hmvl3fteujlp7",
+   "gewinner": [
+    "pmvl9l3p8z309"
+   ],
+   "tid": "",
+   "stand": 1798405753744,
+   "mit": [
+    "pmvl9layukjpl",
+    "pmvl9l3p8z309",
+    "pmvlf8xro0ld8",
+    "pmvlf8xrosytd",
+    "pmvlefhlltfpt",
+    "pmvlefhlltxh1"
+   ],
+   "punkte": {
+    "pmvl9layukjpl": 7,
+    "pmvl9l3p8z309": 31,
+    "pmvlf8xro0ld8": 20,
+    "pmvlf8xrosytd": 16,
+    "pmvlefhlltfpt": 28,
+    "pmvlefhlltxh1": 20
+   },
+   "runden": 9,
+   "wertung": {
+    "art": "dixit"
+   },
+   "kreis": "kmvl9jqd69inu",
+   "block": {
+    "sid": "smvmpi5egc06c",
+    "shid": "hmvl3fteujlp7",
+    "name": "Dixit",
+    "w": {
+     "art": "dixit"
+    },
+    "mit": [
+     {
+      "pid": "pmvl9layukjpl",
+      "name": "Birgit",
+      "farbe": "#2F6FDE"
+     },
+     {
+      "pid": "pmvl9l3p8z309",
+      "name": "Christian",
+      "farbe": "#2F6FDE"
+     },
+     {
+      "pid": "pmvlf8xro0ld8",
+      "name": "Magnus",
+      "farbe": "#EB7A2F"
+     },
+     {
+      "pid": "pmvlf8xrosytd",
+      "name": "Pia",
+      "farbe": "#EB7A2F"
+     },
+     {
+      "pid": "pmvlefhlltfpt",
+      "name": "Petra",
+      "farbe": "#2E9E5B"
+     },
+     {
+      "pid": "pmvlefhlltxh1",
+      "name": "Rolf",
+      "farbe": "#2E9E5B"
+     }
+    ],
+    "runden": [
+     {
+      "erz": "pmvl9layukjpl",
+      "tipps": {
+       "pmvl9l3p8z309": "pmvl9layukjpl",
+       "pmvlf8xro0ld8": "pmvl9layukjpl",
+       "pmvlf8xrosytd": "pmvl9l3p8z309",
+       "pmvlefhlltfpt": "pmvl9layukjpl",
+       "pmvlefhlltxh1": "pmvl9layukjpl"
+      },
+      "p": {
+       "pmvl9layukjpl": 3,
+       "pmvl9l3p8z309": 4,
+       "pmvlf8xro0ld8": 3,
+       "pmvlf8xrosytd": 0,
+       "pmvlefhlltfpt": 3,
+       "pmvlefhlltxh1": 3
+      }
+     },
+     {
+      "erz": "pmvl9l3p8z309",
+      "tipps": {
+       "pmvl9layukjpl": "pmvlf8xro0ld8",
+       "pmvlf8xro0ld8": "pmvlefhlltfpt",
+       "pmvlf8xrosytd": "pmvlefhlltfpt",
+       "pmvlefhlltfpt": "pmvl9l3p8z309",
+       "pmvlefhlltxh1": "pmvlefhlltfpt"
+      },
+      "p": {
+       "pmvl9layukjpl": 0,
+       "pmvl9l3p8z309": 3,
+       "pmvlf8xro0ld8": 1,
+       "pmvlf8xrosytd": 0,
+       "pmvlefhlltfpt": 6,
+       "pmvlefhlltxh1": 0
+      }
+     },
+     {
+      "erz": "pmvlf8xrosytd",
+      "tipps": {
+       "pmvl9layukjpl": "pmvlf8xro0ld8",
+       "pmvl9l3p8z309": "pmvlf8xrosytd",
+       "pmvlf8xro0ld8": "pmvlf8xrosytd",
+       "pmvlefhlltfpt": "pmvl9l3p8z309",
+       "pmvlefhlltxh1": "pmvl9layukjpl"
+      },
+      "p": {
+       "pmvl9layukjpl": 1,
+       "pmvl9l3p8z309": 4,
+       "pmvlf8xro0ld8": 4,
+       "pmvlf8xrosytd": 3,
+       "pmvlefhlltfpt": 0,
+       "pmvlefhlltxh1": 0
+      }
+     },
+     {
+      "erz": "pmvlf8xro0ld8",
+      "tipps": {
+       "pmvl9layukjpl": "pmvl9l3p8z309",
+       "pmvl9l3p8z309": "pmvlefhlltfpt",
+       "pmvlf8xrosytd": "pmvlefhlltfpt",
+       "pmvlefhlltfpt": "pmvl9l3p8z309",
+       "pmvlefhlltxh1": "pmvl9l3p8z309"
+      },
+      "p": {
+       "pmvl9layukjpl": 2,
+       "pmvl9l3p8z309": 5,
+       "pmvlf8xro0ld8": 0,
+       "pmvlf8xrosytd": 2,
+       "pmvlefhlltfpt": 4,
+       "pmvlefhlltxh1": 2
+      }
+     },
+     {
+      "erz": "pmvlefhlltxh1",
+      "tipps": {
+       "pmvl9layukjpl": "pmvl9l3p8z309",
+       "pmvl9l3p8z309": "pmvlefhlltxh1",
+       "pmvlf8xro0ld8": "pmvlefhlltxh1",
+       "pmvlf8xrosytd": "pmvlefhlltxh1",
+       "pmvlefhlltfpt": "pmvlefhlltxh1"
+      },
+      "p": {
+       "pmvl9layukjpl": 0,
+       "pmvl9l3p8z309": 4,
+       "pmvlf8xro0ld8": 3,
+       "pmvlf8xrosytd": 3,
+       "pmvlefhlltfpt": 3,
+       "pmvlefhlltxh1": 3
+      }
+     },
+     {
+      "erz": "pmvlefhlltfpt",
+      "tipps": {
+       "pmvl9layukjpl": "pmvl9l3p8z309",
+       "pmvl9l3p8z309": "pmvlefhlltxh1",
+       "pmvlf8xro0ld8": "pmvlefhlltxh1",
+       "pmvlf8xrosytd": "pmvlefhlltfpt",
+       "pmvlefhlltxh1": "pmvl9l3p8z309"
+      },
+      "p": {
+       "pmvl9layukjpl": 0,
+       "pmvl9l3p8z309": 2,
+       "pmvlf8xro0ld8": 0,
+       "pmvlf8xrosytd": 3,
+       "pmvlefhlltfpt": 3,
+       "pmvlefhlltxh1": 2
+      }
+     },
+     {
+      "erz": "pmvl9layukjpl",
+      "tipps": {
+       "pmvl9l3p8z309": "pmvlefhlltxh1",
+       "pmvlf8xro0ld8": "pmvlefhlltfpt",
+       "pmvlf8xrosytd": "pmvlefhlltfpt",
+       "pmvlefhlltfpt": "pmvlf8xro0ld8",
+       "pmvlefhlltxh1": "pmvlefhlltfpt"
+      },
+      "p": {
+       "pmvl9layukjpl": 0,
+       "pmvl9l3p8z309": 2,
+       "pmvlf8xro0ld8": 3,
+       "pmvlf8xrosytd": 2,
+       "pmvlefhlltfpt": 5,
+       "pmvlefhlltxh1": 3
+      }
+     },
+     {
+      "erz": "pmvl9l3p8z309",
+      "tipps": {
+       "pmvl9layukjpl": "pmvlefhlltfpt",
+       "pmvlf8xro0ld8": "pmvl9l3p8z309",
+       "pmvlf8xrosytd": "pmvlefhlltxh1",
+       "pmvlefhlltfpt": "pmvl9l3p8z309",
+       "pmvlefhlltxh1": "pmvl9l3p8z309"
+      },
+      "p": {
+       "pmvl9layukjpl": 0,
+       "pmvl9l3p8z309": 3,
+       "pmvlf8xro0ld8": 3,
+       "pmvlf8xrosytd": 0,
+       "pmvlefhlltfpt": 4,
+       "pmvlefhlltxh1": 4
+      }
+     },
+     {
+      "erz": "pmvlf8xrosytd",
+      "tipps": {
+       "pmvl9layukjpl": "pmvl9l3p8z309",
+       "pmvl9l3p8z309": "pmvlf8xrosytd",
+       "pmvlf8xro0ld8": "pmvlf8xrosytd",
+       "pmvlefhlltfpt": "pmvl9layukjpl",
+       "pmvlefhlltxh1": "pmvlf8xrosytd"
+      },
+      "p": {
+       "pmvl9layukjpl": 1,
+       "pmvl9l3p8z309": 4,
+       "pmvlf8xro0ld8": 3,
+       "pmvlf8xrosytd": 3,
+       "pmvlefhlltfpt": 0,
+       "pmvlefhlltxh1": 3
+      }
+     }
+    ],
+    "plaetze": [],
+    "gewinner": [],
+    "ende": true,
+    "datum": "2026-12-27",
+    "start": 1798402462403,
+    "kreis": "kmvl9jqd69inu",
+    "blatt": {},
+    "erw": [
+     "anniversary"
+    ],
+    "dx": {
+     "erz": 4,
+     "tipps": {},
+     "ziel": 30
+    }
+   },
+   "erweiterungen": [
+    "anniversary"
+   ]
   }
  ],
  "geraete": [
@@ -2104,7 +2359,7 @@
    "app": true,
    "version": "v2.24",
    "erst": 1792864131177,
-   "zuletzt": 1798405647463,
+   "zuletzt": 1798405755782,
    "name": "iPhone 16pro Max / Christian",
    "nameStand": 1792941230430,
    "push": {
@@ -2312,225 +2567,8 @@
  ],
  "live": {
   "gmvlch98lgubm": {
-   "sid": "smvmpi5egc06c",
-   "shid": "hmvl3fteujlp7",
-   "name": "Dixit",
-   "w": {
-    "art": "dixit"
-   },
-   "mit": [
-    {
-     "pid": "pmvl9layukjpl",
-     "name": "Birgit",
-     "farbe": "#2F6FDE"
-    },
-    {
-     "pid": "pmvl9l3p8z309",
-     "name": "Christian",
-     "farbe": "#2F6FDE"
-    },
-    {
-     "pid": "pmvlf8xro0ld8",
-     "name": "Magnus",
-     "farbe": "#EB7A2F"
-    },
-    {
-     "pid": "pmvlf8xrosytd",
-     "name": "Pia",
-     "farbe": "#EB7A2F"
-    },
-    {
-     "pid": "pmvlefhlltfpt",
-     "name": "Petra",
-     "farbe": "#2E9E5B"
-    },
-    {
-     "pid": "pmvlefhlltxh1",
-     "name": "Rolf",
-     "farbe": "#2E9E5B"
-    }
-   ],
-   "runden": [
-    {
-     "erz": "pmvl9layukjpl",
-     "tipps": {
-      "pmvl9l3p8z309": "pmvl9layukjpl",
-      "pmvlf8xro0ld8": "pmvl9layukjpl",
-      "pmvlf8xrosytd": "pmvl9l3p8z309",
-      "pmvlefhlltfpt": "pmvl9layukjpl",
-      "pmvlefhlltxh1": "pmvl9layukjpl"
-     },
-     "p": {
-      "pmvl9layukjpl": 3,
-      "pmvl9l3p8z309": 4,
-      "pmvlf8xro0ld8": 3,
-      "pmvlf8xrosytd": 0,
-      "pmvlefhlltfpt": 3,
-      "pmvlefhlltxh1": 3
-     }
-    },
-    {
-     "erz": "pmvl9l3p8z309",
-     "tipps": {
-      "pmvl9layukjpl": "pmvlf8xro0ld8",
-      "pmvlf8xro0ld8": "pmvlefhlltfpt",
-      "pmvlf8xrosytd": "pmvlefhlltfpt",
-      "pmvlefhlltfpt": "pmvl9l3p8z309",
-      "pmvlefhlltxh1": "pmvlefhlltfpt"
-     },
-     "p": {
-      "pmvl9layukjpl": 0,
-      "pmvl9l3p8z309": 3,
-      "pmvlf8xro0ld8": 1,
-      "pmvlf8xrosytd": 0,
-      "pmvlefhlltfpt": 6,
-      "pmvlefhlltxh1": 0
-     }
-    },
-    {
-     "erz": "pmvlf8xrosytd",
-     "tipps": {
-      "pmvl9layukjpl": "pmvlf8xro0ld8",
-      "pmvl9l3p8z309": "pmvlf8xrosytd",
-      "pmvlf8xro0ld8": "pmvlf8xrosytd",
-      "pmvlefhlltfpt": "pmvl9l3p8z309",
-      "pmvlefhlltxh1": "pmvl9layukjpl"
-     },
-     "p": {
-      "pmvl9layukjpl": 1,
-      "pmvl9l3p8z309": 4,
-      "pmvlf8xro0ld8": 4,
-      "pmvlf8xrosytd": 3,
-      "pmvlefhlltfpt": 0,
-      "pmvlefhlltxh1": 0
-     }
-    },
-    {
-     "erz": "pmvlf8xro0ld8",
-     "tipps": {
-      "pmvl9layukjpl": "pmvl9l3p8z309",
-      "pmvl9l3p8z309": "pmvlefhlltfpt",
-      "pmvlf8xrosytd": "pmvlefhlltfpt",
-      "pmvlefhlltfpt": "pmvl9l3p8z309",
-      "pmvlefhlltxh1": "pmvl9l3p8z309"
-     },
-     "p": {
-      "pmvl9layukjpl": 2,
-      "pmvl9l3p8z309": 5,
-      "pmvlf8xro0ld8": 0,
-      "pmvlf8xrosytd": 2,
-      "pmvlefhlltfpt": 4,
-      "pmvlefhlltxh1": 2
-     }
-    },
-    {
-     "erz": "pmvlefhlltxh1",
-     "tipps": {
-      "pmvl9layukjpl": "pmvl9l3p8z309",
-      "pmvl9l3p8z309": "pmvlefhlltxh1",
-      "pmvlf8xro0ld8": "pmvlefhlltxh1",
-      "pmvlf8xrosytd": "pmvlefhlltxh1",
-      "pmvlefhlltfpt": "pmvlefhlltxh1"
-     },
-     "p": {
-      "pmvl9layukjpl": 0,
-      "pmvl9l3p8z309": 4,
-      "pmvlf8xro0ld8": 3,
-      "pmvlf8xrosytd": 3,
-      "pmvlefhlltfpt": 3,
-      "pmvlefhlltxh1": 3
-     }
-    },
-    {
-     "erz": "pmvlefhlltfpt",
-     "tipps": {
-      "pmvl9layukjpl": "pmvl9l3p8z309",
-      "pmvl9l3p8z309": "pmvlefhlltxh1",
-      "pmvlf8xro0ld8": "pmvlefhlltxh1",
-      "pmvlf8xrosytd": "pmvlefhlltfpt",
-      "pmvlefhlltxh1": "pmvl9l3p8z309"
-     },
-     "p": {
-      "pmvl9layukjpl": 0,
-      "pmvl9l3p8z309": 2,
-      "pmvlf8xro0ld8": 0,
-      "pmvlf8xrosytd": 3,
-      "pmvlefhlltfpt": 3,
-      "pmvlefhlltxh1": 2
-     }
-    },
-    {
-     "erz": "pmvl9layukjpl",
-     "tipps": {
-      "pmvl9l3p8z309": "pmvlefhlltxh1",
-      "pmvlf8xro0ld8": "pmvlefhlltfpt",
-      "pmvlf8xrosytd": "pmvlefhlltfpt",
-      "pmvlefhlltfpt": "pmvlf8xro0ld8",
-      "pmvlefhlltxh1": "pmvlefhlltfpt"
-     },
-     "p": {
-      "pmvl9layukjpl": 0,
-      "pmvl9l3p8z309": 2,
-      "pmvlf8xro0ld8": 3,
-      "pmvlf8xrosytd": 2,
-      "pmvlefhlltfpt": 5,
-      "pmvlefhlltxh1": 3
-     }
-    },
-    {
-     "erz": "pmvl9l3p8z309",
-     "tipps": {
-      "pmvl9layukjpl": "pmvlefhlltfpt",
-      "pmvlf8xro0ld8": "pmvl9l3p8z309",
-      "pmvlf8xrosytd": "pmvlefhlltxh1",
-      "pmvlefhlltfpt": "pmvl9l3p8z309",
-      "pmvlefhlltxh1": "pmvl9l3p8z309"
-     },
-     "p": {
-      "pmvl9layukjpl": 0,
-      "pmvl9l3p8z309": 3,
-      "pmvlf8xro0ld8": 3,
-      "pmvlf8xrosytd": 0,
-      "pmvlefhlltfpt": 4,
-      "pmvlefhlltxh1": 4
-     }
-    },
-    {
-     "erz": "pmvlf8xrosytd",
-     "tipps": {
-      "pmvl9layukjpl": "pmvl9l3p8z309",
-      "pmvl9l3p8z309": "pmvlf8xrosytd",
-      "pmvlf8xro0ld8": "pmvlf8xrosytd",
-      "pmvlefhlltfpt": "pmvl9layukjpl",
-      "pmvlefhlltxh1": "pmvlf8xrosytd"
-     },
-     "p": {
-      "pmvl9layukjpl": 1,
-      "pmvl9l3p8z309": 4,
-      "pmvlf8xro0ld8": 3,
-      "pmvlf8xrosytd": 3,
-      "pmvlefhlltfpt": 0,
-      "pmvlefhlltxh1": 3
-     }
-    }
-   ],
-   "plaetze": [],
-   "gewinner": [],
-   "ende": true,
-   "datum": "2026-12-27",
-   "start": 1798402462403,
-   "kreis": "kmvl9jqd69inu",
-   "blatt": {},
-   "erw": [
-    "anniversary"
-   ],
-   "dx": {
-    "erz": 4,
-    "tipps": {},
-    "ziel": 30
-   },
-   "hid": "hmvl3fteujlp7",
-   "stand": 1798405701872
+   "aus": true,
+   "stand": 1798405753745
   }
  },
  "geloescht": {
