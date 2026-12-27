@@ -2359,7 +2359,7 @@
    "app": true,
    "version": "v2.24",
    "erst": 1792864131177,
-   "zuletzt": 1798408239719,
+   "zuletzt": 1798408306275,
    "name": "iPhone 16pro Max / Christian",
    "nameStand": 1792941230430,
    "push": {
@@ -2731,6 +2731,24 @@
       "pmvlefhlltfpt": 2,
       "pmvlefhlltxh1": 2
      }
+    },
+    {
+     "erz": "pmvlefhlltxh1",
+     "tipps": {
+      "pmvl9layukjpl": "pmvlf8xro0ld8",
+      "pmvlf8xro0ld8": "pmvl9layukjpl",
+      "pmvl9l3p8z309": "pmvlefhlltxh1",
+      "pmvlf8xrosytd": "pmvlefhlltxh1",
+      "pmvlefhlltfpt": "pmvlefhlltxh1"
+     },
+     "p": {
+      "pmvl9layukjpl": 1,
+      "pmvl9l3p8z309": 3,
+      "pmvlf8xro0ld8": 1,
+      "pmvlf8xrosytd": 3,
+      "pmvlefhlltfpt": 3,
+      "pmvlefhlltxh1": 3
+     }
     }
    ],
    "plaetze": [],
@@ -2744,18 +2762,12 @@
     "revelations"
    ],
    "dx": {
-    "erz": 5,
-    "tipps": {
-     "pmvl9layukjpl": "pmvlf8xro0ld8",
-     "pmvlf8xro0ld8": "pmvl9layukjpl",
-     "pmvl9l3p8z309": "pmvlefhlltxh1",
-     "pmvlf8xrosytd": "pmvlefhlltxh1",
-     "pmvlefhlltfpt": "pmvlefhlltxh1"
-    },
+    "erz": 6,
+    "tipps": {},
     "ziel": 30
    },
    "hid": "hmvl3fteujlp7",
-   "stand": 1798408294334
+   "stand": 1798408304335
   }
  },
  "geloescht": {
