@@ -335,6 +335,52 @@
    "geraet": "gmvlfo7oo0u75"
   }
  ],
+ "live": {
+  "gmvlfo7oo0u75": {
+   "sid": "smvma0zpe7ly8",
+   "shid": "hmvlefhlj93r0",
+   "name": "Cabo",
+   "w": {
+    "art": "grenze",
+    "grenze": 100,
+    "sieger": "tief",
+    "halb": true,
+    "cabo": true
+   },
+   "mit": [
+    {
+     "pid": "pmvlefhlltfpt",
+     "name": "Petra",
+     "farbe": "#2E9E5B"
+    },
+    {
+     "pid": "pmvlefhlltxh1",
+     "name": "Rolf",
+     "farbe": "#2E9E5B"
+    },
+    {
+     "pid": "pmvl9layukjpl",
+     "name": "Birgit",
+     "farbe": "#2F6FDE"
+    },
+    {
+     "pid": "pmvl9l3p8z309",
+     "name": "Christian",
+     "farbe": "#2F6FDE"
+    }
+   ],
+   "runden": [],
+   "plaetze": [],
+   "gewinner": [],
+   "ende": false,
+   "datum": "2026-12-27",
+   "start": 1798382893763,
+   "kreis": "kmw63pk36uumu",
+   "blatt": {},
+   "hid": "hmvlefhlj93r0",
+   "stand": 1798382893763
+  }
+ },
  "geloescht": {
   "smwgohq5wj4ss": 1794677299405
  }
