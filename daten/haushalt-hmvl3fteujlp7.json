@@ -2359,7 +2359,7 @@
    "app": true,
    "version": "v2.24",
    "erst": 1792864131177,
-   "zuletzt": 1798405956072,
+   "zuletzt": 1798406301470,
    "name": "iPhone 16pro Max / Christian",
    "nameStand": 1792941230430,
    "push": {
@@ -2616,8 +2616,13 @@
    "erw": [
     "revelations"
    ],
+   "dx": {
+    "erz": 2,
+    "tipps": {},
+    "ziel": 30
+   },
    "hid": "hmvl3fteujlp7",
-   "stand": 1798405954113
+   "stand": 1798406299411
   }
  },
  "geloescht": {
