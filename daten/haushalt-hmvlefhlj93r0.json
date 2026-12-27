@@ -374,7 +374,23 @@
      "farbe": "#8A93A0"
     }
    ],
-   "runden": [],
+   "runden": [
+    {
+     "pmvlefhlltfpt": 10,
+     "pmvlefhlltxh1": 0,
+     "pmvl9layukjpl": 4,
+     "pmvl9l3p8z309": 10,
+     "gast:Hans-Jörg": 8,
+     "_roh": {
+      "pmvlefhlltfpt": 10,
+      "pmvlefhlltxh1": 3,
+      "pmvl9layukjpl": 4,
+      "pmvl9l3p8z309": 10,
+      "gast:Hans-Jörg": 8
+     },
+     "_cabo": "pmvlefhlltxh1"
+    }
+   ],
    "plaetze": [],
    "gewinner": [],
    "ende": false,
@@ -382,9 +398,8 @@
    "start": 1798382939002,
    "kreis": "kmw63pk36uumu",
    "blatt": {},
-   "caboWahl": "pmvlefhlltxh1",
    "hid": "hmvlefhlj93r0",
-   "stand": 1798383403149
+   "stand": 1798383424095
   }
  },
  "geloescht": {
