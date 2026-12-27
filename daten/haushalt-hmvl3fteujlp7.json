@@ -2350,7 +2350,26 @@
      "farbe": "#2E9E5B"
     }
    ],
-   "runden": [],
+   "runden": [
+    {
+     "erz": "pmvl9layukjpl",
+     "tipps": {
+      "pmvl9l3p8z309": "pmvl9layukjpl",
+      "pmvlf8xro0ld8": "pmvl9layukjpl",
+      "pmvlf8xrosytd": "pmvl9l3p8z309",
+      "pmvlefhlltfpt": "pmvl9layukjpl",
+      "pmvlefhlltxh1": "pmvl9layukjpl"
+     },
+     "p": {
+      "pmvl9layukjpl": 3,
+      "pmvl9l3p8z309": 4,
+      "pmvlf8xro0ld8": 3,
+      "pmvlf8xrosytd": 0,
+      "pmvlefhlltfpt": 3,
+      "pmvlefhlltxh1": 3
+     }
+    }
+   ],
    "plaetze": [],
    "gewinner": [],
    "ende": false,
@@ -2362,16 +2381,12 @@
     "anniversary"
    ],
    "dx": {
-    "erz": 0,
-    "tipps": {
-     "pmvl9l3p8z309": "pmvl9layukjpl",
-     "pmvlf8xro0ld8": "pmvl9layukjpl",
-     "pmvlf8xrosytd": "pmvl9l3p8z309"
-    },
+    "erz": 1,
+    "tipps": {},
     "ziel": 30
    },
    "hid": "hmvl3fteujlp7",
-   "stand": 1798402838540
+   "stand": 1798402848541
   }
  },
  "geloescht": {
