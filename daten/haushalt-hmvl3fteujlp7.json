@@ -1892,6 +1892,209 @@
     "kreis": "kmvl9jqd69inu",
     "blatt": {}
    }
+  },
+  {
+   "id": "gmy532polq3jk",
+   "datum": "2026-12-27",
+   "name": "Cabo",
+   "sid": "smy0dndriw996",
+   "shid": "hmvl3fteujlp7",
+   "gewinner": [
+    "pmvlefhlltfpt"
+   ],
+   "tid": "",
+   "stand": 1798329705861,
+   "mit": [
+    "pmvl9layukjpl",
+    "pmvl9l3p8z309",
+    "pmvlefhlltfpt",
+    "pmvlefhlltxh1",
+    "gast:Hans-Jörg"
+   ],
+   "punkte": {
+    "pmvl9layukjpl": 96,
+    "pmvl9l3p8z309": 130,
+    "pmvlefhlltfpt": 82,
+    "pmvlefhlltxh1": 113,
+    "gast:Hans-Jörg": 86
+   },
+   "runden": 8,
+   "wertung": {
+    "art": "grenze",
+    "grenze": 100,
+    "sieger": "tief",
+    "halb": true,
+    "cabo": true
+   },
+   "kreis": "kmvl9jqd69inu",
+   "block": {
+    "sid": "smy0dndriw996",
+    "shid": "hmvl3fteujlp7",
+    "name": "Cabo",
+    "w": {
+     "art": "grenze",
+     "grenze": 100,
+     "sieger": "tief",
+     "halb": true,
+     "cabo": true
+    },
+    "mit": [
+     {
+      "pid": "pmvl9layukjpl",
+      "name": "Birgit",
+      "farbe": "#2F6FDE"
+     },
+     {
+      "pid": "pmvl9l3p8z309",
+      "name": "Christian",
+      "farbe": "#2F6FDE"
+     },
+     {
+      "pid": "pmvlefhlltfpt",
+      "name": "Petra",
+      "farbe": "#2E9E5B"
+     },
+     {
+      "pid": "pmvlefhlltxh1",
+      "name": "Rolf",
+      "farbe": "#2E9E5B"
+     },
+     {
+      "pid": "gast:Hans-Jörg",
+      "name": "Hans-Jörg",
+      "farbe": "#8A93A0"
+     }
+    ],
+    "runden": [
+     {
+      "pmvl9layukjpl": 13,
+      "pmvl9l3p8z309": 15,
+      "pmvlefhlltfpt": 17,
+      "pmvlefhlltxh1": 0,
+      "gast:Hans-Jörg": 9,
+      "_roh": {
+       "pmvl9layukjpl": 13,
+       "pmvl9l3p8z309": 15,
+       "pmvlefhlltfpt": 17,
+       "pmvlefhlltxh1": 2,
+       "gast:Hans-Jörg": 4
+      },
+      "_cabo": "gast:Hans-Jörg"
+     },
+     {
+      "pmvl9layukjpl": 27,
+      "pmvl9l3p8z309": 36,
+      "pmvlefhlltfpt": 30,
+      "pmvlefhlltxh1": 28,
+      "gast:Hans-Jörg": 0,
+      "_roh": {
+       "pmvl9layukjpl": 27,
+       "pmvl9l3p8z309": 31,
+       "pmvlefhlltfpt": 30,
+       "pmvlefhlltxh1": 28,
+       "gast:Hans-Jörg": 23
+      },
+      "_cabo": "pmvl9l3p8z309"
+     },
+     {
+      "pmvl9layukjpl": 15,
+      "pmvl9l3p8z309": 0,
+      "pmvlefhlltfpt": 11,
+      "pmvlefhlltxh1": 16,
+      "gast:Hans-Jörg": 20,
+      "_roh": {
+       "pmvl9layukjpl": 10,
+       "pmvl9l3p8z309": 9,
+       "pmvlefhlltfpt": 11,
+       "pmvlefhlltxh1": 16,
+       "gast:Hans-Jörg": 20
+      },
+      "_cabo": "pmvl9layukjpl"
+     },
+     {
+      "pmvl9layukjpl": 11,
+      "pmvl9l3p8z309": 8,
+      "pmvlefhlltfpt": 0,
+      "pmvlefhlltxh1": 10,
+      "gast:Hans-Jörg": 12,
+      "_roh": {
+       "pmvl9layukjpl": 11,
+       "pmvl9l3p8z309": 8,
+       "pmvlefhlltfpt": 7,
+       "pmvlefhlltxh1": 10,
+       "gast:Hans-Jörg": 12
+      },
+      "_cabo": "pmvlefhlltfpt"
+     },
+     {
+      "pmvl9layukjpl": 9,
+      "pmvl9l3p8z309": 0,
+      "pmvlefhlltfpt": 5,
+      "pmvlefhlltxh1": 7,
+      "gast:Hans-Jörg": 12,
+      "_roh": {
+       "pmvl9layukjpl": 9,
+       "pmvl9l3p8z309": 2,
+       "pmvlefhlltfpt": 5,
+       "pmvlefhlltxh1": 7,
+       "gast:Hans-Jörg": 12
+      },
+      "_cabo": "pmvl9l3p8z309"
+     },
+     {
+      "pmvl9layukjpl": 5,
+      "pmvl9l3p8z309": 3,
+      "pmvlefhlltfpt": 8,
+      "pmvlefhlltxh1": 0,
+      "gast:Hans-Jörg": 22,
+      "_roh": {
+       "pmvl9layukjpl": 5,
+       "pmvl9l3p8z309": 3,
+       "pmvlefhlltfpt": 3,
+       "pmvlefhlltxh1": 1,
+       "gast:Hans-Jörg": 22
+      },
+      "_cabo": "pmvlefhlltfpt"
+     },
+     {
+      "pmvl9layukjpl": 11,
+      "pmvl9l3p8z309": 29,
+      "pmvlefhlltfpt": 11,
+      "pmvlefhlltxh1": 23,
+      "gast:Hans-Jörg": 0,
+      "_roh": {
+       "pmvl9layukjpl": 11,
+       "pmvl9l3p8z309": 29,
+       "pmvlefhlltfpt": 11,
+       "pmvlefhlltxh1": 23,
+       "gast:Hans-Jörg": 9
+      },
+      "_cabo": "gast:Hans-Jörg"
+     },
+     {
+      "pmvl9layukjpl": 5,
+      "pmvl9l3p8z309": 39,
+      "pmvlefhlltfpt": 0,
+      "pmvlefhlltxh1": 29,
+      "gast:Hans-Jörg": 11,
+      "_roh": {
+       "pmvl9layukjpl": 5,
+       "pmvl9l3p8z309": 39,
+       "pmvlefhlltfpt": 4,
+       "pmvlefhlltxh1": 29,
+       "gast:Hans-Jörg": 6
+      },
+      "_cabo": "gast:Hans-Jörg"
+     }
+    ],
+    "plaetze": [],
+    "gewinner": [],
+    "ende": true,
+    "datum": "2026-12-27",
+    "start": 1798326680092,
+    "kreis": "kmvl9jqd69inu",
+    "blatt": {}
+   }
   }
  ],
  "geraete": [
@@ -1901,7 +2104,7 @@
    "app": true,
    "version": "v2.24",
    "erst": 1792864131177,
-   "zuletzt": 1798329646610,
+   "zuletzt": 1798329707896,
    "name": "iPhone 16pro Max / Christian",
    "nameStand": 1792941230430,
    "push": {
@@ -2109,174 +2312,8 @@
  ],
  "live": {
   "gmvlch98lgubm": {
-   "sid": "smy0dndriw996",
-   "shid": "hmvl3fteujlp7",
-   "name": "Cabo",
-   "w": {
-    "art": "grenze",
-    "grenze": 100,
-    "sieger": "tief",
-    "halb": true,
-    "cabo": true
-   },
-   "mit": [
-    {
-     "pid": "pmvl9layukjpl",
-     "name": "Birgit",
-     "farbe": "#2F6FDE"
-    },
-    {
-     "pid": "pmvl9l3p8z309",
-     "name": "Christian",
-     "farbe": "#2F6FDE"
-    },
-    {
-     "pid": "pmvlefhlltfpt",
-     "name": "Petra",
-     "farbe": "#2E9E5B"
-    },
-    {
-     "pid": "pmvlefhlltxh1",
-     "name": "Rolf",
-     "farbe": "#2E9E5B"
-    },
-    {
-     "pid": "gast:Hans-Jörg",
-     "name": "Hans-Jörg",
-     "farbe": "#8A93A0"
-    }
-   ],
-   "runden": [
-    {
-     "pmvl9layukjpl": 13,
-     "pmvl9l3p8z309": 15,
-     "pmvlefhlltfpt": 17,
-     "pmvlefhlltxh1": 0,
-     "gast:Hans-Jörg": 9,
-     "_roh": {
-      "pmvl9layukjpl": 13,
-      "pmvl9l3p8z309": 15,
-      "pmvlefhlltfpt": 17,
-      "pmvlefhlltxh1": 2,
-      "gast:Hans-Jörg": 4
-     },
-     "_cabo": "gast:Hans-Jörg"
-    },
-    {
-     "pmvl9layukjpl": 27,
-     "pmvl9l3p8z309": 36,
-     "pmvlefhlltfpt": 30,
-     "pmvlefhlltxh1": 28,
-     "gast:Hans-Jörg": 0,
-     "_roh": {
-      "pmvl9layukjpl": 27,
-      "pmvl9l3p8z309": 31,
-      "pmvlefhlltfpt": 30,
-      "pmvlefhlltxh1": 28,
-      "gast:Hans-Jörg": 23
-     },
-     "_cabo": "pmvl9l3p8z309"
-    },
-    {
-     "pmvl9layukjpl": 15,
-     "pmvl9l3p8z309": 0,
-     "pmvlefhlltfpt": 11,
-     "pmvlefhlltxh1": 16,
-     "gast:Hans-Jörg": 20,
-     "_roh": {
-      "pmvl9layukjpl": 10,
-      "pmvl9l3p8z309": 9,
-      "pmvlefhlltfpt": 11,
-      "pmvlefhlltxh1": 16,
-      "gast:Hans-Jörg": 20
-     },
-     "_cabo": "pmvl9layukjpl"
-    },
-    {
-     "pmvl9layukjpl": 11,
-     "pmvl9l3p8z309": 8,
-     "pmvlefhlltfpt": 0,
-     "pmvlefhlltxh1": 10,
-     "gast:Hans-Jörg": 12,
-     "_roh": {
-      "pmvl9layukjpl": 11,
-      "pmvl9l3p8z309": 8,
-      "pmvlefhlltfpt": 7,
-      "pmvlefhlltxh1": 10,
-      "gast:Hans-Jörg": 12
-     },
-     "_cabo": "pmvlefhlltfpt"
-    },
-    {
-     "pmvl9layukjpl": 9,
-     "pmvl9l3p8z309": 0,
-     "pmvlefhlltfpt": 5,
-     "pmvlefhlltxh1": 7,
-     "gast:Hans-Jörg": 12,
-     "_roh": {
-      "pmvl9layukjpl": 9,
-      "pmvl9l3p8z309": 2,
-      "pmvlefhlltfpt": 5,
-      "pmvlefhlltxh1": 7,
-      "gast:Hans-Jörg": 12
-     },
-     "_cabo": "pmvl9l3p8z309"
-    },
-    {
-     "pmvl9layukjpl": 5,
-     "pmvl9l3p8z309": 3,
-     "pmvlefhlltfpt": 8,
-     "pmvlefhlltxh1": 0,
-     "gast:Hans-Jörg": 22,
-     "_roh": {
-      "pmvl9layukjpl": 5,
-      "pmvl9l3p8z309": 3,
-      "pmvlefhlltfpt": 3,
-      "pmvlefhlltxh1": 1,
-      "gast:Hans-Jörg": 22
-     },
-     "_cabo": "pmvlefhlltfpt"
-    },
-    {
-     "pmvl9layukjpl": 11,
-     "pmvl9l3p8z309": 29,
-     "pmvlefhlltfpt": 11,
-     "pmvlefhlltxh1": 23,
-     "gast:Hans-Jörg": 0,
-     "_roh": {
-      "pmvl9layukjpl": 11,
-      "pmvl9l3p8z309": 29,
-      "pmvlefhlltfpt": 11,
-      "pmvlefhlltxh1": 23,
-      "gast:Hans-Jörg": 9
-     },
-     "_cabo": "gast:Hans-Jörg"
-    },
-    {
-     "pmvl9layukjpl": 5,
-     "pmvl9l3p8z309": 39,
-     "pmvlefhlltfpt": 0,
-     "pmvlefhlltxh1": 29,
-     "gast:Hans-Jörg": 11,
-     "_roh": {
-      "pmvl9layukjpl": 5,
-      "pmvl9l3p8z309": 39,
-      "pmvlefhlltfpt": 4,
-      "pmvlefhlltxh1": 29,
-      "gast:Hans-Jörg": 6
-     },
-     "_cabo": "gast:Hans-Jörg"
-    }
-   ],
-   "plaetze": [],
-   "gewinner": [],
-   "ende": true,
-   "datum": "2026-12-27",
-   "start": 1798326680092,
-   "kreis": "kmvl9jqd69inu",
-   "blatt": {},
-   "hid": "hmvl3fteujlp7",
-   "stand": 1798329667476
+   "aus": true,
+   "stand": 1798329705862
   },
   "gmvlcjlfyw1x1": {
    "aus": true,
