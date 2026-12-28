@@ -379,6 +379,38 @@ a.knopf{text-decoration:none}
 .partie-verlauf > summary::-webkit-details-marker{display:none}
 .partie-verlauf[open] > summary{margin-bottom:8px}
 .partie-verlauf .verlauf{border:1px solid var(--linie);border-radius:12px;padding:10px;overflow-x:auto}
+.figur-knopf{flex:none;width:44px;height:44px;border-radius:50%;border:1.5px solid var(--linie);background:var(--karte);display:grid;place-items:center;padding:0}
+.figur-liste{display:flex;flex-wrap:wrap;gap:8px 16px}
+.figur-liste>span{display:inline-flex;align-items:center;gap:7px;font-weight:600}
+.farb-wahl{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.farb-wahl button{display:flex;flex-direction:column;align-items:center;gap:2px;padding:9px 2px 6px;border-radius:12px;border:1.5px solid var(--linie);background:var(--karte);color:var(--tinte);font-size:13px;font-weight:650;min-width:0}
+.farb-wahl button[aria-pressed="true"]{border-color:var(--filz);background:var(--filz-hell)}
+.farb-wahl small{color:var(--leise);font-weight:500;min-height:1.3em;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.brett{position:fixed;inset:0;z-index:70;background:#161943;color:#fff;display:grid;grid-template:auto minmax(0,1fr) / minmax(0,1fr) minmax(210px,25%);grid-template-areas:"kopf kopf" "feld rang";
+  padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);-webkit-user-select:none;user-select:none}
+.brett-kopf{grid-area:kopf;display:flex;align-items:center;gap:12px;padding:8px 14px}
+.brett-text{flex:1;margin:0;font-size:clamp(17px,2.3vw,28px);line-height:1.2}
+.brett-wach{font-size:13px;color:#c9cbf0;white-space:nowrap}
+.brett-knopf{flex:none;width:44px;height:44px;border-radius:50%;border:0;background:#2c3170;color:#fff;font-size:20px;display:grid;place-items:center}
+.brett-feld{grid-area:feld;position:relative;overflow:hidden;min-height:0}
+.brett-weg svg{position:absolute;inset:0;display:block;font-family:var(--rund)}
+.brett-figuren{position:absolute;inset:0}
+.brett-figur{position:absolute;left:0;top:0;transition:transform .34s ease-in-out,width .34s,height .34s;filter:drop-shadow(0 3px 3px rgba(5,8,30,.55))}
+.brett-figur svg{width:100%;height:100%;display:block;overflow:visible}
+.brett-figur b{position:absolute;left:0;right:0;top:41%;text-align:center;line-height:1;color:#fff;font-family:var(--rund);text-shadow:0 0 2px #10143a,0 0 3px #10143a,0 1px 2px #10143a}
+.brett-rang{grid-area:rang;list-style:none;margin:0;padding:6px 16px 10px;overflow-y:auto;display:flex;flex-direction:column;justify-content:safe center;gap:2px}
+.brett-rang li{display:flex;align-items:center;gap:9px;padding:clamp(5px,1.1vh,11px) 0;border-bottom:1px solid #343a7c;font-size:clamp(17px,2vw,25px)}
+.brett-rang[data-viele="1"] li{font-size:17px;padding:4px 0}
+.brett-rang .figur{flex:none;stroke:#fff;stroke-width:1.2;overflow:visible}
+.brett-rang .n{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.brett-rang .n small{font-size:.7em;color:#c9cbf0}
+.brett-rang .p{color:#8fe0c0;font-weight:700;font-size:.72em}
+.brett-rang li>b{font-variant-numeric:tabular-nums;font-size:1.25em}
+.brett-rang li.sieger{color:#ffdf7a}
+@media (max-aspect-ratio:1/1){ .brett{grid-template:auto minmax(0,1fr) auto / minmax(0,1fr);grid-template-areas:"kopf" "feld" "rang"}
+  .brett-rang{display:grid;grid-template-columns:repeat(auto-fit,minmax(165px,1fr));gap:0 20px;max-height:38vh;padding-top:8px} .brett-kopf{flex-wrap:wrap} .brett-text{flex-basis:55%} }
+@media (max-width:520px){ .brett-wach{order:9;flex-basis:100%;margin-top:-8px} }
+@media (prefers-reduced-motion: reduce){ .brett-figur{transition:none} }
 .sp-zeile{display:flex;align-items:center;gap:8px;padding:7px 0;border-bottom:1px solid var(--linie)}
 .sp-zeile .pb-name,.sp-zeile .eingabe{flex:1 1 auto;min-width:0}
 .sp-zeile.aus .pb-name{color:var(--leise);text-decoration:line-through}
@@ -1256,7 +1288,7 @@ details summary{cursor:pointer;color:var(--filz);font-weight:600;font-size:14.5p
    Daten:  daten/haushalt-<id>.json  (eine Datei pro Haushalt)
    Fotos:  bilder/<spiel>-<zeit>.jpg (eine Datei pro Foto)
    ===================================================================== */
-const VERSION = 'v2.25';
+const VERSION = 'v2.26';
 /* Erhöht sich, wenn neue Angaben dazukommen (2 = Mitspieler). Dann holt jedes Gerät einmal alle Dateien neu,
    damit nichts fehlt, was eine ältere App-Version beim Laden weggelassen hat. */
 const DATENSTAND = 2;
@@ -5077,7 +5109,8 @@ function gaesteNamenPruefen(paare){
 function blockMindestens(){ const sx = spezialVon(B.w); return sx ? sx.min : B.w.art === 'gewinner' ? 1 : 2; }
 function spielerSheet(fertig){
   let liste = [...B.mit], weg = (B.raus || []).filter(x => x.n === B.runden.length).map(x => x.p);
-  const namen = new Map(), gast = p => p.pid.startsWith('gast:');
+  const namen = new Map(), gast = p => p.pid.startsWith('gast:'), bunt = B.w.art === 'dixit';
+  let farben = bunt ? figurFarben(liste, new Map(liste.map(p => [p.pid, p.farbe]))) : null;
   const s = sheet(`<form novalidate><div class="sheet-kopf"><h2>Spieler ändern</h2><button class="knopf-rund" type="button" data-zu aria-label="Schließen">${ic('x')}</button></div>
     <div data-sp-liste></div>
     <div class="sheet-fuss"><button class="knopf rahmen" type="button" data-zu>Abbrechen</button><button class="knopf" type="submit">Speichern</button></div></form>`);
@@ -5088,8 +5121,9 @@ function spielerSheet(fertig){
       ${liste.map((p, i) => `<div class="sp-zeile" data-pid="${esc(p.pid)}">
         <button type="button" class="sp-knopf" data-sp="hoch" aria-label="${esc(p.name)} nach oben"${i ? '' : ' disabled'}>↑</button>
         <button type="button" class="sp-knopf" data-sp="runter" aria-label="${esc(p.name)} nach unten"${i < liste.length - 1 ? '' : ' disabled'}>↓</button>
+        ${bunt ? figurKnopf(p, farben.get(p.pid)) : ''}
         ${gast(p) ? `<input class="eingabe" data-gast-alt="${esc(p.pid.slice(5))}" value="${esc(namen.get(p.pid) ?? p.name)}" maxlength="20" autocomplete="off" autocapitalize="words" aria-label="Name von ${esc(p.name)}">`
-          : `<span class="pb-name">${figur(p.farbe || '#8A93A0', 15)}<span>${esc(p.name)}</span></span>`}
+          : `<span class="pb-name">${bunt ? '' : figur(p.farbe || '#8A93A0', 15)}<span>${esc(p.name)}</span></span>`}
         <button type="button" class="sp-knopf weg" data-sp="weg" aria-label="${esc(p.name)} steigt aus">${ic('muell')}</button></div>`).join('')}
       ${weg.length ? `<p class="termin-abschnitt" style="margin-top:16px">Ausgestiegen</p>${weg.map(p => `<div class="sp-zeile aus" data-pid="${esc(p.pid)}"><span class="pb-name"><span>${esc(namen.get(p.pid) || p.name)}</span></span>
         <button type="button" class="knopf rahmen" data-sp="zurueck" style="min-height:38px;padding:0 12px">Doch dabei</button></div>`).join('')}
@@ -5097,6 +5131,8 @@ function spielerSheet(fertig){
   };
   zeichnen();
   el.addEventListener('click', e => {
+    const fk = e.target.closest('[data-figur]');
+    if (fk){ merken(); figurFarbeWaehlen(liste.find(p => p.pid === fk.dataset.figur), liste, farben, zeichnen); return; }
     const b = e.target.closest('[data-sp]'); if (!b || b.disabled) return;
     const pid = b.closest('[data-pid]').dataset.pid, was = b.dataset.sp, i = liste.findIndex(p => p.pid === pid);
     if (!B) return;
@@ -5108,6 +5144,7 @@ function spielerSheet(fertig){
       weg = [...weg, liste[i]]; liste = liste.filter(p => p.pid !== pid);
     }
     if (was === 'zurueck'){ liste = [...liste, weg.find(p => p.pid === pid)]; weg = weg.filter(p => p.pid !== pid); }
+    if (bunt) farben = figurFarben(liste, farben);
     zeichnen();
   });
   $('form', s).addEventListener('submit', e => {
@@ -5115,6 +5152,7 @@ function spielerSheet(fertig){
     merken();
     const erg = gaesteNamenPruefen([...liste, ...weg].filter(gast).map(p => [p.pid.slice(5), namen.get(p.pid) ?? p.name]));
     if (typeof erg === 'string'){ toast(erg, 'fehler'); return; }
+    if (bunt){ liste = liste.map(p => ({ ...p, farbe:farben.get(p.pid) })); figurFarbenMerken(liste); }
     s.schliessen(); blockSpielerSetzen(liste, weg); fertig(erg);
   });
 }
@@ -5541,6 +5579,7 @@ async function punkteblockStart(sp, { nurEintragenAnbieten = false, variante = '
         <div class="chips" data-gruppe="pb-mit" data-mehrfach="1">${g.leute.map(p => `<button type="button" class="chip anw-chip" style="--hf:${esc(g.h.farbe)}" data-wert="${esc(p.pid)}" data-name="${esc(p.name)}" data-farbe="${esc(g.h.farbe)}" aria-pressed="${anwesend.has(p.pid)}">${esc(p.name)}</button>`).join('')}</div></div>`).join('')}
       <div class="spieler-gruppe"><p class="spieler-hh">Gäste</p><div class="chips" data-gruppe="pb-mit" data-mehrfach="1" data-gaeste></div>
         <div class="eingabe-reihe" style="margin-top:6px"><input class="eingabe" data-gast placeholder="Name eines Gastes" maxlength="20" autocomplete="off" autocapitalize="words"><button class="knopf zweit" type="button" data-gast-plus>${ic('plus')}</button></div></div></div>
+    <div class="feld" data-farben hidden></div>
     ${kreiseAktiv() ? '<div class="feld" data-sichtbar></div>' : ''}
     <button class="knopf breit" type="submit">Los geht’s</button>
     ${nurEintragenAnbieten ? `<button class="knopf rahmen breit" type="button" data-nur style="margin-top:10px">Ohne Punkte – nur als gespielt eintragen</button>` : ''}
@@ -5581,10 +5620,24 @@ async function punkteblockStart(sp, { nurEintragenAnbieten = false, variante = '
     $('[data-live-feld]', s).hidden = art === 'gsc' || !!CF[art];
     if (liveSelbst) return;
     const hids = new Set($$('[data-gruppe="pb-mit"] .chip[aria-pressed="true"]', s).map(c => spielerHaushalt(c.dataset.wert)).filter(Boolean));
-    liveBox.checked = hids.size > 1;
+    liveBox.checked = hids.size > 1 || art === 'dixit';      // Dixit: damit das Spielbrett auf Tablet oder PC den Stand bekommt
   };
   liveVorschlag();
   s.addEventListener('wahl', () => setTimeout(liveVorschlag, 0));
+  // Dixit: jeder bekommt eine eigene Figurfarbe fürs Spielbrett
+  const farben = new Map();
+  const farbenSetzen = mit => { const n = figurFarben(mit, farben); farben.clear(); for (const [k, v] of n) farben.set(k, v); };   // dieselbe Map behalten – die Farbwahl arbeitet damit
+  const mitListe = () => $$('[data-gruppe="pb-mit"] .chip[aria-pressed="true"]', s).map(c => ({ pid:c.dataset.wert, name:c.dataset.name, farbe:c.dataset.farbe }));
+  const farbenZeigen = () => {
+    const box = $('[data-farben]', s), mit = mitListe(), an = (gewaehlteChips($('[data-gruppe="pb-art"]', s))[0] || '') === 'dixit' && mit.length > 0;
+    box.hidden = !an; if (!an) return;
+    farbenSetzen(mit);
+    const html = `<span class="feld-titel">Farben der Figuren (fürs 📺 Spielbrett)</span><div class="figur-liste">${mit.map(p => `<span>${figurKnopf(p, farben.get(p.pid))}${esc(p.name)}</span>`).join('')}</div>`;
+    if (box.dataset.stand !== html){ box.dataset.stand = html; box.innerHTML = html; }
+  };
+  farbenZeigen();
+  for (const was of ['click', 'keyup']) s.addEventListener(was, () => setTimeout(farbenZeigen, 0));
+  s.addEventListener('click', e => { const b = e.target.closest('[data-figur]'); if (!b) return; const mit = mitListe(), p = mit.find(x => x.pid === b.dataset.figur); if (p) figurFarbeWaehlen(p, mit, farben, farbenZeigen); });
   // Ganz schön clever: „Wer bist du?“ aus den angetippten Spielern des eigenen Haushalts
   const ichZeigen = () => {
     const box = $('[data-gsc-ich]', s); if (!box) return;
@@ -5637,6 +5690,7 @@ async function punkteblockStart(sp, { nurEintragenAnbieten = false, variante = '
     const regeln = Object.fromEntries(['cabo', 'skyjo', 'flip7'].filter(k => $(`input[name="${k}"]`, f)).map(k => [k, an(k)]));
     const w = wertungNorm({ art, grenze:feldVon(f, 'grenze').value, sieger:regeln.flip7 ? 'hoch' : regeln.cabo || regeln.skyjo ? 'tief' : gewaehlteChips($('[data-gruppe="pb-sieger"]', s))[0], halb:an('halb'), ...regeln });
     const mit = $$('[data-gruppe="pb-mit"] .chip[aria-pressed="true"]', s).map(c => ({ pid:c.dataset.wert, name:c.dataset.name, farbe:c.dataset.farbe }));
+    if (art === 'dixit'){ farbenSetzen(mit); for (const p of mit) p.farbe = farben.get(p.pid); }
     const sx = spezialVon(w), min = sx ? sx.min : art === 'gewinner' ? 1 : 2, max = sx && sx.max ? sx.max : 99;
     if (mit.length < min){ toast(min === 1 ? 'Bitte antippen, wer mitspielt.' : `Bitte mindestens ${min === 2 ? 'zwei' : min === 3 ? 'drei' : min} Mitspieler antippen.`, 'fehler'); return; }
     if (mit.length > max){ toast(`${sx.t}: höchstens ${max} Mitspieler.`, 'fehler'); return; }
@@ -5651,6 +5705,7 @@ async function punkteblockStart(sp, { nurEintragenAnbieten = false, variante = '
     if (erwBox && !erw.length){ toast('Bitte antippen, womit gespielt wird – Grundspiel und/oder Erweiterungen.', 'fehler'); return; }
     if (kat && erwBox){ E.erwZuletzt = { ...(E.erwZuletzt || {}), [kat.k]:erw }; einstSpeichern(); }
     B = { sid:sp.id, shid:sp.ausgeliehenVon || sp.hid, name:spielName, w, mit, runden:[], plaetze:[], gewinner:[], ende:false, datum:heute(), start:Date.now(), kreis:kreisWahl || '', blatt:{}, ...(erw.length ? { erw } : {}), ...($('[data-live-teilen]', s).checked ? { live:true } : {}) };
+    if (art === 'dixit') figurFarbenMerken(mit);
     blockSpeichern(); s.schliessen(); setTimeout(punkteblockZeigen, 240);
   });
 }
@@ -5725,7 +5780,7 @@ function punkteblockZeigen(){
     <p class="text-leise" style="margin-top:-6px">${esc(wertungText(B.w))}${erwText(B.name, B.erw) ? ` · mit ${esc(erwText(B.name, B.erw))}` : ''}</p>
     ${blockKartenHtml(B)}
     <p class="text-klein" style="margin:-4px 0 10px" data-live-zeile>${B.live ? '📡 <b>Live geteilt</b> – die anderen sehen mit' : 'Nicht live geteilt'} · <button class="knopf-link" type="button" data-live-um>${B.live ? 'ausschalten' : 'live teilen'}</button></p>
-    <p class="text-klein" style="margin:-6px 0 10px"><button class="knopf-link" type="button" data-spieler-um>✏️ Spieler ändern</button></p>
+    <p class="text-klein" style="margin:-6px 0 10px"><button class="knopf-link" type="button" data-spieler-um>✏️ Spieler ändern</button>${B.w.art === 'dixit' ? ' · <button class="knopf-link" type="button" data-brett-auf>📺 Spielbrett</button>' : ''}</p>
     <div data-pb-inhalt></div>
     <button class="knopf gefahr breit" type="button" data-pb-weg style="margin-top:18px">${ic('muell')}Punkteblock verwerfen</button>
     <p class="block-hinweis">Schließen geht jederzeit – der Punkteblock bleibt auf diesem Gerät erhalten.</p>`, { klasse:'gross', beimSchliessen:blockHinweisZeigen });
@@ -5733,6 +5788,7 @@ function punkteblockZeigen(){
   const zeichnen = () => { el.innerHTML = blockInhaltHtml(); };
   zeichnen();
   BLOCKSHEET = s;
+  const bk = $('[data-brett-auf]', s); if (bk) bk.addEventListener('click', () => B && brettZeigen(blockKey(B)));
   $('[data-spieler-um]', s).addEventListener('click', () => B && spielerSheet(paare => {
     const neuPid = pid => { const x = paare.find(([a]) => pid === 'gast:' + a); return x ? 'gast:' + x[1] : pid; };
     const getippt = new Map($$('.pb-wert', el).map(x => [neuPid(x.dataset.pid), x.value]));
@@ -7695,6 +7751,165 @@ function dixitZielSheet(zeichnen){
     <div class="zahl-wahl">${[15, 20, 25, 30, 35, 40, 50, 60].map(n => `<button type="button" class="kn-knopf" data-wert="${n}" aria-pressed="${d.ziel === n}"><b>${n}</b></button>`).join('')}</div>`, { beimSchliessen:zeichnen });
   s.addEventListener('click', e => { const b = e.target.closest('[data-wert]'); if (!b) return; d.ziel = Number(b.dataset.wert); blockSpeichern(); s.schliessen(); });
 }
+/* Farben der Spielfiguren: jeder eine andere. Zuletzt gewählte Farben merkt sich das Gerät. */
+const FIGUR_FARBEN = [['Gelb','#F2C21B'],['Rot','#D93636'],['Blau','#2F6FDE'],['Grün','#2E9E4F'],['Orange','#F0801F'],['Lila','#8A4FD0'],
+  ['Hellblau','#5FC3EE'],['Rosa','#F28BB5'],['Braun','#8B5A35'],['Hellgrün','#A5D23C'],['Türkis','#17A398'],['Grau','#8E97A3']];
+const farbName = f => (FIGUR_FARBEN.find(x => x[1] === f) || ['eigene Farbe'])[0];
+/* spieler: [{pid, farbe?}] → Map pid → Farbe; schon gewählte bleiben, sonst die gemerkte, sonst die nächste freie */
+function figurFarben(spieler, gewaehlt = new Map()){
+  const aus = new Map(), frei = f => f && FIGUR_FARBEN.some(x => x[1] === f) && ![...aus.values()].includes(f), merk = E.figurFarben || {};
+  for (const p of spieler) if (frei(gewaehlt.get(p.pid))) aus.set(p.pid, gewaehlt.get(p.pid));
+  for (const p of spieler) if (!aus.has(p.pid) && frei(merk[p.pid])) aus.set(p.pid, merk[p.pid]);
+  for (const [i, p] of spieler.entries()) if (!aus.has(p.pid)) aus.set(p.pid, (FIGUR_FARBEN.find(x => frei(x[1])) || FIGUR_FARBEN[i % FIGUR_FARBEN.length])[1]);
+  return aus;
+}
+function figurFarbenMerken(mit){ E.figurFarben = { ...(E.figurFarben || {}), ...Object.fromEntries(mit.map(p => [p.pid, p.farbe])) }; einstSpeichern(); }
+function figurKnopf(p, farbe){ return `<button type="button" class="figur-knopf" data-figur="${esc(p.pid)}" aria-label="Farbe von ${esc(p.name)}: ${farbName(farbe)} – ändern">${figur(farbe, 26)}</button>`; }
+/* Farbe wählen; hat sie schon jemand, tauschen die beiden */
+function figurFarbeWaehlen(p, spieler, farben, fertig){
+  const wer = f => spieler.find(x => x.pid !== p.pid && farben.get(x.pid) === f);
+  const s = sheet(`<div class="sheet-kopf"><h2>Farbe von ${esc(p.name)}</h2><button class="knopf-rund" type="button" data-zu aria-label="Schließen">${ic('x')}</button></div>
+    <div class="farb-wahl">${FIGUR_FARBEN.map(([n, f]) => `<button type="button" data-farbe="${f}" aria-pressed="${farben.get(p.pid) === f}">${figur(f, 34)}<span>${n}</span><small>${wer(f) ? esc(wer(f).name) : ''}</small></button>`).join('')}</div>
+    <p class="block-hinweis">Hat jemand die Farbe schon, tauschen die beiden.</p>`);
+  s.addEventListener('click', e => {
+    const b = e.target.closest('[data-farbe]'); if (!b) return;
+    const anderer = wer(b.dataset.farbe); if (anderer) farben.set(anderer.pid, farben.get(p.pid));
+    farben.set(p.pid, b.dataset.farbe); s.schliessen(); fertig();
+  });
+}
+
+/* ---------- Bildschirm wach halten (Spielbrett auf dem Tablet) ---------- */
+const WACH = { soll:false, lock:null, melden:null };
+async function wachHalten(){
+  if (!WACH.soll || document.visibilityState !== 'visible' || (WACH.lock && !WACH.lock.released)) return;
+  try{
+    if (!navigator.wakeLock) throw new Error('fehlt');
+    const lock = await navigator.wakeLock.request('screen');
+    if (!WACH.soll){ lock.release(); return; }
+    WACH.lock = lock; lock.addEventListener('release', () => { if (WACH.lock === lock) WACH.lock = null; if (WACH.melden) WACH.melden(); });
+  }catch(e){ WACH.lock = null; }
+  if (WACH.melden) WACH.melden();
+}
+function wachAus(){ WACH.soll = false; WACH.melden = null; const l = WACH.lock; WACH.lock = null; if (l) l.release().catch(() => {}); }
+document.addEventListener('visibilitychange', wachHalten);
+
+/* ---------- Spielbrett für Tablet und PC (Dixit) ----------
+   Zeigt den Block groß als Weg mit Figuren. Der Block läuft auf diesem Gerät oder wird live geteilt – dann schaut das Brett regelmäßig nach.
+   Es folgt dem Block auch, wenn ihn ein anderes Gerät weiterführt, und zeigt nach dem Speichern den Endstand. Eigene Zeichnung, nicht das Brett aus der Schachtel. */
+const BRETT = { el:null, key:'', x:null, vorbei:false, pos:new Map(), masse:'', takt:null, lauf:null };
+function brettQuelle(){
+  if (B && blockKey(B) === BRETT.key) return { x:B, vorbei:false };
+  const f = blockFuehrt(BRETT.key); if (f && f.x) return { x:f.x, vorbei:false };
+  for (const h of Object.values(D.haushalte)) for (const p of h.partien || []) if (p.block && blockKey(p.block) === BRETT.key) return { x:{ ...p.block, ende:true }, vorbei:true };
+  return { x:BRETT.x, vorbei:true };
+}
+function brettStand(x){
+  const merk = B;
+  try{ B = JSON.parse(JSON.stringify(x)); return { sum:dixitSummen(), ziel:dixitStand().ziel || DIXIT_ZIEL, erz:B.ende ? null : dixitErzaehler(), sieger:B.ende ? hoechsteGewinnen(dixitSummen()).gewinner : [] }; }
+  finally{ B = merk; }
+}
+/* Der Weg: Felder 0 bis Ziel in Schlangenlinien von unten nach oben, so groß wie der Platz erlaubt */
+function brettWeg(ziel, W, H){
+  const n = ziel + 1, oben = 34, unten = 30, seite = 14;
+  let best = null;
+  for (let c = 4; c <= Math.min(n, 16); c++){ const z = Math.ceil(n / c), cw = (W - 2 * seite) / c, ch = (H - oben - unten) / z, g = Math.min(cw, ch * 1.02); if (!best || g > best.g) best = { c, z, cw, ch, g }; }
+  const { c, cw, ch, g } = best;
+  const pkt = Array.from({ length:n }, (_, i) => { const z = Math.floor(i / c), k = i % c, sp = z % 2 ? c - 1 - k : k;
+    return { x:seite + (sp + .5) * cw, y:H - unten - (z + .5) * ch + Math.sin(sp * 1.35 + z * 1.9) * ch * .09 }; });
+  return { pkt, r:Math.max(11, g * .3), cw };
+}
+function brettKulisse(W, H, weg, ziel){
+  let z = 7; const zufall = () => (z = (z * 16807) % 2147483647) / 2147483647;
+  const sterne = Array.from({ length:46 }, () => `<circle cx="${(zufall() * W).toFixed(0)}" cy="${(zufall() * H * .6).toFixed(0)}" r="${(zufall() * 1.6 + .5).toFixed(1)}" fill="#fff" opacity="${(zufall() * .5 + .2).toFixed(2)}"/>`).join('');
+  const huegel = (h, a, f) => { let d = `M0 ${H}`; for (let i = 0; i <= 12; i++) d += ` L${(W * i / 12).toFixed(0)} ${(H - h - Math.sin(i * .9 + a) * h * .22).toFixed(0)}`; return `<path d="${d} L${W} ${H}Z" fill="${f}"/>`; };
+  const { pkt, r } = weg, linie = pkt.map((p, i) => { if (!i) return `M${p.x} ${p.y}`; const q = pkt[i - 1], a = pkt[i - 2] || q, b = pkt[i + 1] || p;
+    return `C${(q.x + (p.x - a.x) / 6).toFixed(1)} ${(q.y + (p.y - a.y) / 6).toFixed(1)} ${(p.x - (b.x - q.x) / 6).toFixed(1)} ${(p.y - (b.y - q.y) / 6).toFixed(1)} ${p.x.toFixed(1)} ${p.y.toFixed(1)}`; }).join(' ');
+  const stein = (p, i) => { const start = i === 0, ende = i === ziel, zehn = i % 5 === 0, gr = start || ende ? r * 1.18 : r;
+    return `<ellipse cx="${p.x}" cy="${p.y + gr * .16}" rx="${gr}" ry="${gr * .86}" fill="#0b1030" opacity=".45"/><ellipse cx="${p.x}" cy="${p.y}" rx="${gr}" ry="${gr * .84}" fill="${ende ? '#f4c84a' : start ? '#8fe0c0' : zehn ? '#ffdf9a' : '#f6ecd2'}" stroke="${ende ? '#fff3c4' : '#c9b88c'}" stroke-width="2"/>
+      <text x="${p.x}" y="${p.y + gr * .3}" text-anchor="middle" font-size="${(gr * (start || ende ? .56 : .82)).toFixed(1)}" font-weight="800" fill="#3a3157">${start ? 'Start' : ende ? `★ ${i}` : i}</text>`; };
+  return `<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" aria-hidden="true"><defs><linearGradient id="brett-h" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1b1f5c"/><stop offset=".55" stop-color="#5a3f8f"/><stop offset="1" stop-color="#d9786c"/></linearGradient></defs>
+    <rect width="${W}" height="${H}" fill="url(#brett-h)"/>${sterne}<path transform="translate(${W * .87} ${H * .12}) scale(${(Math.min(W, H) * .075).toFixed(1)})" d="M.3 -.95A1 1 0 1 0 .95 .45A.85 .85 0 1 1 .3 -.95Z" fill="#fff4cf" opacity=".85"/>
+    ${huegel(H * .34, .4, '#4b3a86')}${huegel(H * .22, 2.1, '#3a3274')}${huegel(H * .1, 4, '#2b2960')}
+    <path d="${linie}" fill="none" stroke="#0b1030" stroke-opacity=".35" stroke-width="${(r * .8).toFixed(1)}" stroke-linecap="round" stroke-linejoin="round"/><path d="${linie}" fill="none" stroke="#c7b4ea" stroke-opacity=".55" stroke-width="${(r * .56).toFixed(1)}" stroke-linecap="round" stroke-linejoin="round"/>
+    ${pkt.map(stein).join('')}</svg>`;
+}
+/* Kürzel auf der Figur: so kurz wie möglich, aber für jeden anders */
+function brettKuerzel(mit){
+  const aus = new Map();
+  for (const p of mit){ const n = p.name.trim(); let k = n.slice(0, 1).toUpperCase();
+    if (mit.some(q => q.pid !== p.pid && q.name.trim().slice(0, 1).toUpperCase() === k)){ const z = [...n.slice(1)].find(c => mit.every(q => q.pid === p.pid || q.name.trim().slice(0, 1).toUpperCase() !== k || !q.name.trim().slice(1).includes(c))) || n.slice(1, 2); k += z; }
+    aus.set(p.pid, k); }
+  return aus;
+}
+function brettFiguren(x, weg, ziel){
+  const el = $('.brett-figuren', BRETT.el), kurz = brettKuerzel(x.mit), felder = new Map();
+  for (const p of x.mit){ const f = Math.min(ziel, Math.max(0, BRETT.pos.get(p.pid) || 0)); if (!felder.has(f)) felder.set(f, []); felder.get(f).push(p); }
+  for (const alt of $$('.brett-figur', el)) if (!x.mit.some(p => p.pid === alt.dataset.pid)) alt.remove();
+  for (const [f, leute] of felder){
+    const k = leute.length, q = weg.pkt[f], je = k <= 3 ? k : Math.ceil(k / 2), gr = Math.min(weg.r * (k === 1 ? 2.6 : k <= 3 ? 2.2 : 1.8), weg.cw * 1.12 / (1 + (je - 1) * .62));
+    leute.forEach((p, i) => {
+      let b = $$('.brett-figur', el).find(y => y.dataset.pid === p.pid);
+      if (!b){ b = document.createElement('div'); b.className = 'brett-figur'; b.dataset.pid = p.pid; el.appendChild(b); }
+      const zeile = Math.floor(i / je), inZeile = zeile ? k - je : je, dx = ((i % je) - (inZeile - 1) / 2) * gr * .62, dy = k > 3 ? (zeile ? gr * .18 : -gr * .42) : 0;
+      b.style.width = b.style.height = `${gr}px`; b.style.zIndex = 10 + f + zeile;
+      b.style.transform = `translate(${(q.x + dx - gr / 2).toFixed(1)}px, ${(q.y + dy - gr * .8).toFixed(1)}px)`;
+      const html = `<svg viewBox="0 0 24 24" aria-hidden="true" fill="${esc(p.farbe || '#8A93A0')}" stroke="#fff" stroke-width="1.1" stroke-linejoin="round" paint-order="stroke"><circle cx="12" cy="5.3" r="3.5"/><path d="${MEEPLE}"/></svg><b style="font-size:${Math.max(9, gr * .24).toFixed(0)}px">${esc(kurz.get(p.pid))}</b>`;
+      if (b.dataset.bild !== html){ b.dataset.bild = html; b.innerHTML = html; }
+    });
+  }
+}
+function brettZeichnen(springen){
+  const el = BRETT.el; if (!el) return;
+  const q = brettQuelle(); if (!q.x) return;
+  const x = BRETT.x = JSON.parse(JSON.stringify(q.x)); BRETT.vorbei = q.vorbei;
+  const fa = figurFarben(x.mit, new Map(x.mit.map(p => [p.pid, p.farbe]))); for (const p of x.mit) p.farbe = fa.get(p.pid);   // ältere Blöcke: ganze Haushalte in einer Farbe
+  const st = brettStand(x), letzte = (x.runden || [])[x.runden.length - 1], plus = (letzte && letzte.p) || {}, kurz = brettKuerzel(x.mit), sieg = st.sieger.length > 0 && x.runden.length > 0;
+  const name = pid => (x.mit.find(p => p.pid === pid) || {}).name || '?';
+  $('.brett-text', el).innerHTML = sieg ? `<b>🏆 ${esc(st.sieger.map(name).join(' und '))}</b> ${st.sieger.length > 1 ? 'gewinnen' : 'gewinnt'} mit ${st.sum[st.sieger[0]]} Punkten`
+    : x.ende || q.vorbei ? 'Das Spiel ist vorbei' : `<b>Runde ${x.runden.length + 1}</b> · erzählt: <b>★ ${esc(st.erz.name)}</b>`;
+  const rang = [...x.mit].sort((a, b) => st.sum[b.pid] - st.sum[a.pid]);
+  $('.brett-rang', el).innerHTML = rang.map(p => `<li class="${sieg && st.sieger.includes(p.pid) ? 'sieger' : ''}">${figur(p.farbe || '#8A93A0', 26)}<span class="n">${esc(p.name)}${kurz.get(p.pid).length > 1 ? ` <small>${esc(kurz.get(p.pid))}</small>` : ''}${st.erz && !sieg && st.erz.pid === p.pid ? ' ★' : ''}</span>${plus[p.pid] ? `<small class="p">+${plus[p.pid]}</small>` : ''}<b>${st.sum[p.pid]}</b></li>`).join('');
+  $('.brett-rang', el).dataset.viele = x.mit.length > 8 ? '1' : '';
+  const feld = $('.brett-feld', el), W = Math.round(feld.clientWidth), H = Math.round(feld.clientHeight); if (W < 50 || H < 50) return;
+  const weg = brettWeg(st.ziel, W, H), masse = [W, H, st.ziel].join('x');
+  if (masse !== BRETT.masse){ BRETT.masse = masse; $('.brett-weg', el).innerHTML = brettKulisse(W, H, weg, st.ziel); }
+  // Figuren laufen Feld für Feld zu ihrem neuen Stand
+  const ruhig = springen || matchMedia('(prefers-reduced-motion: reduce)').matches;
+  clearInterval(BRETT.lauf); BRETT.lauf = null;
+  const weiter = () => { let offen = false;
+    for (const p of x.mit){ const soll = Math.min(st.ziel, st.sum[p.pid]), ist = BRETT.pos.get(p.pid) ?? 0; if (ist === soll){ BRETT.pos.set(p.pid, ist); continue; }
+      const neu = ruhig ? soll : ist + Math.sign(soll - ist); BRETT.pos.set(p.pid, neu); if (neu !== soll) offen = true; }
+    brettFiguren(x, weg, st.ziel); return offen; };
+  if (weiter()) BRETT.lauf = setInterval(() => { if (!BRETT.el || !weiter()){ clearInterval(BRETT.lauf); BRETT.lauf = null; } }, 380);
+}
+function brettZeigen(key){
+  brettZu(); BRETT.key = key; BRETT.x = null; BRETT.pos = new Map(); BRETT.masse = '';
+  if (!key || !brettQuelle().x){ toast('Das Spiel ist inzwischen vorbei.', 'fehler'); return; }
+  const el = document.createElement('div'); el.className = 'brett'; el.setAttribute('role', 'dialog'); el.setAttribute('aria-label', 'Spielbrett');
+  el.innerHTML = `<div class="brett-kopf"><p class="brett-text"></p><span class="brett-wach"></span>
+      ${document.fullscreenEnabled ? '<button type="button" class="brett-knopf" data-brett="voll" aria-label="Ganzer Bildschirm">⛶</button>' : ''}<button type="button" class="brett-knopf" data-brett="zu" aria-label="Spielbrett schließen">${ic('x')}</button></div>
+    <div class="brett-feld"><div class="brett-weg"></div><div class="brett-figuren"></div></div><ol class="brett-rang"></ol>`;
+  document.body.appendChild(el); BRETT.el = el;
+  el.addEventListener('click', e => {
+    const b = e.target.closest('[data-brett]'); if (!b){ wachHalten(); return; }
+    if (b.dataset.brett === 'zu') brettZu();
+    else if (document.fullscreenElement) document.exitFullscreen(); else el.requestFullscreen().catch(() => {});
+  });
+  WACH.soll = true; WACH.melden = () => { const w = $('.brett-wach', el); if (w) w.textContent = WACH.lock ? '🔆 Bildschirm bleibt an' : navigator.wakeLock ? '🌙 Zum Wachhalten antippen' : '🌙 Bildschirm kann ausgehen'; };
+  WACH.melden(); wachHalten();
+  brettZeichnen(true);
+  BRETT.takt = setInterval(() => { if (document.visibilityState === 'visible' && !S.laeuft && !BRETT.vorbei && !(B && blockKey(B) === BRETT.key)) sync('Spielbrett'); }, 10000);
+}
+function brettZu(){
+  if (!BRETT.el) return;
+  clearInterval(BRETT.takt); clearInterval(BRETT.lauf); BRETT.lauf = null; wachAus();
+  if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
+  BRETT.el.remove(); BRETT.el = null;
+}
+let brettGroesse = null;
+addEventListener('resize', () => { if (!BRETT.el) return; clearTimeout(brettGroesse); brettGroesse = setTimeout(() => brettZeichnen(true), 120); });
+addEventListener('keydown', e => { if (e.key === 'Escape' && BRETT.el && !document.fullscreenElement) brettZu(); });
+
 const BLOECKE = {
   dixit:{
     html(){
@@ -8548,6 +8763,7 @@ const HILFE = [
     <li><b>Jeder auf seinem Handy:</b> Wer die Partie startet, wählt das so aus. Die anderen bekommen in ihrer App oben „spielst du mit?“ und tippen auf <b>Mitspielen</b>. Jeder sieht die Punkte der anderen und kann deren Blätter ansehen (👁). Am Ende tippt einer auf <b>Spielende</b> und speichert das Ergebnis. Oder <b>Alle auf diesem Gerät</b>: oben zwischen den Spielern umschalten.</li>
     <li>Eingeben geht per Auswahlfenster: bei <b>Qwixx</b> die Karte eines Spielers antippen und je Farbe einmal die Zahl der Kreuze wählen („Weiter“ führt zum nächsten Spieler). Bei <b>Wizard</b> die Zahl antippen – danach öffnet sich automatisch der nächste Spieler.</li>
     <li><b>Dixit:</b> Jede Runde den Erzähler antippen (★, wechselt danach von selbst weiter) und bei jedem anderen, auf wessen Karte er getippt hat. Die App rechnet nach den Regeln: Haben alle oder niemand die Karte des Erzählers erraten, bekommt er 0 und alle anderen 2 Punkte – sonst bekommen der Erzähler und alle Richtigen 3. Dazu gibt es 1 Bonuspunkt für jeden Tipp auf die eigene Karte. Schluss ist bei 30 Punkten – bei großen Runden lässt sich das Ziel ändern. Vor dem Start „Womit wird gespielt?“ antippen – Grundspiel und Erweiterungen, mehrere möglich, auch nur Erweiterungen. Das steht dann bei der Partie.</li>
+    <li><b>📺 Spielbrett für Dixit:</b> Damit alle am Tisch sehen, wo sie stehen – auch wer die App nicht hat. Beim Start wählst du jedem eine Figurfarbe (später über „✏️ Spieler ändern“) und lässt <b>Live teilen</b> an. Auf dem Tablet oder PC dann oben bei „📡 Dixit läuft bei …“ auf <b>Ansehen</b> und <b>📺 Spielbrett zeigen</b>. Nach jeder gespeicherten Runde laufen die Figuren weiter, meist innerhalb von 10 bis 20 Sekunden. Solange das Brett offen ist, hält die App den Bildschirm wach – auf iPhone und iPad ab iOS/iPadOS 18.4. Geht er trotzdem aus: am iPad unter Einstellungen → Anzeige & Helligkeit → Automatische Sperre auf „Nie“ stellen.</li>
     <li>Bekannte Spiele bekommen beim Eintragen gleich die übliche Wertung, z. B. 6 nimmt! bis 66 (wenigste gewinnt), UNO bis 500, Skyjo bis 100.</li>
     <li>Bei Punkten trägst du Runde für Runde ein, die App zählt zusammen und markiert, wer vorne liegt 👑. Bei „Bis zur Grenze“ erkennt sie das Spielende selbst. <b>Letzte Runde ändern</b> korrigiert Tippfehler.</li>
     <li>Der Punkteblock bleibt auf dem Gerät erhalten, auch wenn die App zwischendurch zu ist – oben steht dann <b>Punkteblock läuft … Weiter</b>.</li>
@@ -8725,6 +8941,10 @@ function NUR_ADMIN(t){ return { t, admin:true }; }
 function neuSichtbar(n){ return typeof n === 'string' || !n.admin || E.admin; }
 function neuText(n){ return typeof n === 'string' ? n : n.t; }
 const VERSIONEN = [
+  { v:'v2.26', datum:'28.12.2026', neu:[
+    'Neu: 📺 Spielbrett für Dixit – groß auf Tablet oder PC, die Figuren laufen nach jeder Runde weiter, der Bildschirm bleibt an',
+    'Dixit: Jeder Mitspieler bekommt eine eigene Figurfarbe, die du beim Start wählen und im laufenden Spiel ändern kannst'
+  ]},
   { v:'v2.25', datum:'28.12.2026', neu:[
     'Spielblock: „✏️ Spieler ändern“ – Reihenfolge mit Pfeilen ändern und Spieler herausnehmen, die aussteigen (Punkte der anderen bleiben)',
     { t:'Neu für den Admin: Offene, live geteilte Spielblöcke lassen sich über „Ansehen“ → „Hier weiterführen“ auf dem eigenen Gerät fortsetzen; das andere Gerät sieht dann zu und kann den Block zurückholen', admin:true }
@@ -10151,7 +10371,8 @@ function liveTeilen(sofort){
     hh.live = { ...(hh.live || {}), [E.geraetId]:{ ...(B && B.live ? liveSchnappschuss() : { aus:true, stand:Date.now() }), ...(ab.length ? { ab:ab.slice(-5) } : {}) } };
     liveZuletzt = Date.now(); markiere(hh.id, B && B.live ? `${B.name} live` : 'Live beendet'); speichern(); syncBald();
   };
-  const warten = sofort || !soll || !jetzt || jetzt.aus ? 0 : Math.max(0, LIVE_TAKT - (Date.now() - liveZuletzt));
+  const neueRunde = soll && jetzt && !jetzt.aus && ((jetzt.runden || []).length !== B.runden.length || !!jetzt.ende !== !!B.ende);
+  const warten = sofort || !soll || !jetzt || jetzt.aus || neueRunde ? 0 : Math.max(0, LIVE_TAKT - (Date.now() - liveZuletzt));
   if (!warten) schreiben(); else liveZuschauTimer = setTimeout(schreiben, warten);
 }
 /* Wer darf zuschauen? Der Spielkreis des Ergebnisses – ohne Kreis die Haushalte der Mitspieler (und der Admin) */
@@ -10194,7 +10415,8 @@ function zuschauInhalt(){
   finally{ B = merk; }
   return `<p class="text-leise" style="margin:-6px 0 10px">${esc(wertungText(x.w))}${erwText(x.name, x.erw) ? ` · mit ${esc(erwText(x.name, x.erw))}` : ''} · bei ${esc(h.name)}<br>
       <small>Stand ${esc(liveZeitText(x.stand))} – aktualisiert sich von selbst</small></p>
-    ${blockDarfUebernehmen(x) ? `<button class="knopf breit" type="button" data-uebernehmen style="margin:0 0 12px">✏️ Hier weiterführen</button>` : ''}
+    ${x.w.art === 'dixit' && blockKey(x) ? `<button class="knopf breit" type="button" data-brett-key="${esc(blockKey(x))}" style="margin:0 0 10px">📺 Spielbrett zeigen</button>` : ''}
+    ${blockDarfUebernehmen(x) ? `<button class="knopf ${x.w.art === 'dixit' ? 'rahmen ' : ''}breit" type="button" data-uebernehmen style="margin:0 0 12px">✏️ Hier weiterführen</button>` : ''}
     <div class="zuschau">${html}</div>`;
 }
 function zuschauSheet(key){
@@ -10204,6 +10426,7 @@ function zuschauSheet(key){
     { klasse:'gross', beimSchliessen:() => { clearInterval(ZUSCHAU.timer); ZUSCHAU.s = null; } });
   ZUSCHAU.s = s; ZUSCHAU.key = key;
   s.addEventListener('click', async e => {
+    const bb = e.target.closest('[data-brett-key]'); if (bb){ brettZeigen(bb.dataset.brettKey); return; }
     const b = e.target.closest('[data-uebernehmen]'); if (!b || b.disabled) return;
     b.disabled = true; const [hh, gg] = ZUSCHAU.key.split('|');
     try{ if (await blockUebernehmen(hh, gg)){ s.schliessen(); setTimeout(punkteblockZeigen, 240); } } finally { b.disabled = false; }
@@ -11193,7 +11416,7 @@ function renderSeite(name){
   if (name === 'termine') renderTermine();
 }
 function renderAlles(){
-  blockAbgabePruefen();
+  blockAbgabePruefen(); if (BRETT.el) try{ brettZeichnen(); }catch(e){}
   funktionenAnpassen();
   renderSpiele();
   termineZahlZeigen(); anfragenZahlZeigen(); nachrichtenZahlZeigen(); blockHinweisZeigen(); liveHinweisZeigen(); kreisLeisteZeigen(); gscNeuZeichnen(); zuschauHinweisZeigen(); if (ZUSCHAU.s) zuschauRender();
