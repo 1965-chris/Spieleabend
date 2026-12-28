@@ -1,6 +1,6 @@
 {
  "format": 1,
- "app": "v2.24",
+ "app": "v2.27",
  "id": "hmvlefhlj93r0",
  "name": "Familie Mättig Hilden",
  "farbe": "#2E9E5B",
@@ -213,9 +213,9 @@
    "id": "gmvlfo7oo0u75",
    "art": "iPhone",
    "app": true,
-   "version": "v2.24",
+   "version": "v2.27",
    "erst": 1792865586242,
-   "zuletzt": 1798406317450,
+   "zuletzt": 1798462428366,
    "name": "Rolf",
    "nameStand": 1792866969029,
    "push": {
@@ -270,8 +270,8 @@
     }
    ],
    "update": {
-    "v": "v2.23",
-    "z": 1798306814473
+    "v": "v2.24",
+    "z": 1798462428366
    },
    "personen": [
     "pmvlefhlltxh1"
@@ -349,99 +349,8 @@
  ],
  "live": {
   "gmvlfo7oo0u75": {
-   "sid": "smvma0zpe7ly8",
-   "shid": "hmvlefhlj93r0",
-   "name": "Cabo",
-   "w": {
-    "art": "grenze",
-    "grenze": 100,
-    "sieger": "tief",
-    "halb": true,
-    "cabo": true
-   },
-   "mit": [
-    {
-     "pid": "pmvlefhlltfpt",
-     "name": "Petra",
-     "farbe": "#2E9E5B"
-    },
-    {
-     "pid": "pmvlefhlltxh1",
-     "name": "Rolf",
-     "farbe": "#2E9E5B"
-    },
-    {
-     "pid": "pmvl9layukjpl",
-     "name": "Birgit",
-     "farbe": "#2F6FDE"
-    },
-    {
-     "pid": "pmvl9l3p8z309",
-     "name": "Christian",
-     "farbe": "#2F6FDE"
-    },
-    {
-     "pid": "gast:Hans-Jörg",
-     "name": "Hans-Jörg",
-     "farbe": "#8A93A0"
-    }
-   ],
-   "runden": [
-    {
-     "pmvlefhlltfpt": 10,
-     "pmvlefhlltxh1": 0,
-     "pmvl9layukjpl": 4,
-     "pmvl9l3p8z309": 10,
-     "gast:Hans-Jörg": 8,
-     "_roh": {
-      "pmvlefhlltfpt": 10,
-      "pmvlefhlltxh1": 3,
-      "pmvl9layukjpl": 4,
-      "pmvl9l3p8z309": 10,
-      "gast:Hans-Jörg": 8
-     },
-     "_cabo": "pmvlefhlltxh1"
-    },
-    {
-     "pmvlefhlltfpt": 0,
-     "pmvlefhlltxh1": 18,
-     "pmvl9layukjpl": 9,
-     "pmvl9l3p8z309": 9,
-     "gast:Hans-Jörg": 12,
-     "_roh": {
-      "pmvlefhlltfpt": 4,
-      "pmvlefhlltxh1": 13,
-      "pmvl9layukjpl": 9,
-      "pmvl9l3p8z309": 9,
-      "gast:Hans-Jörg": 12
-     },
-     "_cabo": "pmvlefhlltxh1"
-    },
-    {
-     "pmvlefhlltfpt": 6,
-     "pmvlefhlltxh1": 8,
-     "pmvl9layukjpl": 0,
-     "pmvl9l3p8z309": 10,
-     "gast:Hans-Jörg": 11,
-     "_roh": {
-      "pmvlefhlltfpt": 6,
-      "pmvlefhlltxh1": 8,
-      "pmvl9layukjpl": 2,
-      "pmvl9l3p8z309": 10,
-      "gast:Hans-Jörg": 6
-     },
-     "_cabo": "gast:Hans-Jörg"
-    }
-   ],
-   "plaetze": [],
-   "gewinner": [],
-   "ende": false,
-   "datum": "2026-12-27",
-   "start": 1798382939002,
-   "kreis": "kmw63pk36uumu",
-   "blatt": {},
-   "hid": "hmvlefhlj93r0",
-   "stand": 1798384546883
+   "aus": true,
+   "stand": 1798462428339
   }
  },
  "geloescht": {
