@@ -2668,7 +2668,7 @@
    "app": true,
    "version": "v2.27",
    "erst": 1792864131177,
-   "zuletzt": 1798456745874,
+   "zuletzt": 1798456841885,
    "name": "iPhone 16pro Max / Christian",
    "nameStand": 1792941230430,
    "push": {
@@ -2882,6 +2882,49 @@
  ],
  "live": {
   "gmvlch98lgubm": {
+   "sid": "smvmpi5egc06c",
+   "shid": "hmvl3fteujlp7",
+   "name": "Dixit",
+   "w": {
+    "art": "dixit"
+   },
+   "mit": [
+    {
+     "pid": "pmvl9layukjpl",
+     "name": "Birgit",
+     "farbe": "#F2C21B"
+    },
+    {
+     "pid": "pmvl9l3p8z309",
+     "name": "Christian",
+     "farbe": "#D93636"
+    },
+    {
+     "pid": "pmvlefhlltfpt",
+     "name": "Petra",
+     "farbe": "#2F6FDE"
+    },
+    {
+     "pid": "pmvlefhlltxh1",
+     "name": "Rolf",
+     "farbe": "#2E9E4F"
+    }
+   ],
+   "runden": [],
+   "plaetze": [],
+   "gewinner": [],
+   "ende": false,
+   "datum": "2026-12-28",
+   "start": 1798456839802,
+   "kreis": "kmvl9jqd69inu",
+   "blatt": {},
+   "erw": [
+    "revelations"
+   ],
+   "hid": "hmvl3fteujlp7",
+   "stand": 1798456839804
+  },
+  "gmvlch98lgubm-1798382939002": {
    "sid": "smvma0zpe7ly8",
    "shid": "hmvlefhlj93r0",
    "name": "Cabo",
@@ -2976,7 +3019,7 @@
    "ueb": 1,
    "uebWer": "Christian",
    "hid": "hmvl3fteujlp7",
-   "stand": 1798448621264
+   "stand": 1798456839804
   }
  },
  "geloescht": {
