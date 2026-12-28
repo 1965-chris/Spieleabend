@@ -2892,17 +2892,17 @@
     {
      "pid": "pmvl9layukjpl",
      "name": "Birgit",
-     "farbe": "#F2C21B"
+     "farbe": "#D93636"
     },
     {
      "pid": "pmvl9l3p8z309",
      "name": "Christian",
-     "farbe": "#D93636"
+     "farbe": "#2F6FDE"
     },
     {
      "pid": "pmvlefhlltfpt",
      "name": "Petra",
-     "farbe": "#2F6FDE"
+     "farbe": "#F2C21B"
     },
     {
      "pid": "pmvlefhlltxh1",
@@ -2921,8 +2921,13 @@
    "erw": [
     "revelations"
    ],
+   "dx": {
+    "erz": 0,
+    "tipps": {},
+    "ziel": 30
+   },
    "hid": "hmvl3fteujlp7",
-   "stand": 1798456839804
+   "stand": 1798456860196
   },
   "gmvlch98lgubm-1798382939002": {
    "sid": "smvma0zpe7ly8",
