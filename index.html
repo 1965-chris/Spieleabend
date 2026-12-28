@@ -1288,7 +1288,7 @@ details summary{cursor:pointer;color:var(--filz);font-weight:600;font-size:14.5p
    Daten:  daten/haushalt-<id>.json  (eine Datei pro Haushalt)
    Fotos:  bilder/<spiel>-<zeit>.jpg (eine Datei pro Foto)
    ===================================================================== */
-const VERSION = 'v2.26';
+const VERSION = 'v2.27';
 /* Erhöht sich, wenn neue Angaben dazukommen (2 = Mitspieler). Dann holt jedes Gerät einmal alle Dateien neu,
    damit nichts fehlt, was eine ältere App-Version beim Laden weggelassen hat. */
 const DATENSTAND = 2;
@@ -1384,7 +1384,7 @@ const LS = {
   daten:'spieleabend.daten', einst:'spieleabend.einst', filter:'spieleabend.filter', runde:'spieleabend.runde',
   log:'spieleabend.verlauf', offen:'spieleabend.offen', letzter:'spieleabend.letzter', hinweis:'spieleabend.installhinweis',
   klapp:'spieleabend.aufgeklappt', block:'spieleabend.punkteblock', gelesen:'spieleabend.gelesen', live:'spieleabend.partie',
-  blockAlt:'spieleabend.punkteblock.abgegeben'
+  blockAlt:'spieleabend.punkteblock.abgegeben', geparkt:'spieleabend.punkteblock.offen'
 };
 
 /* ---------- Speicher ---------- */
@@ -3001,7 +3001,7 @@ function spielDetail(id){
     if (v && v.dataset.verl === 'zurueck'){ spielAendern(sp, x => { delete x.verliehen; }, `${sp.name} zurück`); toast('Wieder zu Hause'); neuOeffnen(); }
     const g = e.target.closest('[data-gsp]');
     if (g && g.dataset.gsp === 'neu') partieSheet(sp, { danach:neuOeffnen });
-    if (g && g.dataset.gsp === 'block'){ s.schliessen(); setTimeout(() => punkteblockStart(sp, { variante:g.dataset.variante || '' }), 240); }
+    if (g && g.dataset.gsp === 'block'){ s.schliessen(); setTimeout(() => punkteblockStart(sp, { variante:g.dataset.variante || '', neu:!!g.dataset.neu }), 240); }
     if (g && g.dataset.gsp === 'bearbeiten'){ const p = allePartien().find(x => x.id === g.dataset.id && x.eigen); if (p) partieSheet(sp, { eintrag:p, danach:neuOeffnen }); }
   });
   if (!darfBearbeiten(sp.hid)) return;
@@ -5193,7 +5193,7 @@ function gespieltHtml(sp){
         <span class="partie-sieger">${nameSchluessel(p.name) !== k ? `<span class="partie-variante">${esc(p.name)}</span> ` : ''}${partieErgebnisText(p)}${erwText(p.name, p.erweiterungen) ? `<small class="partie-erw">mit ${esc(erwText(p.name, p.erweiterungen))}</small>` : ''}</span>
         ${p.eigen ? `<button class="knopf-rund" type="button" data-gsp="bearbeiten" data-id="${esc(p.id)}" aria-label="Partie ändern">${ic('stift')}</button>` : ''}
         ${p.block ? `<details class="partie-verlauf" data-verlauf="${esc(p.id)}"><summary>📜 Verlauf${p.runden ? ` · ${p.runden} ${p.runden === 1 ? 'Runde' : 'Runden'}` : ''}</summary><div data-verlauf-inhalt></div></details>` : ''}</li>`).join('')}</ul>` : ''}
-    ${meinHaushaltGueltig() ? `<button class="knopf breit" type="button" data-gsp="block" style="margin-top:10px">${ic('pokal')}${LIVE && D.runden[LIVE.id] && D.runden[LIVE.id].sid === sp.id ? `${liveBlockName(D.runden[LIVE.id])} weiter` : B && B.sid === sp.id ? `${spezialVon(B.w) ? esc(spezialVon(B.w).t) : 'Punkteblock'} weiter` : `${esc((spezialVon(wertungNorm(sp.wertung) || vorlageFuer(sp.name)) || { t:'Punkteblock' }).t)} starten`}</button>
+    ${meinHaushaltGueltig() ? `<button class="knopf breit" type="button" data-gsp="block" style="margin-top:10px">${ic('pokal')}${LIVE && D.runden[LIVE.id] && D.runden[LIVE.id].sid === sp.id ? `${liveBlockName(D.runden[LIVE.id])} weiter` : blockVonSpiel(sp.id) ? `${spezialVon(blockVonSpiel(sp.id).w) ? esc(spezialVon(blockVonSpiel(sp.id).w).t) : 'Punkteblock'} weiter` : `${esc((spezialVon(wertungNorm(sp.wertung) || vorlageFuer(sp.name)) || { t:'Punkteblock' }).t)} starten`}</button>${blockVonSpiel(sp.id) ? '<button class="knopf rahmen breit" type="button" data-gsp="block" data-neu="1" style="margin-top:8px">Neuen Block anfangen</button>' : ''}
       ${extra.map(o => `<button class="knopf breit" type="button" data-gsp="block" data-variante="${esc(o.v)}" style="margin-top:8px">${ic('pokal')}${esc(o.x.t)} starten</button>`).join('')}
       <button class="knopf zweit breit" type="button" data-gsp="neu" style="margin-top:8px">${ic('plus')}Nur Gewinner nachtragen</button>` : ''}
   </div>`;
@@ -5501,14 +5501,23 @@ function wertungText(w){
 }
 function wenigGewinnt(w){ return !!w && (w.art === 'tief' || (w.art === 'grenze' && w.sieger === 'tief')); }
 let B = lesen(LS.block, null);
-function blockSpeichern(){ schreiben(LS.block, B); blockHinweisZeigen(); liveTeilen(); }
+/* Mehrere offene Blöcke: B ist der, in den gerade eingetragen wird, die übrigen warten in GEPARKT und lassen sich jederzeit weiterführen */
+let GEPARKT = (() => { const l = lesen(LS.geparkt, []); return Array.isArray(l) ? l.filter(x => x && x.w && Array.isArray(x.mit) && Array.isArray(x.runden)) : []; })();
+function blockSpeichern(){ schreiben(LS.block, B); schreiben(LS.geparkt, GEPARKT); blockHinweisZeigen(); liveTeilen(); }
+function blockOffene(){ return [...(B ? [B] : []), ...GEPARKT]; }
+function blockParken(){ if (B) GEPARKT = [B, ...GEPARKT]; B = null; }
+function blockHolen(b){ if (!b || b === B) return; GEPARKT = GEPARKT.filter(x => x !== b); blockParken(); B = b; blockSpeichern(); }
+function blockVonSpiel(sid){ return blockOffene().find(x => x.sid === sid); }
 function blockHinweisZeigen(){
   const el = $('#block-hinweis'); if (!el) return;
-  if (!B){ el.innerHTML = ''; return; }
-  const runde = ['hoch', 'tief', 'grenze', 'phase10', 'dixit'].includes(B.w.art) ? ` · Runde ${B.runden.length + 1}`
-    : B.w.art === 'wizard' ? ` · Runde ${Math.min(B.runden.length + 1, wizardRunden())} von ${wizardRunden()}` : '';
-  el.innerHTML = `<div class="hinweis pb-hinweis"><span>${ic('pokal')}Punkteblock läuft: <b>${esc(B.name)}</b>${runde}</span><button class="knopf" type="button" data-pb-weiter style="min-height:38px;padding:0 14px;flex:none">Weiter</button></div>`;
-  $('[data-pb-weiter]', el).addEventListener('click', punkteblockZeigen);
+  const l = blockOffene(), merk = B;
+  const zeile = (x, i) => { let runde = '';
+    try{ B = x; runde = ['hoch', 'tief', 'grenze', 'phase10', 'dixit'].includes(B.w.art) ? ` · Runde ${B.runden.length + 1}`
+      : B.w.art === 'wizard' ? ` · Runde ${Math.min(B.runden.length + 1, wizardRunden())} von ${wizardRunden()}` : ''; } finally { B = merk; }
+    const alt = x.start && Date.now() - x.start > 12 * 3600e3 && new Date(x.start).toDateString() !== new Date().toDateString();
+    return `<div class="hinweis pb-hinweis"><span>${ic('pokal')}${l.length > 1 ? 'Offen' : 'Punkteblock läuft'}: <b>${esc(x.name)}</b>${x.ende ? ' · beendet, noch nicht gespeichert' : runde}${alt ? ` · vom ${new Date(x.start).toLocaleDateString('de-DE', { day:'2-digit', month:'2-digit' })}` : ''}</span><button class="knopf" type="button" data-pb-weiter="${i}" style="min-height:38px;padding:0 14px;flex:none">Weiter</button></div>`; };
+  el.innerHTML = l.map(zeile).join('');
+  for (const b of $$('[data-pb-weiter]', el)) b.addEventListener('click', () => { blockHolen(l[Number(b.dataset.pbWeiter)]); punkteblockZeigen(); });
 }
 function blockSummen(){
   const s = {}; for (const p of B.mit) s[p.pid] = 0;
@@ -5528,14 +5537,10 @@ function blockErgebnis(){
   const best = wenigGewinnt(B.w) ? Math.min(...werte) : Math.max(...werte);
   return { gewinner:B.mit.filter(p => sum[p.pid] === best).map(p => p.pid), punkte:sum, plaetze:{} };
 }
-async function punkteblockStart(sp, { nurEintragenAnbieten = false, variante = '' } = {}){
+async function punkteblockStart(sp, { nurEintragenAnbieten = false, variante = '', neu = false } = {}){
   if (!meinHaushaltGueltig()){ toast('Wähle zuerst deinen Haushalt.', 'fehler'); return; }
   if (LIVE && D.runden[LIVE.id] && D.runden[LIVE.id].sid === sp.id){ gscZeigen(); return; }
-  if (B){
-    if (B.sid === sp.id){ punkteblockZeigen(); return; }
-    if (!await frage('Neuen Punkteblock anfangen?', `Für „${B.name}“ läuft noch ein Punkteblock. Er wird dabei verworfen.`, 'Neu anfangen')) { punkteblockZeigen(); return; }
-    B = null; blockSpeichern();
-  }
+  const offen = neu ? null : blockVonSpiel(sp.id); if (offen){ blockHolen(offen); punkteblockZeigen(); return; }
   // Varianten (z. B. „Clever 4ever“ bei „Ganz schön clever“): erst wählen, was gespielt wird – danach richten sich die Wertungen
   const namen = [sp.name, ...variantenVon(sp)];
   let spielName = namen.find(n => nameSchluessel(n) === nameSchluessel(variante)) || sp.name;
@@ -5704,6 +5709,8 @@ async function punkteblockStart(sp, { nurEintragenAnbieten = false, variante = '
     const erwBox = $('[data-gruppe="pb-erw"]', s), erw = erwBox ? gewaehlteChips(erwBox) : [], kat = erwKatalog(spielName);
     if (erwBox && !erw.length){ toast('Bitte antippen, womit gespielt wird – Grundspiel und/oder Erweiterungen.', 'fehler'); return; }
     if (kat && erwBox){ E.erwZuletzt = { ...(E.erwZuletzt || {}), [kat.k]:erw }; einstSpeichern(); }
+    if (B) toast(`„${B.name}“ bleibt offen – auf der Startseite geht es weiter`);
+    blockParken();
     B = { sid:sp.id, shid:sp.ausgeliehenVon || sp.hid, name:spielName, w, mit, runden:[], plaetze:[], gewinner:[], ende:false, datum:heute(), start:Date.now(), kreis:kreisWahl || '', blatt:{}, ...(erw.length ? { erw } : {}), ...($('[data-live-teilen]', s).checked ? { live:true } : {}) };
     if (art === 'dixit') figurFarbenMerken(mit);
     blockSpeichern(); s.schliessen(); setTimeout(punkteblockZeigen, 240);
@@ -5783,7 +5790,7 @@ function punkteblockZeigen(){
     <p class="text-klein" style="margin:-6px 0 10px"><button class="knopf-link" type="button" data-spieler-um>✏️ Spieler ändern</button>${B.w.art === 'dixit' ? ' · <button class="knopf-link" type="button" data-brett-auf>📺 Spielbrett</button>' : ''}</p>
     <div data-pb-inhalt></div>
     <button class="knopf gefahr breit" type="button" data-pb-weg style="margin-top:18px">${ic('muell')}Punkteblock verwerfen</button>
-    <p class="block-hinweis">Schließen geht jederzeit – der Punkteblock bleibt auf diesem Gerät erhalten.</p>`, { klasse:'gross', beimSchliessen:blockHinweisZeigen });
+    <p class="block-hinweis">Schließen geht jederzeit – der Punkteblock bleibt auf diesem Gerät erhalten, auch wenn du zwischendurch ein anderes Spiel anfängst.</p>`, { klasse:'gross', beimSchliessen:blockHinweisZeigen });
   const el = $('[data-pb-inhalt]', s);
   const zeichnen = () => { el.innerHTML = blockInhaltHtml(); };
   zeichnen();
@@ -7798,7 +7805,7 @@ document.addEventListener('visibilitychange', wachHalten);
    Es folgt dem Block auch, wenn ihn ein anderes Gerät weiterführt, und zeigt nach dem Speichern den Endstand. Eigene Zeichnung, nicht das Brett aus der Schachtel. */
 const BRETT = { el:null, key:'', x:null, vorbei:false, pos:new Map(), masse:'', takt:null, lauf:null };
 function brettQuelle(){
-  if (B && blockKey(B) === BRETT.key) return { x:B, vorbei:false };
+  const eigen = blockOffene().find(x => blockKey(x) === BRETT.key); if (eigen) return { x:eigen, vorbei:false };
   const f = blockFuehrt(BRETT.key); if (f && f.x) return { x:f.x, vorbei:false };
   for (const h of Object.values(D.haushalte)) for (const p of h.partien || []) if (p.block && blockKey(p.block) === BRETT.key) return { x:{ ...p.block, ende:true }, vorbei:true };
   return { x:BRETT.x, vorbei:true };
@@ -8775,6 +8782,7 @@ const HILFE = [
     <li><b>Cabo – genau 100:</b> Wer nach einer Runde genau auf 100 landet, wird halbiert (50) und es geht weiter – in der Rundentabelle steht dann ½. Schluss ist erst, wenn jemand über 100 kommt – wer in dieser letzten Runde genau 100 hat, wird trotzdem halbiert und geht mit 50 in die Wertung. Bei „Bis zur Grenze“ lässt sich das für jedes Spiel ankreuzen.</li>
     <li><b>📜 Verlauf:</b> Unter „Gespielt“ hat jede mit Spielblock gespeicherte Partie einen Verlauf zum Aufklappen – alle Runden bzw. das ganze Blatt, so wie es beim Speichern aussah – für alle Mitspieler sichtbar, nicht nur für den, der geschrieben hat. Gilt für Partien ab Version 2.16.</li>
     <li><b>Gäste:</b> Wer nicht in der App ist, kommt beim Start mit „Name eines Gastes“ und <b>+</b> dazu. Vertippt? Im laufenden Spielblock oben auf <b>✏️ Spieler ändern</b> tippen – Punkte und Runden bleiben. Bei einer gespeicherten Partie geht das über den Stift (Partie ändern) und <b>✏️ Namen der Gäste ändern</b>; dort lassen sich Gäste auch als Gewinner antippen.</li>
+    <li><b>Mehrere Blöcke offen:</b> Fängst du ein anderes Spiel an, bleibt der bisherige Block offen. Oben auf der Startseite stehen alle offenen Blöcke, mit <b>Weiter</b> wechselst du dorthin. Weg ist ein Block erst, wenn du ihn speicherst oder verwirfst. Gibt es zu einem Spiel schon einen offenen Block, kannst du beim Spiel ihn weiterführen oder <b>Neuen Block anfangen</b>.</li>
     <li><b>Spieler ändern:</b> Im laufenden Spielblock oben auf <b>✏️ Spieler ändern</b> tippen: mit ↑ und ↓ die Reihenfolge ändern, Gäste umbenennen oder mit dem Mülleimer jemanden herausnehmen, der aussteigt. Wer aussteigt, zählt im Ergebnis nicht mehr mit; „Doch dabei“ geht, bis die nächste Runde gespeichert ist. Gilt nicht für die Blätter zum Antippen, bei denen jeder ein eigenes Blatt hat (z. B. Ganz schön clever, Qwixx, Azul).</li>
     <li data-nur-admin><b>Offene Spielblöcke weiterführen</b> (nur Admin): Live geteilte Blöcke stehen oben auf der Startseite – für dich 14 Tage lang, auch wenn sie liegen geblieben sind. <b>Ansehen</b> und dann <b>✏️ Hier weiterführen</b> holt den Block auf dein Gerät; dort trägst du weiter ein, speicherst oder verwirfst. Das andere Gerät sieht dann nur noch zu und kann den Block mit demselben Knopf zurückholen (braucht dort Version 2.25).</li>
     <li><b>📡 Live teilen:</b> Beim Start eines Spielblocks ankreuzen (vorgewählt, sobald Spieler aus mehreren Haushalten mitspielen). Dann sehen die anderen im Spielkreis oben in ihrer App „📡 Dixit läuft bei … · Runde 4“ und können mit <b>Ansehen</b> das Blatt mitverfolgen – nur ansehen, eintragen kann weiter nur, wer zählt. Der Stand kommt etwa alle 10 bis 20 Sekunden an. Im laufenden Block lässt es sich aus- und wieder einschalten; nach dem Speichern oder Verwerfen ist es von selbst vorbei. Geht bei allen Blöcken außer denen, bei denen ohnehin jeder auf seinem Handy spielt.</li>
@@ -8941,6 +8949,9 @@ function NUR_ADMIN(t){ return { t, admin:true }; }
 function neuSichtbar(n){ return typeof n === 'string' || !n.admin || E.admin; }
 function neuText(n){ return typeof n === 'string' ? n : n.t; }
 const VERSIONEN = [
+  { v:'v2.27', datum:'28.12.2026', neu:[
+    'Mehrere Spielblöcke gleichzeitig: Fängst du ein neues Spiel an, bleibt der bisherige Block offen – auf der Startseite stehen alle offenen Blöcke mit „Weiter“'
+  ]},
   { v:'v2.26', datum:'28.12.2026', neu:[
     'Neu: 📺 Spielbrett für Dixit – groß auf Tablet oder PC, die Figuren laufen nach jeder Runde weiter, der Bildschirm bleibt an',
     'Dixit: Jeder Mitspieler bekommt eine eigene Figurfarbe, die du beim Start wählen und im laufenden Spiel ändern kannst'
@@ -10305,8 +10316,8 @@ function liveBlockNorm(v){
   }
   return aus;
 }
-function liveSchnappschuss(){
-  const x = JSON.parse(JSON.stringify(B)); delete x.live;
+function liveSchnappschuss(b = B){
+  const x = JSON.parse(JSON.stringify(b)); delete x.live;
   return { ...x, hid:E.meinHaushalt, stand:Date.now() };
 }
 /* Wer führt einen Block? Jeder Block ist an Spiel und Startzeit zu erkennen. Übernimmt ihn ein anderes Gerät, zählt es „ueb“ hoch –
@@ -10323,34 +10334,47 @@ function blockFuehrt(key){
   return best;
 }
 function blockGespeichert(key){ return !!key && Object.values(D.haushalte).some(h => (h.partien || []).some(p => p.block && blockKey(p.block) === key)); }
-/* Führt inzwischen ein anderes Gerät meinen Block (oder ist er dort schon gespeichert)? Dann hier abgeben – eine Kopie bleibt fürs Zurückholen */
+/* Dieses Gerät teilt den laufenden Block unter seiner Kennung, geparkte unter „Kennung-Startzeit“ */
+function eigenGid(gid){ return gid === E.geraetId || String(gid).startsWith(E.geraetId + '-'); }
+/* Abgegebene Blöcke fürs Zurückholen (die letzten fünf) */
+function blockAlte(){ const v = lesen(LS.blockAlt, null); return (Array.isArray(v) ? v : [v]).filter(x => x && x.w); }
+function blockAltVon(key){ return key ? blockAlte().find(x => blockKey(x) === key) : null; }
+function blockAltSetzen(key, b){ schreiben(LS.blockAlt, [...(b ? [b] : []), ...blockAlte().filter(x => blockKey(x) !== key)].slice(0, 5)); }
+/* Führt inzwischen ein anderes Gerät einen meiner Blöcke (oder ist er dort schon gespeichert)? Dann hier abgeben – eine Kopie bleibt fürs Zurückholen */
 function blockAbgabePruefen(){
-  const key = blockKey(B); if (!key) return;
-  const f = blockFuehrt(key), ich = B.ueb || 0, fremd = !!f && f.gid !== E.geraetId && f.u > 0 && (f.u > ich || (f.u === ich && f.gid > E.geraetId));
-  const fertig = blockGespeichert(key); if (!fremd && !fertig) return;
-  const name = B.name, wer = (f && f.x && f.x.uebWer) || (f && (D.haushalte[f.hid] || {}).name) || 'Der Admin';
-  if (!fertig) schreiben(LS.blockAlt, B);
-  B = null; blockSpeichern();
-  if (BLOCKSHEET && BLOCKSHEET.isConnected) for (const x of $$('.sheet')) if (x.schliessen) x.schliessen();
-  BLOCKSHEET = null;
-  toast(fertig ? `„${name}“ ist schon gespeichert – das Ergebnis steht beim Spiel`
-    : f.x ? `${wer} führt „${name}“ jetzt weiter – du kannst oben zusehen` : `„${name}“ wurde auf einem anderen Gerät beendet`);
+  const texte = [];
+  for (const b of blockOffene()){
+    const key = blockKey(b); if (!key) continue;
+    const f = blockFuehrt(key), ich = b.ueb || 0, fremd = !!f && !eigenGid(f.gid) && f.u > 0 && (f.u > ich || (f.u === ich && f.gid > E.geraetId));
+    const fertig = blockGespeichert(key); if (!fremd && !fertig) continue;
+    const wer = (f && f.x && f.x.uebWer) || (f && (D.haushalte[f.hid] || {}).name) || 'Der Admin';
+    if (!fertig) blockAltSetzen(key, b);
+    if (b === B){
+      B = null;
+      if (BLOCKSHEET && BLOCKSHEET.isConnected) for (const x of $$('.sheet')) if (x.schliessen) x.schliessen();
+      BLOCKSHEET = null;
+    } else GEPARKT = GEPARKT.filter(x => x !== b);
+    texte.push(fertig ? `„${b.name}“ ist schon gespeichert – das Ergebnis steht beim Spiel`
+      : f.x ? `${wer} führt „${b.name}“ jetzt weiter – du kannst oben zusehen` : `„${b.name}“ wurde auf einem anderen Gerät beendet`);
+  }
+  if (texte.length){ blockSpeichern(); toast(texte.join(' · ')); }
 }
-function blockDarfUebernehmen(x){ return !!x && !x.aus && (E.admin || blockKey(lesen(LS.blockAlt, null)) === blockKey(x)); }
-async function blockUebernehmen(hid, gid){
-  const holen = () => { const h = D.haushalte[hid], x = h && liveBlockNorm(h.live)[gid]; return x && !x.aus && !blockGespeichert(blockKey(x)) ? x : null; };
-  if (B){ toast(`Auf diesem Gerät läuft noch „${B.name}“ – bitte erst speichern oder verwerfen.`, 'fehler'); return false; }
+function blockDarfUebernehmen(x){ return !!x && !x.aus && (E.admin || !!blockAltVon(blockKey(x))); }
+async function blockUebernehmen(hid, gid, key){
+  const holen = () => { const f = key && blockFuehrt(key), h = D.haushalte[f && f.x ? f.hid : hid], x = h && liveBlockNorm(h.live)[f && f.x ? f.gid : gid];
+    return x && !x.aus && (!key || blockKey(x) === key) && !blockGespeichert(blockKey(x)) ? x : null; };
   await sync('Weiterführen');                                    // den neuesten Stand holen
   let x = holen(); if (!x){ toast('Das Spiel ist inzwischen vorbei.', 'fehler'); return false; }
   const h = D.haushalte[hid];
-  if (!await frage(`„${x.name}“ hier weiterführen?`, `Stand: ${liveRundeText(x) ? liveRundeText(x) + ', ' : ''}${liveZeitText(x.stand)}. Eingetragen wird dann auf diesem Gerät, das Gerät bei ${h ? h.name : '?'} kann nur noch zusehen.`, 'Weiterführen', false)) return false;
-  x = holen(); if (!x || B) return false;
-  const alt = lesen(LS.blockAlt, null), key = blockKey(x), f = blockFuehrt(key);
-  const q = alt && blockKey(alt) === key && (alt.runden || []).length > (x.runden || []).length ? alt : x;   // auf dem eigenen Gerät stand schon mehr
+  if (!await frage(`„${x.name}“ hier weiterführen?`, `Stand: ${liveRundeText(x) ? liveRundeText(x) + ', ' : ''}${liveZeitText(x.stand)}. Eingetragen wird dann auf diesem Gerät, das Gerät bei ${h ? h.name : '?'} kann nur noch zusehen.${B ? ` Dein Block „${B.name}“ bleibt offen.` : ''}`, 'Weiterführen', false)) return false;
+  x = holen(); if (!x) return false;
+  const k = blockKey(x), alt = blockAltVon(k), f = blockFuehrt(k);
+  const q = alt && (alt.runden || []).length > (x.runden || []).length ? alt : x;   // auf dem eigenen Gerät stand schon mehr
   const n = JSON.parse(JSON.stringify(q)); delete n.hid; delete n.stand; delete n.ab;
   const pers = geraetPersonen(), wer = pers.length === 1 ? personName(E.meinHaushalt, pers[0]) : (D.haushalte[E.meinHaushalt] || {}).name || '';
+  blockParken();
   B = { ...n, live:true, ueb:Math.max(f ? f.u : 0, x.ueb || 0) + 1, uebWer:wer };
-  schreiben(LS.blockAlt, null); blockSpeichern(); liveTeilen(true); renderAlles();
+  blockAltSetzen(k, null); blockSpeichern(); liveTeilen(true); renderAlles();
   return true;
 }
 function liveZeitText(z){
@@ -10362,17 +10386,25 @@ let liveZuschauTimer = null, liveZuletzt = 0;
 function liveTeilen(sofort){
   const h = D.haushalte[E.meinHaushalt]; if (!h || !E.geraetId) return;
   const jetzt = (h.live || {})[E.geraetId], soll = B && B.live;
-  if (!soll && (!jetzt || jetzt.aus)) return;
+  // geparkte, live geteilte Blöcke bekommen je einen eigenen Eintrag, damit die anderen sie weiter sehen
+  const parkId = x => `${E.geraetId}-${x.start}`, parkSoll = () => new Map(GEPARKT.filter(x => x.live && blockKey(x)).map(x => [parkId(x), x]));
+  const ps = parkSoll(), eintraege = Object.entries(h.live || {}).filter(([gid]) => gid !== E.geraetId && eigenGid(gid));
+  const parkNeu = [...ps.keys()].some(id => !(h.live || {})[id] || h.live[id].aus) || eintraege.some(([id, x]) => !x.aus && !ps.has(id));
+  if (!soll && (!jetzt || jetzt.aus) && !parkNeu) return;
   clearTimeout(liveZuschauTimer);
   const schreiben = () => {
     const hh = D.haushalte[E.meinHaushalt]; if (!hh) return;
-    const vor = (hh.live || {})[E.geraetId] || {}, ab = [...(vor.ab || [])];
-    if (vor.ueb && blockKey(vor) && !(B && B.live && blockKey(B) === blockKey(vor))) ab.push({ k:blockKey(vor), u:vor.ueb });
-    hh.live = { ...(hh.live || {}), [E.geraetId]:{ ...(B && B.live ? liveSchnappschuss() : { aus:true, stand:Date.now() }), ...(ab.length ? { ab:ab.slice(-5) } : {}) } };
+    const live = { ...(hh.live || {}) }, vor = live[E.geraetId] || {}, park = parkSoll(), ab = [...(vor.ab || [])];
+    const meine = new Set([...(B && B.live ? [blockKey(B)] : []), ...[...park.values()].map(blockKey)]);
+    for (const [id, x] of Object.entries(live)) if (eigenGid(id) && !x.aus && x.ueb && blockKey(x) && !meine.has(blockKey(x))) ab.push({ k:blockKey(x), u:x.ueb });
+    for (const [id, x] of Object.entries(live)) if (id !== E.geraetId && eigenGid(id) && !x.aus && !park.has(id)) live[id] = { aus:true, stand:Date.now() };
+    for (const [id, x] of park) if (!live[id] || live[id].aus) live[id] = liveSchnappschuss(x);
+    live[E.geraetId] = { ...(B && B.live ? liveSchnappschuss() : { aus:true, stand:Date.now() }), ...(ab.length ? { ab:ab.slice(-5) } : {}) };
+    hh.live = live;
     liveZuletzt = Date.now(); markiere(hh.id, B && B.live ? `${B.name} live` : 'Live beendet'); speichern(); syncBald();
   };
-  const neueRunde = soll && jetzt && !jetzt.aus && ((jetzt.runden || []).length !== B.runden.length || !!jetzt.ende !== !!B.ende);
-  const warten = sofort || !soll || !jetzt || jetzt.aus || neueRunde ? 0 : Math.max(0, LIVE_TAKT - (Date.now() - liveZuletzt));
+  const neueRunde = soll && jetzt && !jetzt.aus && (blockKey(jetzt) !== blockKey(B) || (jetzt.runden || []).length !== B.runden.length || !!jetzt.ende !== !!B.ende);
+  const warten = sofort || parkNeu || !soll || !jetzt || jetzt.aus || neueRunde ? 0 : Math.max(0, LIVE_TAKT - (Date.now() - liveZuletzt));
   if (!warten) schreiben(); else liveZuschauTimer = setTimeout(schreiben, warten);
 }
 /* Wer darf zuschauen? Der Spielkreis des Ergebnisses – ohne Kreis die Haushalte der Mitspieler (und der Admin) */
@@ -10384,10 +10416,10 @@ function liveDarfSehen(x){
 function liveFremde(){
   const l = [];
   for (const h of Object.values(D.haushalte)) for (const [gid, x] of Object.entries(liveBlockNorm(h.live))){
-    if (x.aus || gid === E.geraetId || !liveDarfSehen(x)) continue;
+    if (x.aus || eigenGid(gid) || !liveDarfSehen(x)) continue;
     if (!E.admin && Date.now() - x.stand > LIVE_ZEIGEN) continue;
     const key = blockKey(x), f = key && blockFuehrt(key);
-    if (key && (blockKey(B) === key || blockGespeichert(key) || (f && (f.gid !== gid || f.hid !== h.id)))) continue;   // führt inzwischen ein anderer oder ist fertig
+    if (key && (blockOffene().some(b => blockKey(b) === key) || blockGespeichert(key) || (f && (f.gid !== gid || f.hid !== h.id)))) continue;   // führt inzwischen ein anderer oder ist fertig
     l.push({ ...x, gid, hname:h.name, hfarbe:h.farbe });
   }
   return l.sort((a, b) => b.stand - a.stand);
@@ -10405,10 +10437,16 @@ function zuschauHinweisZeigen(){
     <button class="knopf" type="button" data-zuschau="${esc(x.hid + '|' + x.gid)}" style="min-height:38px;padding:0 14px;flex:none">Ansehen</button></div>`).join('');
   el.onclick = e => { const b = e.target.closest('[data-zuschau]'); if (b) zuschauSheet(b.dataset.zuschau); };
 }
-const ZUSCHAU = { s:null, key:'', timer:null };
+const ZUSCHAU = { s:null, key:'', block:'', timer:null };
+function zuschauStand(){       // das Gerät kann inzwischen einen anderen Block führen – dann dem angeschauten folgen
+  let [hid, gid] = ZUSCHAU.key.split('|');
+  const f = ZUSCHAU.block && blockFuehrt(ZUSCHAU.block); if (f && f.x){ hid = f.hid; gid = f.gid; ZUSCHAU.key = hid + '|' + gid; }
+  const h = D.haushalte[hid], x = h && liveBlockNorm(h.live)[gid];
+  return { h, x:x && !x.aus && (!ZUSCHAU.block || blockKey(x) === ZUSCHAU.block) && !blockGespeichert(blockKey(x)) ? x : null };
+}
 function zuschauInhalt(){
-  const [hid, gid] = ZUSCHAU.key.split('|'), h = D.haushalte[hid], x = h && liveBlockNorm(h.live)[gid];
-  if (!x || x.aus) return `<p class="hinweis" style="margin:0">Das Spiel ist vorbei – das Ergebnis steht nach dem Speichern beim Spiel unter „Gespielt“.</p>`;
+  const { h, x } = zuschauStand();
+  if (!x) return `<p class="hinweis" style="margin:0">Das Spiel ist vorbei – das Ergebnis steht nach dem Speichern beim Spiel unter „Gespielt“.</p>`;
   const merk = B;
   let html = '';
   try{ B = JSON.parse(JSON.stringify(x)); html = blockInhaltHtml(); }catch(e){ html = '<p class="text-leise">Der Spielstand lässt sich gerade nicht anzeigen.</p>'; }
@@ -10420,8 +10458,9 @@ function zuschauInhalt(){
     <div class="zuschau">${html}</div>`;
 }
 function zuschauSheet(key){
-  if (ZUSCHAU.s){ ZUSCHAU.key = key; zuschauRender(); return; }
   const [hid, gid] = key.split('|'), x = D.haushalte[hid] && liveBlockNorm(D.haushalte[hid].live)[gid];
+  ZUSCHAU.block = x && !x.aus ? blockKey(x) : '';
+  if (ZUSCHAU.s){ ZUSCHAU.key = key; zuschauRender(); return; }
   const s = sheet(`<div class="sheet-kopf"><h2>📡 ${esc(x && !x.aus ? x.name : 'Live')}</h2><button class="knopf-rund" type="button" data-zu aria-label="Schließen">${ic('x')}</button></div><div data-zuschau-inhalt></div>`,
     { klasse:'gross', beimSchliessen:() => { clearInterval(ZUSCHAU.timer); ZUSCHAU.s = null; } });
   ZUSCHAU.s = s; ZUSCHAU.key = key;
@@ -10429,7 +10468,7 @@ function zuschauSheet(key){
     const bb = e.target.closest('[data-brett-key]'); if (bb){ brettZeigen(bb.dataset.brettKey); return; }
     const b = e.target.closest('[data-uebernehmen]'); if (!b || b.disabled) return;
     b.disabled = true; const [hh, gg] = ZUSCHAU.key.split('|');
-    try{ if (await blockUebernehmen(hh, gg)){ s.schliessen(); setTimeout(punkteblockZeigen, 240); } } finally { b.disabled = false; }
+    try{ if (await blockUebernehmen(hh, gg, ZUSCHAU.block)){ s.schliessen(); setTimeout(punkteblockZeigen, 240); } } finally { b.disabled = false; }
   });
   ZUSCHAU.timer = setInterval(() => { if (document.visibilityState === 'visible' && !S.laeuft) sync('Live'); }, 15000);
   zuschauRender();
