@@ -379,6 +379,12 @@ a.knopf{text-decoration:none}
 .partie-verlauf > summary::-webkit-details-marker{display:none}
 .partie-verlauf[open] > summary{margin-bottom:8px}
 .partie-verlauf .verlauf{border:1px solid var(--linie);border-radius:12px;padding:10px;overflow-x:auto}
+.sp-zeile{display:flex;align-items:center;gap:8px;padding:7px 0;border-bottom:1px solid var(--linie)}
+.sp-zeile .pb-name,.sp-zeile .eingabe{flex:1 1 auto;min-width:0}
+.sp-zeile.aus .pb-name{color:var(--leise);text-decoration:line-through}
+.sp-knopf{flex:none;width:44px;height:44px;border-radius:12px;border:1.5px solid var(--linie);background:var(--karte);color:var(--tinte);font-size:20px;font-weight:700;display:grid;place-items:center;padding:0}
+.sp-knopf:disabled{opacity:.3}
+.sp-knopf.weg{color:var(--rot)}
 .gaeste-namen{margin-top:8px}
 .gaeste-namen summary{list-style:none;cursor:pointer;display:inline-block;margin-bottom:6px}
 .gaeste-namen summary::-webkit-details-marker{display:none}
@@ -1250,7 +1256,7 @@ details summary{cursor:pointer;color:var(--filz);font-weight:600;font-size:14.5p
    Daten:  daten/haushalt-<id>.json  (eine Datei pro Haushalt)
    Fotos:  bilder/<spiel>-<zeit>.jpg (eine Datei pro Foto)
    ===================================================================== */
-const VERSION = 'v2.24';
+const VERSION = 'v2.25';
 /* Erhöht sich, wenn neue Angaben dazukommen (2 = Mitspieler). Dann holt jedes Gerät einmal alle Dateien neu,
    damit nichts fehlt, was eine ältere App-Version beim Laden weggelassen hat. */
 const DATENSTAND = 2;
@@ -1345,7 +1351,8 @@ const DAUERN = [15,30,45,60,90,120,180];
 const LS = {
   daten:'spieleabend.daten', einst:'spieleabend.einst', filter:'spieleabend.filter', runde:'spieleabend.runde',
   log:'spieleabend.verlauf', offen:'spieleabend.offen', letzter:'spieleabend.letzter', hinweis:'spieleabend.installhinweis',
-  klapp:'spieleabend.aufgeklappt', block:'spieleabend.punkteblock', gelesen:'spieleabend.gelesen', live:'spieleabend.partie'
+  klapp:'spieleabend.aufgeklappt', block:'spieleabend.punkteblock', gelesen:'spieleabend.gelesen', live:'spieleabend.partie',
+  blockAlt:'spieleabend.punkteblock.abgegeben'
 };
 
 /* ---------- Speicher ---------- */
@@ -4974,7 +4981,7 @@ function verlaufNorm(v){
 }
 function verlaufSchnappschuss(){
   if (!B || ['gewinner', 'platz'].includes(B.w.art)) return null;
-  const x = JSON.parse(JSON.stringify(B)); delete x.live; delete x.tid; delete x.caboWahl; delete x.f7;
+  const x = JSON.parse(JSON.stringify(B)); delete x.live; delete x.tid; delete x.caboWahl; delete x.f7; delete x.raus; delete x.ueb; delete x.uebWer; delete x.ab;
   return verlaufNorm(x);
 }
 function verlaufHtml(v){
@@ -5048,7 +5055,7 @@ function zuletztMap(){ const m = new Map(); for (const p of allePartien()){ cons
 function gastUmbenennen(obj, alt, neu){
   if (!obj || alt === neu) return obj;
   const x = JSON.parse(JSON.stringify(obj).split(JSON.stringify('gast:' + alt)).join(JSON.stringify('gast:' + neu)));
-  if (Array.isArray(x.mit)) for (const m of x.mit) if (m && typeof m === 'object' && m.pid === 'gast:' + neu) m.name = neu;
+  for (const m of [...(Array.isArray(x.mit) ? x.mit : []), ...(Array.isArray(x.raus) ? x.raus.map(y => y.p) : [])]) if (m && typeof m === 'object' && m.pid === 'gast:' + neu) m.name = neu;
   return x;
 }
 /* Mehrere auf einmal, über Zwischennamen – sonst würden beim Tauschen (Uwe ↔ Anna) zwei Gäste zu einem */
@@ -5065,17 +5072,68 @@ function gaesteNamenPruefen(paare){
   if (new Set(k).size !== k.length) return 'Zwei Gäste können nicht gleich heißen.';
   return neu.filter(([a, n]) => a !== n);
 }
-function gaesteSheet(namen, beimSpeichern){
-  const s = sheet(`<form novalidate><div class="sheet-kopf"><h2>Gäste bearbeiten</h2><button class="knopf-rund" type="button" data-zu aria-label="Schließen">${ic('x')}</button></div>
-    <p class="text-leise" style="margin-top:-6px">Namen der Gäste ändern – Punkte und Runden bleiben erhalten.</p>
-    ${namen.map((n, i) => `<label class="feld"><span class="feld-titel">Gast ${i + 1}</span><input class="eingabe" data-gast-alt="${esc(n)}" value="${esc(n)}" maxlength="20" autocomplete="off" autocapitalize="words"></label>`).join('')}
+/* Spieler im laufenden Block ändern: Reihenfolge, Namen der Gäste, Aussteigen. Wer aussteigt, verschwindet aus dem Block;
+   seine Runden bleiben gemerkt, bis die nächste Runde gespeichert ist – so lange kann er wieder dazu. */
+function blockMindestens(){ const sx = spezialVon(B.w); return sx ? sx.min : B.w.art === 'gewinner' ? 1 : 2; }
+function spielerSheet(fertig){
+  let liste = [...B.mit], weg = (B.raus || []).filter(x => x.n === B.runden.length).map(x => x.p);
+  const namen = new Map(), gast = p => p.pid.startsWith('gast:');
+  const s = sheet(`<form novalidate><div class="sheet-kopf"><h2>Spieler ändern</h2><button class="knopf-rund" type="button" data-zu aria-label="Schließen">${ic('x')}</button></div>
+    <div data-sp-liste></div>
     <div class="sheet-fuss"><button class="knopf rahmen" type="button" data-zu>Abbrechen</button><button class="knopf" type="submit">Speichern</button></div></form>`);
-  $('form', s).addEventListener('submit', e => {
-    e.preventDefault();
-    const erg = gaesteNamenPruefen($$('[data-gast-alt]', s).map(x => [x.dataset.gastAlt, x.value]));
-    if (typeof erg === 'string'){ toast(erg, 'fehler'); return; }
-    s.schliessen(); if (erg.length) beimSpeichern(erg);
+  const el = $('[data-sp-liste]', s);
+  const merken = () => { for (const x of $$('[data-gast-alt]', el)) namen.set('gast:' + x.dataset.gastAlt, x.value); };
+  const zeichnen = () => {
+    el.innerHTML = `<p class="text-leise" style="margin-top:-6px">Mit den Pfeilen die Reihenfolge ändern. Punkte und Runden bleiben erhalten.</p>
+      ${liste.map((p, i) => `<div class="sp-zeile" data-pid="${esc(p.pid)}">
+        <button type="button" class="sp-knopf" data-sp="hoch" aria-label="${esc(p.name)} nach oben"${i ? '' : ' disabled'}>↑</button>
+        <button type="button" class="sp-knopf" data-sp="runter" aria-label="${esc(p.name)} nach unten"${i < liste.length - 1 ? '' : ' disabled'}>↓</button>
+        ${gast(p) ? `<input class="eingabe" data-gast-alt="${esc(p.pid.slice(5))}" value="${esc(namen.get(p.pid) ?? p.name)}" maxlength="20" autocomplete="off" autocapitalize="words" aria-label="Name von ${esc(p.name)}">`
+          : `<span class="pb-name">${figur(p.farbe || '#8A93A0', 15)}<span>${esc(p.name)}</span></span>`}
+        <button type="button" class="sp-knopf weg" data-sp="weg" aria-label="${esc(p.name)} steigt aus">${ic('muell')}</button></div>`).join('')}
+      ${weg.length ? `<p class="termin-abschnitt" style="margin-top:16px">Ausgestiegen</p>${weg.map(p => `<div class="sp-zeile aus" data-pid="${esc(p.pid)}"><span class="pb-name"><span>${esc(namen.get(p.pid) || p.name)}</span></span>
+        <button type="button" class="knopf rahmen" data-sp="zurueck" style="min-height:38px;padding:0 12px">Doch dabei</button></div>`).join('')}
+        <p class="block-hinweis">Wer aussteigt, zählt im Ergebnis nicht mehr mit. „Doch dabei“ geht, bis die nächste Runde gespeichert ist.</p>` : ''}`;
+  };
+  zeichnen();
+  el.addEventListener('click', e => {
+    const b = e.target.closest('[data-sp]'); if (!b || b.disabled) return;
+    const pid = b.closest('[data-pid]').dataset.pid, was = b.dataset.sp, i = liste.findIndex(p => p.pid === pid);
+    if (!B) return;
+    merken();
+    if (was === 'hoch' || was === 'runter'){ const j = was === 'hoch' ? i - 1 : i + 1; [liste[i], liste[j]] = [liste[j], liste[i]]; }
+    if (was === 'weg'){
+      const min = blockMindestens();
+      if (liste.length <= min){ toast(`Für ${B.name} ${min === 1 ? 'braucht es mindestens einen Spieler' : `braucht es mindestens ${min} Spieler`} – sonst bitte das Spiel beenden.`, 'fehler'); return; }
+      weg = [...weg, liste[i]]; liste = liste.filter(p => p.pid !== pid);
+    }
+    if (was === 'zurueck'){ liste = [...liste, weg.find(p => p.pid === pid)]; weg = weg.filter(p => p.pid !== pid); }
+    zeichnen();
   });
+  $('form', s).addEventListener('submit', e => {
+    e.preventDefault(); if (!B){ s.schliessen(); return; }
+    merken();
+    const erg = gaesteNamenPruefen([...liste, ...weg].filter(gast).map(p => [p.pid.slice(5), namen.get(p.pid) ?? p.name]));
+    if (typeof erg === 'string'){ toast(erg, 'fehler'); return; }
+    s.schliessen(); blockSpielerSetzen(liste, weg); fertig(erg);
+  });
+}
+/* Neue Reihenfolge und Aussteiger übernehmen – der Erzähler (Dixit) und der Geber (Wizard) bleiben dieselbe Person */
+function blockSpielerSetzen(liste, weg){
+  const alt = B.mit, da = new Set(liste.map(p => p.pid));
+  // steigt genau diese Person aus, rückt der Nächste in der alten Reihenfolge nach
+  const platz = pid => { const i = alt.findIndex(p => p.pid === pid); for (let k = 0; k < alt.length; k++){ const q = alt[(i + k) % alt.length].pid; if (da.has(q)) return liste.findIndex(p => p.pid === q); } return 0; };
+  const erz = B.dx ? dixitErzaehler().pid : '', geber = B.w.art === 'wizard' ? wizardGeber().pid : '', runden = B.w.art === 'wizard' ? wizardRunden() : 0;
+  const caboWeg = B.caboWahl && !da.has(B.caboWahl);
+  if (erz) B.dx.erz = platz(erz);
+  if (geber){ B.wzGeb = platz(geber) - B.runden.length; if (liste.length !== alt.length) B.wzRunden = runden; }   // Rundenzahl bleibt wie zu Beginn
+  B.mit = liste;
+  B.raus = weg.map(p => ({ p, n:B.runden.length })); if (!weg.length) delete B.raus;
+  if (erz) B.dx.tipps = dixitErzaehler().pid !== erz ? {} : Object.fromEntries(Object.entries(B.dx.tipps || {}).filter(([a, b]) => da.has(a) && da.has(b)));
+  B.gewinner = (B.gewinner || []).filter(x => da.has(x)); B.plaetze = (B.plaetze || []).filter(x => da.has(x));
+  if (caboWeg) delete B.caboWahl;
+  if (B.f7) for (const pid of Object.keys(B.f7)) if (!da.has(pid)) delete B.f7[pid];
+  if (B.w.art === 'kniffel') B.ende = liste.every(x => kniffelSummen(x.pid).gefuellt === KNIFFEL.length);
 }
 function spielerName(pid){
   if (pid.startsWith('gast:')) return pid.slice(5);
@@ -5659,26 +5717,29 @@ function caboZelle(r, pid){
     + (r._cabo === pid ? `<small class="pb-c${strafe ? ' strafe' : ''}" title="${strafe ? `Cabo gesagt, aber nicht die kleinste Summe: ${roh} + 5` : 'hat Cabo gesagt'}">${strafe ? 'C+5' : 'C'}</small>` : '')
     + (!strafe && roh !== r[pid] ? `<small class="pb-roh" title="Kartensumme ${roh}">(${roh})</small>` : '');
 }
+let BLOCKSHEET = null;
 function punkteblockZeigen(){
+  blockAbgabePruefen();
   if (!B) return;
   const s = sheet(`<div class="sheet-kopf"><h2>${esc(B.name)}</h2>${liveAnleitungKnopf(B)}<button class="knopf-rund" type="button" data-zu aria-label="Später weiter">${ic('x')}</button></div>
     <p class="text-leise" style="margin-top:-6px">${esc(wertungText(B.w))}${erwText(B.name, B.erw) ? ` · mit ${esc(erwText(B.name, B.erw))}` : ''}</p>
     ${blockKartenHtml(B)}
     <p class="text-klein" style="margin:-4px 0 10px" data-live-zeile>${B.live ? '📡 <b>Live geteilt</b> – die anderen sehen mit' : 'Nicht live geteilt'} · <button class="knopf-link" type="button" data-live-um>${B.live ? 'ausschalten' : 'live teilen'}</button></p>
-    ${B.mit.some(p => p.pid.startsWith('gast:')) ? `<p class="text-klein" style="margin:-6px 0 10px"><button class="knopf-link" type="button" data-gaeste-um>✏️ Gäste bearbeiten</button></p>` : ''}
+    <p class="text-klein" style="margin:-6px 0 10px"><button class="knopf-link" type="button" data-spieler-um>✏️ Spieler ändern</button></p>
     <div data-pb-inhalt></div>
     <button class="knopf gefahr breit" type="button" data-pb-weg style="margin-top:18px">${ic('muell')}Punkteblock verwerfen</button>
     <p class="block-hinweis">Schließen geht jederzeit – der Punkteblock bleibt auf diesem Gerät erhalten.</p>`, { klasse:'gross', beimSchliessen:blockHinweisZeigen });
   const el = $('[data-pb-inhalt]', s);
   const zeichnen = () => { el.innerHTML = blockInhaltHtml(); };
   zeichnen();
-  const gk = $('[data-gaeste-um]', s);
-  if (gk) gk.addEventListener('click', () => gaesteSheet(B.mit.filter(p => p.pid.startsWith('gast:')).map(p => p.pid.slice(5)), paare => {
+  BLOCKSHEET = s;
+  $('[data-spieler-um]', s).addEventListener('click', () => B && spielerSheet(paare => {
     const neuPid = pid => { const x = paare.find(([a]) => pid === 'gast:' + a); return x ? 'gast:' + x[1] : pid; };
     const getippt = new Map($$('.pb-wert', el).map(x => [neuPid(x.dataset.pid), x.value]));
-    B = gaesteUmbenennen(B, paare);
+    if (paare.length) B = gaesteUmbenennen(B, paare);
     blockSpeichern(); zeichnen();
-    for (const x of $$('.pb-wert', el)) if (getippt.get(x.dataset.pid)) x.value = getippt.get(x.dataset.pid);   // angefangene Eingaben bleiben stehen toast(paare.length > 1 ? 'Gäste umbenannt' : `Jetzt „${paare[0][1]}“`);
+    for (const x of $$('.pb-wert', el)) if (getippt.get(x.dataset.pid)) x.value = getippt.get(x.dataset.pid);   // angefangene Eingaben bleiben stehen
+    toast('Gespeichert');
   }));
   el.addEventListener('input', e => {      // Flip 7: von Hand geändert → die angetippten Karten gelten nicht mehr
     const pid = e.target.dataset && e.target.dataset.pid; if (!pid || !B || !B.f7 || !B.f7[pid]) return;
@@ -5692,7 +5753,7 @@ function punkteblockZeigen(){
     if (i < felder.length - 1) felder[i + 1].focus(); else { const k = $('[data-pb="runde"], [data-pb="x-p10-runde"]', el); if (k) k.click(); }
   });
   el.addEventListener('click', e => {
-    const b = e.target.closest('[data-pb]'); if (!b || b.disabled) return;
+    const b = e.target.closest('[data-pb]'); if (!b || b.disabled || !B) return;
     const was = b.dataset.pb;
     if (was.startsWith('x-') && BLOECKE[B.w.art]){ BLOECKE[B.w.art].klick(b, zeichnen, el); return; }
     if (was === 'cabo'){   // ohne neu zu zeichnen, damit eingetippte Summen stehen bleiben
@@ -5703,6 +5764,7 @@ function punkteblockZeigen(){
     if (was === 'f7'){
       const pid = b.dataset.pid, feld = b.parentElement.querySelector('.pb-wert');
       flip7Sheet((B.mit.find(p => p.pid === pid) || {}).name || '?', (B.f7 || {})[pid], k => {
+        if (!B) return;
         B.f7 = { ...(B.f7 || {}), [pid]:k }; blockSpeichern();
         feld.value = flip7Punkte(k); b.setAttribute('aria-pressed', 'true');
       });
@@ -7704,7 +7766,7 @@ const BLOECKE = {
       const wz = B.wz || (B.wz = { phase:'ansage', a:{}, s:{} });
       let jetzt = '';
       if (!B.ende){
-        const geber = B.mit[(r - 1) % n];
+        const geber = wizardGeber();
         const ansage = wz.phase === 'ansage', werte = ansage ? wz.a : wz.s, summe = B.mit.reduce((a, p) => a + (werte[p.pid] || 0), 0);
         jetzt = `<div class="wz-runde"><p class="wz-kopf"><b>Runde ${r} von ${R}</b> · ${r} Karte${r === 1 ? '' : 'n'} je Spieler · gibt: ${esc(geber.name)}</p>
           <p class="termin-abschnitt" style="margin-top:6px">${ansage ? 'Ansagen: Wie viele Stiche macht jeder?' : 'Stiche: Wie viele hat jeder bekommen?'}</p>
@@ -7938,7 +8000,8 @@ function cleverSheet(pid, zeichnen){
     bl()[g.dataset.gc] = Number(b.dataset.wert); blockSpeichern(); zeigen();
   });
 }
-function wizardRunden(){ return B && B.mit.length ? Math.floor(60 / B.mit.length) : 0; }
+function wizardRunden(){ return B && B.mit.length ? B.wzRunden || Math.floor(60 / B.mit.length) : 0; }
+function wizardGeber(){ const n = B.mit.length, i = B.runden.length + (B.wzGeb || 0); return B.mit[((i % n) + n) % n]; }
 function wizardPunkte(a, s){ return a === s ? 20 + 10 * s : -10 * Math.abs(a - s); }
 function wizardSummen(){
   const s = {}; for (const p of B.mit) s[p.pid] = 0;
@@ -8495,7 +8558,9 @@ const HILFE = [
     <li><b>Cabo – Punkte:</b> Trag die Kartensummen ein, wie sie liegen, und tippe beim Ansager auf <b>Cabo</b>. Die App rechnet nach der Spielregel: Die kleinste Summe bekommt 0, alle anderen ihre Summe. Hat der Ansager nicht die kleinste Summe, bekommt er seine Summe + 5. Bei Gleichstand gewinnt der Ansager allein – ist er nicht dabei, bekommen alle mit der kleinsten Summe 0. <b>Kamikaze</b> (12, 12, 13, 13 = 50) erkennt die App von selbst: er 0, alle anderen 50. In der Rundentabelle steht C beim Ansager (C+5 rot, wenn er nicht die kleinste hatte), 💥 bei Kamikaze und in Klammern die Kartensumme, wenn sie nicht gleich den Punkten ist. „Letzte Runde ändern“ holt Summen und Ansager zurück.</li>
     <li><b>Cabo – genau 100:</b> Wer nach einer Runde genau auf 100 landet, wird halbiert (50) und es geht weiter – in der Rundentabelle steht dann ½. Schluss ist erst, wenn jemand über 100 kommt – wer in dieser letzten Runde genau 100 hat, wird trotzdem halbiert und geht mit 50 in die Wertung. Bei „Bis zur Grenze“ lässt sich das für jedes Spiel ankreuzen.</li>
     <li><b>📜 Verlauf:</b> Unter „Gespielt“ hat jede mit Spielblock gespeicherte Partie einen Verlauf zum Aufklappen – alle Runden bzw. das ganze Blatt, so wie es beim Speichern aussah – für alle Mitspieler sichtbar, nicht nur für den, der geschrieben hat. Gilt für Partien ab Version 2.16.</li>
-    <li><b>Gäste:</b> Wer nicht in der App ist, kommt beim Start mit „Name eines Gastes“ und <b>+</b> dazu. Vertippt? Im laufenden Spielblock oben auf <b>✏️ Gäste bearbeiten</b> tippen – Punkte und Runden bleiben. Bei einer gespeicherten Partie geht das über den Stift (Partie ändern) und <b>✏️ Namen der Gäste ändern</b>; dort lassen sich Gäste auch als Gewinner antippen.</li>
+    <li><b>Gäste:</b> Wer nicht in der App ist, kommt beim Start mit „Name eines Gastes“ und <b>+</b> dazu. Vertippt? Im laufenden Spielblock oben auf <b>✏️ Spieler ändern</b> tippen – Punkte und Runden bleiben. Bei einer gespeicherten Partie geht das über den Stift (Partie ändern) und <b>✏️ Namen der Gäste ändern</b>; dort lassen sich Gäste auch als Gewinner antippen.</li>
+    <li><b>Spieler ändern:</b> Im laufenden Spielblock oben auf <b>✏️ Spieler ändern</b> tippen: mit ↑ und ↓ die Reihenfolge ändern, Gäste umbenennen oder mit dem Mülleimer jemanden herausnehmen, der aussteigt. Wer aussteigt, zählt im Ergebnis nicht mehr mit; „Doch dabei“ geht, bis die nächste Runde gespeichert ist. Gilt nicht für die Blätter zum Antippen, bei denen jeder ein eigenes Blatt hat (z. B. Ganz schön clever, Qwixx, Azul).</li>
+    <li data-nur-admin><b>Offene Spielblöcke weiterführen</b> (nur Admin): Live geteilte Blöcke stehen oben auf der Startseite – für dich 14 Tage lang, auch wenn sie liegen geblieben sind. <b>Ansehen</b> und dann <b>✏️ Hier weiterführen</b> holt den Block auf dein Gerät; dort trägst du weiter ein, speicherst oder verwirfst. Das andere Gerät sieht dann nur noch zu und kann den Block mit demselben Knopf zurückholen (braucht dort Version 2.25).</li>
     <li><b>📡 Live teilen:</b> Beim Start eines Spielblocks ankreuzen (vorgewählt, sobald Spieler aus mehreren Haushalten mitspielen). Dann sehen die anderen im Spielkreis oben in ihrer App „📡 Dixit läuft bei … · Runde 4“ und können mit <b>Ansehen</b> das Blatt mitverfolgen – nur ansehen, eintragen kann weiter nur, wer zählt. Der Stand kommt etwa alle 10 bis 20 Sekunden an. Im laufenden Block lässt es sich aus- und wieder einschalten; nach dem Speichern oder Verwerfen ist es von selbst vorbei. Geht bei allen Blöcken außer denen, bei denen ohnehin jeder auf seinem Handy spielt.</li>
     <li><b>Wer sieht die Ergebnisse?</b> Nur die Haushalte des Spielkreises, in dem gespielt wurde (und der Admin). Die App nimmt den Kreis, zu dem alle Mitspieler gehören – passen mehrere, wählst du ihn im Punkteblock unter „Wer sieht das Ergebnis?“. Sind die Mitspieler in keinem gemeinsamen Kreis, sehen es nur ihre Haushalte.</li>
     <li>Ohne Punkteblock: <b>Nur Gewinner nachtragen</b> mit Datum und Gewinner (mehrere bei einem Team).</li>
@@ -8660,6 +8725,10 @@ function NUR_ADMIN(t){ return { t, admin:true }; }
 function neuSichtbar(n){ return typeof n === 'string' || !n.admin || E.admin; }
 function neuText(n){ return typeof n === 'string' ? n : n.t; }
 const VERSIONEN = [
+  { v:'v2.25', datum:'28.12.2026', neu:[
+    'Spielblock: „✏️ Spieler ändern“ – Reihenfolge mit Pfeilen ändern und Spieler herausnehmen, die aussteigen (Punkte der anderen bleiben)',
+    { t:'Neu für den Admin: Offene, live geteilte Spielblöcke lassen sich über „Ansehen“ → „Hier weiterführen“ auf dem eigenen Gerät fortsetzen; das andere Gerät sieht dann zu und kann den Block zurückholen', admin:true }
+  ]},
   { v:'v2.24', datum:'26.12.2026', neu:[
     'Skyjo-Spielblock nach der Spielregel: Kartensummen eintragen und antippen, wer die Runde beendet hat – hat er nicht allein die kleinste Summe, verdoppelt die App seine Pluspunkte',
     'Neu: Flip-7-Spielblock – Karten antippen statt rechnen, die App zählt ×2, Pluskarten und den Bonus für sieben Zahlen zusammen (bis 200 Punkte)',
@@ -10003,13 +10072,14 @@ function installHinweis(){
 /* ---------- Live zuschauen: der Stand eines Spielblocks für die Mitspieler ----------
    Wer zählt, legt mit „Live teilen“ den aktuellen Block in die Datei seines Haushalts (h.live[Geräte-ID]).
    Die anderen Geräte zeichnen daraus dasselbe Blatt – nur zum Ansehen. Nach Spielende, Verwerfen oder einem Tag ist er weg. */
-const LIVE_DAUER = 864e5, LIVE_TAKT = 10000;
+const LIVE_DAUER = 14 * 864e5, LIVE_ZEIGEN = 864e5, LIVE_TAKT = 10000;   // gemerkt wird ein offener Block 14 Tage (für den Admin), gezeigt wird er allen einen Tag
 function liveBlockNorm(v){
   const aus = {}, grenze = Date.now() - LIVE_DAUER;
   if (v && typeof v === 'object') for (const [gid, x] of Object.entries(v)){
     if (!x || typeof x !== 'object' || !/^[\w-]{1,60}$/.test(gid)) continue;
     const stand = zahl(x.stand) || 0; if (stand < grenze) continue;
-    if (x.aus){ aus[gid] = { aus:true, stand }; continue; }
+    const ab = (Array.isArray(x.ab) ? x.ab : []).filter(y => y && typeof y.k === 'string' && y.k.length < 130 && zahl(y.u) > 0).map(y => ({ k:y.k, u:zahl(y.u) })).slice(-5);
+    if (x.aus){ aus[gid] = { aus:true, stand, ...(ab.length ? { ab } : {}) }; continue; }
     if (!x.w || !x.w.art || !Array.isArray(x.mit) || JSON.stringify(x).length > 80000) continue;
     aus[gid] = { ...x, stand };
   }
@@ -10018,6 +10088,54 @@ function liveBlockNorm(v){
 function liveSchnappschuss(){
   const x = JSON.parse(JSON.stringify(B)); delete x.live;
   return { ...x, hid:E.meinHaushalt, stand:Date.now() };
+}
+/* Wer führt einen Block? Jeder Block ist an Spiel und Startzeit zu erkennen. Übernimmt ihn ein anderes Gerät, zählt es „ueb“ hoch –
+   das Gerät mit der höchsten Zahl führt ihn, alle anderen geben ihn ab. So muss niemand in die Datei eines anderen Haushalts schreiben.
+   Übernommene Blöcke bleiben unter „ab“ gemerkt, auch wenn sie dort längst gespeichert sind. */
+function blockKey(x){ return x && x.sid && x.start ? x.sid + '|' + x.start : ''; }
+function blockFuehrt(key){
+  let best = null;
+  const nehmen = y => { if (!best || y.u > best.u || (y.u === best.u && y.gid > best.gid)) best = y; };
+  for (const h of Object.values(D.haushalte)) for (const [gid, x] of Object.entries(h.live || {})){
+    for (const y of x.ab || []) if (y.k === key) nehmen({ u:y.u, gid, hid:h.id, x:null });
+    if (!x.aus && blockKey(x) === key) nehmen({ u:x.ueb || 0, gid, hid:h.id, x });
+  }
+  return best;
+}
+function blockGespeichert(key){ return !!key && Object.values(D.haushalte).some(h => (h.partien || []).some(p => p.block && blockKey(p.block) === key)); }
+/* Führt inzwischen ein anderes Gerät meinen Block (oder ist er dort schon gespeichert)? Dann hier abgeben – eine Kopie bleibt fürs Zurückholen */
+function blockAbgabePruefen(){
+  const key = blockKey(B); if (!key) return;
+  const f = blockFuehrt(key), ich = B.ueb || 0, fremd = !!f && f.gid !== E.geraetId && f.u > 0 && (f.u > ich || (f.u === ich && f.gid > E.geraetId));
+  const fertig = blockGespeichert(key); if (!fremd && !fertig) return;
+  const name = B.name, wer = (f && f.x && f.x.uebWer) || (f && (D.haushalte[f.hid] || {}).name) || 'Der Admin';
+  if (!fertig) schreiben(LS.blockAlt, B);
+  B = null; blockSpeichern();
+  if (BLOCKSHEET && BLOCKSHEET.isConnected) for (const x of $$('.sheet')) if (x.schliessen) x.schliessen();
+  BLOCKSHEET = null;
+  toast(fertig ? `„${name}“ ist schon gespeichert – das Ergebnis steht beim Spiel`
+    : f.x ? `${wer} führt „${name}“ jetzt weiter – du kannst oben zusehen` : `„${name}“ wurde auf einem anderen Gerät beendet`);
+}
+function blockDarfUebernehmen(x){ return !!x && !x.aus && (E.admin || blockKey(lesen(LS.blockAlt, null)) === blockKey(x)); }
+async function blockUebernehmen(hid, gid){
+  const holen = () => { const h = D.haushalte[hid], x = h && liveBlockNorm(h.live)[gid]; return x && !x.aus && !blockGespeichert(blockKey(x)) ? x : null; };
+  if (B){ toast(`Auf diesem Gerät läuft noch „${B.name}“ – bitte erst speichern oder verwerfen.`, 'fehler'); return false; }
+  await sync('Weiterführen');                                    // den neuesten Stand holen
+  let x = holen(); if (!x){ toast('Das Spiel ist inzwischen vorbei.', 'fehler'); return false; }
+  const h = D.haushalte[hid];
+  if (!await frage(`„${x.name}“ hier weiterführen?`, `Stand: ${liveRundeText(x) ? liveRundeText(x) + ', ' : ''}${liveZeitText(x.stand)}. Eingetragen wird dann auf diesem Gerät, das Gerät bei ${h ? h.name : '?'} kann nur noch zusehen.`, 'Weiterführen', false)) return false;
+  x = holen(); if (!x || B) return false;
+  const alt = lesen(LS.blockAlt, null), key = blockKey(x), f = blockFuehrt(key);
+  const q = alt && blockKey(alt) === key && (alt.runden || []).length > (x.runden || []).length ? alt : x;   // auf dem eigenen Gerät stand schon mehr
+  const n = JSON.parse(JSON.stringify(q)); delete n.hid; delete n.stand; delete n.ab;
+  const pers = geraetPersonen(), wer = pers.length === 1 ? personName(E.meinHaushalt, pers[0]) : (D.haushalte[E.meinHaushalt] || {}).name || '';
+  B = { ...n, live:true, ueb:Math.max(f ? f.u : 0, x.ueb || 0) + 1, uebWer:wer };
+  schreiben(LS.blockAlt, null); blockSpeichern(); liveTeilen(true); renderAlles();
+  return true;
+}
+function liveZeitText(z){
+  const min = Math.max(0, Math.round((Date.now() - z) / 60000));
+  return min < 1 ? 'gerade eben' : min < 60 ? `vor ${min} Min.` : `${aktivTag(z).replace('Heute', 'heute').replace('Gestern', 'gestern')} um ${uhrzeit(z)}`;
 }
 let liveZuschauTimer = null, liveZuletzt = 0;
 /* Bei jeder Änderung am Block: gebündelt (höchstens alle 10 s) in die Haushaltsdatei – Spielende und Verwerfen sofort */
@@ -10028,7 +10146,9 @@ function liveTeilen(sofort){
   clearTimeout(liveZuschauTimer);
   const schreiben = () => {
     const hh = D.haushalte[E.meinHaushalt]; if (!hh) return;
-    hh.live = { ...(hh.live || {}), [E.geraetId]:B && B.live ? liveSchnappschuss() : { aus:true, stand:Date.now() } };
+    const vor = (hh.live || {})[E.geraetId] || {}, ab = [...(vor.ab || [])];
+    if (vor.ueb && blockKey(vor) && !(B && B.live && blockKey(B) === blockKey(vor))) ab.push({ k:blockKey(vor), u:vor.ueb });
+    hh.live = { ...(hh.live || {}), [E.geraetId]:{ ...(B && B.live ? liveSchnappschuss() : { aus:true, stand:Date.now() }), ...(ab.length ? { ab:ab.slice(-5) } : {}) } };
     liveZuletzt = Date.now(); markiere(hh.id, B && B.live ? `${B.name} live` : 'Live beendet'); speichern(); syncBald();
   };
   const warten = sofort || !soll || !jetzt || jetzt.aus ? 0 : Math.max(0, LIVE_TAKT - (Date.now() - liveZuletzt));
@@ -10044,6 +10164,9 @@ function liveFremde(){
   const l = [];
   for (const h of Object.values(D.haushalte)) for (const [gid, x] of Object.entries(liveBlockNorm(h.live))){
     if (x.aus || gid === E.geraetId || !liveDarfSehen(x)) continue;
+    if (!E.admin && Date.now() - x.stand > LIVE_ZEIGEN) continue;
+    const key = blockKey(x), f = key && blockFuehrt(key);
+    if (key && (blockKey(B) === key || blockGespeichert(key) || (f && (f.gid !== gid || f.hid !== h.id)))) continue;   // führt inzwischen ein anderer oder ist fertig
     l.push({ ...x, gid, hname:h.name, hfarbe:h.farbe });
   }
   return l.sort((a, b) => b.stand - a.stand);
@@ -10057,7 +10180,7 @@ function liveRundeText(x){
 function zuschauHinweisZeigen(){
   const el = $('#zuschau-hinweis'); if (!el) return;
   const l = liveFremde();
-  el.innerHTML = l.map(x => `<div class="hinweis pb-hinweis zuschau-hinweis"><span>📡 <b>${esc(x.name)}</b> läuft bei ${esc(x.hname)}${liveRundeText(x) ? ` · ${esc(liveRundeText(x))}` : ''}</span>
+  el.innerHTML = l.map(x => `<div class="hinweis pb-hinweis zuschau-hinweis"><span>📡 <b>${esc(x.name)}</b> ${Date.now() - x.stand > 2 * 3600e3 ? 'noch offen' : 'läuft'} bei ${esc(x.hname)}${liveRundeText(x) ? ` · ${esc(liveRundeText(x))}` : ''}${Date.now() - x.stand > 2 * 3600e3 ? ` · ${esc(liveZeitText(x.stand))}` : ''}</span>
     <button class="knopf" type="button" data-zuschau="${esc(x.hid + '|' + x.gid)}" style="min-height:38px;padding:0 14px;flex:none">Ansehen</button></div>`).join('');
   el.onclick = e => { const b = e.target.closest('[data-zuschau]'); if (b) zuschauSheet(b.dataset.zuschau); };
 }
@@ -10069,9 +10192,9 @@ function zuschauInhalt(){
   let html = '';
   try{ B = JSON.parse(JSON.stringify(x)); html = blockInhaltHtml(); }catch(e){ html = '<p class="text-leise">Der Spielstand lässt sich gerade nicht anzeigen.</p>'; }
   finally{ B = merk; }
-  const alter = Math.max(0, Math.round((Date.now() - x.stand) / 1000));
   return `<p class="text-leise" style="margin:-6px 0 10px">${esc(wertungText(x.w))}${erwText(x.name, x.erw) ? ` · mit ${esc(erwText(x.name, x.erw))}` : ''} · bei ${esc(h.name)}<br>
-      <small>Stand ${alter < 60 ? 'gerade eben' : `vor ${Math.round(alter / 60)} Min.`} – aktualisiert sich von selbst</small></p>
+      <small>Stand ${esc(liveZeitText(x.stand))} – aktualisiert sich von selbst</small></p>
+    ${blockDarfUebernehmen(x) ? `<button class="knopf breit" type="button" data-uebernehmen style="margin:0 0 12px">✏️ Hier weiterführen</button>` : ''}
     <div class="zuschau">${html}</div>`;
 }
 function zuschauSheet(key){
@@ -10080,6 +10203,11 @@ function zuschauSheet(key){
   const s = sheet(`<div class="sheet-kopf"><h2>📡 ${esc(x && !x.aus ? x.name : 'Live')}</h2><button class="knopf-rund" type="button" data-zu aria-label="Schließen">${ic('x')}</button></div><div data-zuschau-inhalt></div>`,
     { klasse:'gross', beimSchliessen:() => { clearInterval(ZUSCHAU.timer); ZUSCHAU.s = null; } });
   ZUSCHAU.s = s; ZUSCHAU.key = key;
+  s.addEventListener('click', async e => {
+    const b = e.target.closest('[data-uebernehmen]'); if (!b || b.disabled) return;
+    b.disabled = true; const [hh, gg] = ZUSCHAU.key.split('|');
+    try{ if (await blockUebernehmen(hh, gg)){ s.schliessen(); setTimeout(punkteblockZeigen, 240); } } finally { b.disabled = false; }
+  });
   ZUSCHAU.timer = setInterval(() => { if (document.visibilityState === 'visible' && !S.laeuft) sync('Live'); }, 15000);
   zuschauRender();
 }
@@ -11065,6 +11193,7 @@ function renderSeite(name){
   if (name === 'termine') renderTermine();
 }
 function renderAlles(){
+  blockAbgabePruefen();
   funktionenAnpassen();
   renderSpiele();
   termineZahlZeigen(); anfragenZahlZeigen(); nachrichtenZahlZeigen(); blockHinweisZeigen(); liveHinweisZeigen(); kreisLeisteZeigen(); gscNeuZeichnen(); zuschauHinweisZeigen(); if (ZUSCHAU.s) zuschauRender();
