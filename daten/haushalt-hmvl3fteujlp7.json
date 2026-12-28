@@ -2748,9 +2748,9 @@
    "id": "gmvlcjlfyw1x1",
    "art": "iPad",
    "app": true,
-   "version": "v2.24",
+   "version": "v2.26",
    "erst": 1792875164293,
-   "zuletzt": 1798296559410,
+   "zuletzt": 1798456111442,
    "name": "iPad Christian",
    "nameStand": 1792875867192,
    "push": {
@@ -2766,11 +2766,17 @@
      "h": "hmvl3fteujlp7",
      "n": "Cabo",
      "z": 1798293183998
+    },
+    {
+     "s": "smy0dndriw996",
+     "h": "hmvl3fteujlp7",
+     "n": "Cabo",
+     "z": 1798296594735
     }
    ],
    "update": {
-    "v": "v2.17",
-    "z": 1798293178310
+    "v": "v2.24",
+    "z": 1798456111442
    },
    "personen": [
     "pmvl9l3p8z309"
