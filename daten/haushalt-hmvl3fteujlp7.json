@@ -2748,9 +2748,9 @@
    "id": "gmvlcjlfyw1x1",
    "art": "iPad",
    "app": true,
-   "version": "v2.27",
+   "version": "v2.28",
    "erst": 1792875164293,
-   "zuletzt": 1798532313649,
+   "zuletzt": 1798533949167,
    "name": "iPad Christian",
    "nameStand": 1792875867192,
    "push": {
@@ -2781,8 +2781,8 @@
     }
    ],
    "update": {
-    "v": "v2.26",
-    "z": 1798456918643
+    "v": "v2.27",
+    "z": 1798533949167
    },
    "personen": [
     "pmvl9l3p8z309"
