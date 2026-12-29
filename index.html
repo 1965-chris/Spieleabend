@@ -1091,7 +1091,7 @@ details summary{cursor:pointer;color:var(--filz);font-weight:600;font-size:14.5p
 .av-karte em{float:right;margin:0 0 0 6px;width:24px;height:24px;border-radius:7px;display:grid;place-items:center;background:#4cc35a;color:#10131a;font-style:normal;font-weight:800}
 .av-sitz > div{display:flex;align-items:center;gap:8px;padding:4px 0}.av-sitz span{flex:1}
 .av-details{display:block}
-.av-details summary{display:flex;justify-content:space-between;font-weight:700;cursor:pointer;min-height:28px;align-items:center}
+.av-details summary{color:#eef0f4;display:flex;justify-content:space-between;font-weight:700;cursor:pointer;min-height:28px;align-items:center}
 .av-details summary b,.av-werte b{font-family:var(--rund)}
 .av-werte{display:grid;grid-template-columns:1fr auto;gap:7px 12px;margin-top:8px;font-size:14px}
 .av-werte small{display:block;color:#aab0bb;font-size:12.5px}
@@ -1099,7 +1099,9 @@ details summary{cursor:pointer;color:var(--filz);font-weight:600;font-size:14.5p
 @media (min-width:700px){ .av-theater{max-width:520px;margin-inline:auto} }
 .gsc-fuss{display:flex;gap:8px;margin:14px 12px 0}
 .gsc-fuss .knopf{flex:1}
-.gsc-unten{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:10px 14px 0}
+.foto-wahl[hidden]{display:none}
+.gsc-hier{min-height:32px;margin-left:4px;padding:3px 12px;border:0;border-radius:99px;background:#f2c230;color:#15171c;font:inherit;font-weight:700;cursor:pointer}
+.gsc-unten{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;margin:10px 14px 0}
 .gsc .link-knopf{color:#9aa1ad;font-size:13px}
 .gsc-tabelle{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:14px}
 .gsc-tabelle th,.gsc-tabelle td{padding:6px 4px;text-align:right;border-bottom:1px solid #2f333c;white-space:nowrap}
@@ -1371,7 +1373,7 @@ details summary{cursor:pointer;color:var(--filz);font-weight:600;font-size:14.5p
    Daten:  daten/haushalt-<id>.json  (eine Datei pro Haushalt)
    Fotos:  bilder/<spiel>-<zeit>.jpg (eine Datei pro Foto)
    ===================================================================== */
-const VERSION = 'v2.29';
+const VERSION = 'v2.30';
 /* Erhöht sich, wenn neue Angaben dazukommen (2 = Mitspieler). Dann holt jedes Gerät einmal alle Dateien neu,
    damit nichts fehlt, was eine ältere App-Version beim Laden weggelassen hat. */
 const DATENSTAND = 2;
@@ -5661,7 +5663,6 @@ async function punkteblockStart(sp, { nurEintragenAnbieten = false, variante = '
     <div data-gsc-opt${w0.art === 'gsc' || CF[w0.art] ? '' : ' hidden'}>
       <div class="feld"><span class="feld-titel">Wo wird gespielt?</span>${chipsHtml('gsc-modus', [{ w:'jeder', t:'Jeder auf seinem Handy' }, { w:'eins', t:'Alle auf diesem Gerät' }], ['jeder'], { mehrfach:false, pflicht:true })}
         <p class="block-hinweis" style="margin-top:6px" data-gsc-modus-text>Die anderen tippen in ihrer App auf „Mitspielen“ – die Blätter werden laufend abgeglichen, jeder sieht die Punkte der anderen.</p></div>
-      <div class="feld" data-gsc-ich-feld><span class="feld-titel">Wer bist du?</span><div class="chips" data-gruppe="gsc-ich" data-mehrfach="0" data-pflicht="1" data-gsc-ich></div></div>
     </div>
     ${darfBearbeiten(sp.ausgeliehenVon || sp.hid) ? `<div data-merken-feld${spielName === sp.name ? '' : ' hidden'}><label class="feld" style="display:flex;gap:10px;align-items:center"><input type="checkbox" name="merken" ${sp.wertung ? '' : 'checked'} style="width:22px;height:22px">Diese Wertung für „${esc(sp.name)}“ merken</label></div>` : ''}
     <div class="feld"><span class="feld-titel">Wer spielt mit?</span>
@@ -5669,6 +5670,7 @@ async function punkteblockStart(sp, { nurEintragenAnbieten = false, variante = '
         <div class="chips" data-gruppe="pb-mit" data-mehrfach="1">${g.leute.map(p => `<button type="button" class="chip anw-chip" style="--hf:${esc(g.h.farbe)}" data-wert="${esc(p.pid)}" data-name="${esc(p.name)}" data-farbe="${esc(g.h.farbe)}" aria-pressed="${anwesend.has(p.pid)}">${esc(p.name)}</button>`).join('')}</div></div>`).join('')}
       <div class="spieler-gruppe"><p class="spieler-hh">Gäste</p><div class="chips" data-gruppe="pb-mit" data-mehrfach="1" data-gaeste></div>
         <div class="eingabe-reihe" style="margin-top:6px"><input class="eingabe" data-gast placeholder="Name eines Gastes" maxlength="20" autocomplete="off" autocapitalize="words"><button class="knopf zweit" type="button" data-gast-plus>${ic('plus')}</button></div></div></div>
+    <div class="feld gsc-wer" data-gsc-ich-feld${w0.art === 'gsc' || CF[w0.art] ? '' : ' hidden'}><span class="feld-titel">Wer spielt auf diesem Gerät?</span><div class="chips" data-gruppe="gsc-ich" data-mehrfach="0" data-pflicht="1" data-gsc-ich></div></div>
     <div class="feld" data-farben hidden></div>
     ${kreiseAktiv() ? '<div class="feld" data-sichtbar></div>' : ''}
     <button class="knopf breit" type="submit">Los geht’s</button>
@@ -5679,6 +5681,7 @@ async function punkteblockStart(sp, { nurEintragenAnbieten = false, variante = '
     $('[data-art-text]', s).textContent = (arten.find(w => w.k === art) || {}).b || '';
     $('[data-grenze]', s).hidden = art !== 'grenze';
     $('[data-gsc-opt]', s).hidden = art !== 'gsc' && !CF[art];
+    $('[data-gsc-ich-feld]', s).hidden = $('[data-gsc-opt]', s).hidden || gewaehlteChips($('[data-gruppe="gsc-modus"]', s))[0] === 'eins';
   };
   s.addEventListener('wahl', e => {
     if (e.target.dataset.gruppe === 'pb-art') artGewaehlt(e.detail[0]);
@@ -5730,16 +5733,19 @@ async function punkteblockStart(sp, { nurEintragenAnbieten = false, variante = '
   for (const was of ['click', 'keyup']) s.addEventListener(was, () => setTimeout(farbenZeigen, 0));
   s.addEventListener('click', e => { const b = e.target.closest('[data-figur]'); if (!b) return; const mit = mitListe(), p = mit.find(x => x.pid === b.dataset.figur); if (p) figurFarbeWaehlen(p, mit, farben, farbenZeigen); });
   // Ganz schön clever: „Wer bist du?“ aus den angetippten Spielern des eigenen Haushalts
+  const mitGewaehlt = () => $$('[data-gruppe="pb-mit"] .chip[aria-pressed="true"]', s).length;
+  let ichHand = '';
   const ichZeigen = () => {
     const box = $('[data-gsc-ich]', s); if (!box) return;
-    const vorher = gewaehlteChips(box)[0];
+    const vorher = ichHand;                                                   // nur was selbst angetippt wurde bleibt stehen
     const meine = $$('[data-gruppe="pb-mit"] .chip[aria-pressed="true"]', s).filter(c => spielerHaushalt(c.dataset.wert) === E.meinHaushalt);
-    const wahl = meine.some(c => c.dataset.wert === vorher) ? vorher : ((meine.find(c => c.dataset.name === E.ichName) || meine[0] || {}).dataset || {}).wert;
+    const wahl = meine.some(c => c.dataset.wert === vorher) ? vorher : ((meine.find(c => c.dataset.name === E.ichName) || (meine.length === 1 ? meine[0] : null) || {}).dataset || {}).wert;   // nicht raten: sonst selbst antippen
     box.innerHTML = meine.map(c => `<button type="button" class="chip" data-wert="${esc(c.dataset.wert)}" aria-pressed="${c.dataset.wert === wahl}">${esc(c.dataset.name)}</button>`).join('')
-      || '<p class="text-leise text-klein" style="margin:0">Niemand aus eurem Haushalt spielt mit – dieses Gerät führt dann nur die Gäste.</p>';
+      || `<p class="text-leise text-klein" style="margin:0">${mitGewaehlt() ? 'Niemand aus eurem Haushalt spielt mit – dieses Gerät führt dann nur die Gäste.' : 'Erst oben antippen, wer mitspielt.'}</p>`;
   };
   ichZeigen();
   s.addEventListener('wahl', e => {
+    if (e.target.dataset.gruppe === 'gsc-ich') ichHand = e.detail[0] || '';
     if (e.target.dataset.gruppe === 'pb-mit') ichZeigen();
     if (e.target.dataset.gruppe === 'gsc-modus'){
       const eins = e.detail[0] === 'eins';
@@ -5790,6 +5796,7 @@ async function punkteblockStart(sp, { nurEintragenAnbieten = false, variante = '
     if (art === 'gsc' || CF[art]){
       const modus = gewaehlteChips($('[data-gruppe="gsc-modus"]', s))[0] || 'jeder';
       const ich = modus === 'eins' ? '' : (gewaehlteChips($('[data-gsc-ich]', s))[0] || '');
+      if (modus !== 'eins' && !ich && $('[data-gsc-ich] .chip', s)){ toast('Bitte noch antippen, wer auf diesem Gerät spielt.', 'fehler'); $('[data-gsc-ich-feld]', s).scrollIntoView({ block:'center' }); return; }
       s.schliessen(); setTimeout(() => gscStarten({ sp:{ ...sp, name:spielName }, mit, modus, ich, kreis:kreisWahl || '', art }), 240); return;
     }
     const erwBox = $('[data-gruppe="pb-erw"]', s), erw = erwBox ? gewaehlteChips(erwBox) : [], kat = erwKatalog(spielName);
@@ -6660,11 +6667,51 @@ function gscStarten({ sp, mit, modus, ich, kreis, art = 'gsc' }){
   }
   D.runden[id] = { ...rundeNorm({ id, art, name:sp.name, sid:sp.id, shid:sp.ausgeliehenVon || sp.hid, hid:E.meinHaushalt, geraet:E.geraetId, datum:heute(), start:jetzt, kreis, mit, modus, blaetter, stand:jetzt }),
     ...(modus === 'eins' ? { lokal:true } : {}) };
+  const ichP = mit.find(p => p.pid === ich); if (ichP && ichP.name !== E.ichName){ E.ichName = ichP.name; einstSpeichern(); }
   // Zuerst das Blatt des Geräte-Besitzers zeigen (zuletzt gewählter Name), sonst das erste
   const zuerst = ich || (mit.find(p => p.name === E.ichName) || mit[0]).pid;
   LIVE = { id, pid:zuerst, sid:sp.id }; liveSpeichern(); speichern();
   if (modus === 'jeder'){ markiereR(id, 'Partie gestartet'); rundeSofort(id); }
   renderAlles(); gscZeigen();
+}
+
+/* Wer spielt auf diesem Gerät? Auch mitten in der Partie änderbar */
+function gscWechselKnopf(r){ return r.modus === 'jeder' && !r.ende ? '<button type="button" class="link-knopf" data-gsc="wechsel">Spieler wechseln</button>' : ''; }
+function gscHierKnopf(r, pid){ return r.modus === 'jeder' && !(r.blaetter[pid] || {}).geraet ? ` <button type="button" class="gsc-hier" data-gsc="wechsel-${esc(pid)}">Hier spielen</button>` : ''; }
+function gscWechselSheet(id, dazu = ''){
+  const r = D.runden[id]; if (!r) return;
+  const hier = p => (r.blaetter[p.pid] || {}).geraet === E.geraetId, eintraege = pid => ((r.blaetter[pid] || {}).log || []).length > 1, namen = l => l.map(p => p.name).join(' und ');
+  // „Hier spielen“ bei jemandem: der ist gemeint – die Gäste bleiben auf diesem Gerät
+  const an = p => dazu ? p.pid === dazu || (hier(p) && p.pid.startsWith('gast:')) : hier(p);
+  const s = sheet(`<form><div class="sheet-kopf"><h2>Wer spielt auf diesem Gerät?</h2><button class="knopf-rund" type="button" data-zu aria-label="Schließen">${ic('x')}</button></div>
+    <p class="text-leise" style="margin-top:-4px">Antippen, wessen Blatt hier geführt wird – es dürfen auch mehrere sein, zum Beispiel für jemanden ohne Handy.</p>
+    <div class="chips" data-gruppe="gsc-hier" data-mehrfach="1">${r.mit.map(p => { const wo = (r.blaetter[p.pid] || {}).geraet; return `<button type="button" class="chip anw-chip" style="--hf:${esc(p.farbe || '#8A93A0')}" data-wert="${esc(p.pid)}" aria-pressed="${an(p)}">${esc(p.name)}${wo && wo !== E.geraetId ? ' (anderes Gerät)' : ''}</button>`; }).join('')}</div>
+    <label class="foto-wahl" data-mit hidden style="margin-top:14px"><input type="checkbox" checked><span></span></label>
+    <button class="knopf breit" type="submit" style="margin-top:16px">Übernehmen</button></form>`);
+  const lage = () => { const w = gewaehlteChips($('[data-gruppe="gsc-hier"]', s)); return { w, rein:r.mit.filter(p => w.includes(p.pid) && !hier(p)), raus:r.mit.filter(p => !w.includes(p.pid) && hier(p)) }; };
+  const zeigen = () => {
+    const { rein, raus } = lage(), f = $('[data-mit]', s), geht = rein.length === 1 && raus.length === 1 && eintraege(raus[0].pid) && !eintraege(rein[0].pid);
+    f.hidden = !geht; if (geht) $('span', f).textContent = `Die bisherigen Einträge von ${raus[0].name} gehören ${rein[0].name} – mitnehmen`;
+  };
+  zeigen(); s.addEventListener('wahl', zeigen);
+  $('form', s).addEventListener('submit', async e => {
+    e.preventDefault();
+    const { w, rein, raus } = lage(), mit = !$('[data-mit]', s).hidden && $('[data-mit] input', s).checked;
+    if (!w.length){ toast('Bitte mindestens einen antippen.', 'fehler'); return; }
+    const fremd = rein.filter(p => (r.blaetter[p.pid] || {}).geraet);
+    if (fremd.length && !await frage('Auf anderem Gerät', `${namen(fremd)} ${fremd.length > 1 ? 'spielen' : 'spielt'} schon auf einem anderen Gerät. Trotzdem hier weiterführen? Dort ist das Blatt dann nur noch zum Ansehen.`, 'Hier führen', false)) return;
+    const akt = D.runden[id]; if (!akt || !LIVE || LIVE.id !== id) return;      // der Abgleich kann die Partie inzwischen ersetzt haben
+    const jetzt = Date.now(), blatt = p => akt.blaetter[p.pid] || (akt.blaetter[p.pid] = { log:[{ t:'runde' }], stand:0, geraet:'' });
+    if (mit){ blatt(rein[0]).log = blatt(raus[0]).log; blatt(raus[0]).log = [{ t:'runde' }]; }
+    rein.forEach(p => { const b = blatt(p); b.geraet = E.geraetId; b.stand = jetzt; if (!b.log.length) b.log = [{ t:'runde' }]; });
+    raus.forEach(p => { const b = blatt(p); b.geraet = ''; b.stand = jetzt; });
+    const eigene = akt.mit.filter(p => w.includes(p.pid) && spielerHaushalt(p.pid) === E.meinHaushalt);
+    if (eigene.length === 1 && eigene[0].name !== E.ichName){ E.ichName = eigene[0].name; einstSpeichern(); }
+    LIVE.pid = rein.length ? rein[0].pid : w.includes(LIVE.pid) ? LIVE.pid : w[0]; liveSpeichern();
+    if (GSCUI){ GSCUI.pid = LIVE.pid; GSCUI.modus = null; GSCUI.av = null; GSCUI.avE = null; }
+    s.schliessen(); if (rein.length || raus.length) gscGeaendert(akt, 'Spieler gewechselt'); else gscNeuZeichnen();
+    toast(`Auf diesem Gerät: ${namen(akt.mit.filter(p => w.includes(p.pid)))}`);
+  });
 }
 
 /* ---------- Das Blatt auf dem Bildschirm ---------- */
@@ -6705,7 +6752,7 @@ function gscHtml(){
     ${r.mit.length > 1 ? `<div class="gsc-tabs">${r.mit.map(x => { const st = gscStand((r.blaetter[x.pid] || { log:[] }).log);
       return `<button type="button" class="gsc-tab${x.pid === pid ? ' an' : ''}" data-gsc-tab="${esc(x.pid)}">${esc(x.name)} <b>${st.punkte.gesamt}</b>${gscDarf(r, x.pid) ? '' : ' 👁'}</button>`; }).join('')}</div>` : ''}
     ${r.ende ? '' : `<div class="gsc-status"><span>Runde <b>${s.runde}</b> von ${R}</span><span>${esc(ich ? ich.name : '')}: <b class="gsc-gesamt">${p.gesamt}</b> Punkte</span></div>`}
-    ${!darf && !r.ende ? `<p class="gsc-nur-sehen">👁 Das Blatt von ${esc(ich ? ich.name : '')} – nur zum Ansehen${(r.blaetter[pid] || {}).geraet ? '' : ' (noch nicht mitgespielt)'}.</p>` : ''}
+    ${!darf && !r.ende ? `<p class="gsc-nur-sehen">👁 Das Blatt von ${esc(ich ? ich.name : '')} – nur zum Ansehen${(r.blaetter[pid] || {}).geraet ? '' : ' (noch nicht mitgespielt)'}.${gscHierKnopf(r, pid)}</p>` : ''}
     ${darf && s.offen.length ? `<div class="gsc-offen"><span>Bonus einlösen:</span>${s.offen.map(x => `<button type="button" class="gsc-chip${modus && modus.q === x.id ? ' an' : ''}" data-gsc-bonus="${x.id}">${gscBadge(x.b, true)}${esc(gscBonusText(x.b))}</button>`).join('')}</div>` : ''}
     ${modus ? `<p class="gsc-modus">Tippe ein freies ${GSC_FARBEN[modus.farbe].n} Feld für dein Bonus-Kreuz. <button type="button" class="knopf rahmen" data-gsc="modus-weg">Abbrechen</button></p>` : ''}
   </div>`;
@@ -6757,7 +6804,7 @@ function gscHtml(){
   const fuss = `<div class="gsc-fuss">
     ${darf ? `<button type="button" class="knopf rahmen" data-gsc="rueck"${bl.log.length > 1 ? '' : ' disabled'}>↶ Rückgängig</button>` : ''}
     <button type="button" class="knopf" data-gsc="auswerten">Spielende</button></div>
-    <div class="gsc-unten">${gscIstGastgeber(r) ? '<button type="button" class="link-knopf" data-gsc="abbrechen">Partie abbrechen</button>'
+    <div class="gsc-unten">${gscWechselKnopf(r)}${gscIstGastgeber(r) ? '<button type="button" class="link-knopf" data-gsc="abbrechen">Partie abbrechen</button>'
       : '<button type="button" class="link-knopf" data-gsc="verlassen">Auf diesem Gerät nicht mehr mitspielen</button>'}
       ${r.modus === 'jeder' ? `<span class="gsc-klein">${(D.metaR[r.id] || {}).dirty ? 'wird abgeglichen …' : 'abgeglichen'}</span>` : ''}</div>`;
   return kopf + runden + gelb + blau + gruen + orange + lila + summe + fuss;
@@ -6875,6 +6922,7 @@ async function gscKlick(e){
   if (!knopf) return;
   const was = knopf.dataset.gsc;
   if (was === 'zu'){ GSCUI.s.schliessen(); return; }
+  if (was.startsWith('wechsel')){ gscWechselSheet(r.id, was.slice(8)); return; }
   if (was === 'modus-weg'){ GSCUI.modus = null; gscNeuZeichnen(); return; }
   if (['nw', 'p1', 'sp', 'zl'].includes(was)){ gscEintragen({ t:was }); return; }
   if (was === 'verfall'){
@@ -7061,7 +7109,7 @@ function cfHtml(r){
     <div class="gsc-titel"><h2>${esc(r.name)}</h2>${liveAnleitungKnopf(r)}<button class="knopf-rund" type="button" data-gsc="zu" aria-label="Schließen">${ic('x')}</button></div>
     ${r.mit.length > 1 ? `<div class="gsc-tabs">${r.mit.map(x => `<button type="button" class="gsc-tab${x.pid === pid ? ' an' : ''}" data-gsc-tab="${esc(x.pid)}">${esc(x.name)} <b>${liveStand(r, x.pid).punkte.gesamt}</b>${gscDarf(r, x.pid) ? '' : ' 👁'}</button>`).join('')}</div>` : ''}
     ${r.ende ? '' : `<div class="gsc-status"><span>Runde <b>${s.runde}</b> von ${R}</span><span>${esc(ich ? ich.name : '')}: <b class="gsc-gesamt">${p.gesamt}</b> Punkte</span></div>`}
-    ${!darf && !r.ende ? `<p class="gsc-nur-sehen">👁 Das Blatt von ${esc(ich ? ich.name : '')} – nur zum Ansehen${(r.blaetter[pid] || {}).geraet ? '' : ' (noch nicht mitgespielt)'}.</p>` : ''}
+    ${!darf && !r.ende ? `<p class="gsc-nur-sehen">👁 Das Blatt von ${esc(ich ? ich.name : '')} – nur zum Ansehen${(r.blaetter[pid] || {}).geraet ? '' : ' (noch nicht mitgespielt)'}.${gscHierKnopf(r, pid)}</p>` : ''}
     ${darf && s.offen.length ? `<div class="gsc-offen"><span>Bonus einlösen:</span>${s.offen.map(x => `<button type="button" class="gsc-chip${modus && modus.q === x.id ? ' an' : ''}" data-cf-bonus="${x.id}">${c4Badge(x.b, true)}${esc(c4BonusText(x.b))}</button>`).join('')}</div>` : ''}
     ${modus ? `<div class="gsc-modus c4-modus"><span><b>${esc(c4BonusText((s.offen.find(x => x.id === modus.q) || {}).b))}</b>${modus.frei ? ` → ${CF_FARBEN[modus.farbe].t}` : ''}: ${def.modus[modus.farbe]}</span>
       <span class="c4-modus-knoepfe"><button type="button" class="knopf rahmen" data-gsc="verfall">Verfällt</button><button type="button" class="knopf rahmen" data-gsc="modus-weg">Abbrechen</button></span></div>` : ''}
@@ -7088,7 +7136,7 @@ function cfHtml(r){
   const fuss = `<div class="gsc-fuss">
     ${darf ? `<button type="button" class="knopf rahmen" data-gsc="rueck"${bl.log.length > 1 ? '' : ' disabled'}>↶ Rückgängig</button>` : ''}
     <button type="button" class="knopf" data-gsc="auswerten">Spielende</button></div>
-    <div class="gsc-unten">${gscIstGastgeber(r) ? '<button type="button" class="link-knopf" data-gsc="abbrechen">Partie abbrechen</button>'
+    <div class="gsc-unten">${gscWechselKnopf(r)}${gscIstGastgeber(r) ? '<button type="button" class="link-knopf" data-gsc="abbrechen">Partie abbrechen</button>'
       : '<button type="button" class="link-knopf" data-gsc="verlassen">Auf diesem Gerät nicht mehr mitspielen</button>'}
       ${r.modus === 'jeder' ? `<span class="gsc-klein">${(D.metaR[r.id] || {}).dirty ? 'wird abgeglichen …' : 'abgeglichen'}</span>` : ''}</div>`;
   return kopf + runden + bereiche + summe + fuss;
@@ -7481,7 +7529,7 @@ function qxHtml(r){
     <div class="gsc-titel"><h2>${esc(r.name)}</h2>${liveAnleitungKnopf(r)}<button class="knopf-rund" type="button" data-gsc="zu" aria-label="Schließen">${ic('x')}</button></div>
     ${r.mit.length > 1 ? `<div class="gsc-tabs">${r.mit.map(x => `<button type="button" class="gsc-tab${x.pid === pid ? ' an' : ''}" data-gsc-tab="${esc(x.pid)}">${esc(x.name)} <b>${liveStand(r, x.pid).punkte.gesamt}</b>${gscDarf(r, x.pid) ? '' : ' 👁'}</button>`).join('')}</div>` : ''}
     ${r.ende ? '' : `<div class="gsc-status"><span>${zu.size ? [...zu].map(([z, wer]) => `🔒 <b>${QX_NAMEN[d.zeilen[z].f]}</b> (${esc(wer.join(', '))})`).join(' · ') : 'Alle Reihen offen'}</span><span>${esc(ich ? ich.name : '')}: <b class="gsc-gesamt">${p.gesamt}</b> Punkte</span></div>`}
-    ${!darf && !r.ende ? `<p class="gsc-nur-sehen">👁 Das Blatt von ${esc(ich ? ich.name : '')} – nur zum Ansehen${(r.blaetter[pid] || {}).geraet ? '' : ' (noch nicht mitgespielt)'}.</p>` : ''}
+    ${!darf && !r.ende ? `<p class="gsc-nur-sehen">👁 Das Blatt von ${esc(ich ? ich.name : '')} – nur zum Ansehen${(r.blaetter[pid] || {}).geraet ? '' : ' (noch nicht mitgespielt)'}.${gscHierKnopf(r, pid)}</p>` : ''}
     ${ende && !r.ende ? `<div class="gsc-offen qx-ende"><span>Spielende: ${esc(ende)}.</span><button type="button" class="knopf" data-gsc="auswerten">Auswerten</button></div>` : ''}
   </div>`;
   if (r.ende) return kopf + gscErgebnisHtml(r);
@@ -7523,7 +7571,7 @@ function qxHtml(r){
   const fuss = `<div class="gsc-fuss">
     ${darf ? `<button type="button" class="knopf rahmen" data-gsc="rueck"${bl.log.length > 1 ? '' : ' disabled'}>↶ Rückgängig</button>` : ''}
     <button type="button" class="knopf" data-gsc="auswerten">Spielende</button></div>
-    <div class="gsc-unten">${gscIstGastgeber(r) ? '<button type="button" class="link-knopf" data-gsc="abbrechen">Partie abbrechen</button>'
+    <div class="gsc-unten">${gscWechselKnopf(r)}${gscIstGastgeber(r) ? '<button type="button" class="link-knopf" data-gsc="abbrechen">Partie abbrechen</button>'
       : '<button type="button" class="link-knopf" data-gsc="verlassen">Auf diesem Gerät nicht mehr mitspielen</button>'}
       ${r.modus === 'jeder' ? `<span class="gsc-klein">${(D.metaR[r.id] || {}).dirty ? 'wird abgeglichen …' : 'abgeglichen'}</span>` : ''}</div>`;
   return kopf + blatt + summe + fuss;
@@ -7644,7 +7692,7 @@ function azHtml(r){
     <div class="gsc-titel"><h2>${esc(r.name)}</h2>${liveAnleitungKnopf(r)}<button class="knopf-rund" type="button" data-gsc="zu" aria-label="Schließen">${ic('x')}</button></div>
     ${r.mit.length > 1 ? `<div class="gsc-tabs">${r.mit.map(x => `<button type="button" class="gsc-tab${x.pid === pid ? ' an' : ''}" data-gsc-tab="${esc(x.pid)}">${esc(x.name)} <b>${liveStand(r, x.pid).punkte.gesamt}</b>${gscDarf(r, x.pid) ? '' : ' 👁'}</button>`).join('')}</div>` : ''}
     ${r.ende ? '' : `<div class="gsc-status"><span>Runde <b>${s.runde}</b>${B ? ' · graue Wand' : ''}</span><span>${esc(ich ? ich.name : '')}: <b class="gsc-gesamt">${p.gesamt}</b> Punkte</span></div>`}
-    ${!darf && !r.ende ? `<p class="gsc-nur-sehen">👁 Das Blatt von ${esc(ich ? ich.name : '')} – nur zum Ansehen${(r.blaetter[pid] || {}).geraet ? '' : ' (noch nicht mitgespielt)'}.</p>` : ''}
+    ${!darf && !r.ende ? `<p class="gsc-nur-sehen">👁 Das Blatt von ${esc(ich ? ich.name : '')} – nur zum Ansehen${(r.blaetter[pid] || {}).geraet ? '' : ' (noch nicht mitgespielt)'}.${gscHierKnopf(r, pid)}</p>` : ''}
     ${ende && !r.ende ? `<div class="gsc-offen qx-ende"><span>Spielende: ${esc(ende)} – die Runde noch fertig spielen, dann auswerten.</span><button type="button" class="knopf" data-gsc="auswerten">Auswerten</button></div>` : ''}
   </div>`;
   if (r.ende) return kopf + gscErgebnisHtml(r);
@@ -7677,7 +7725,7 @@ function azHtml(r){
   const fuss = `<div class="gsc-fuss">
     ${darf ? `<button type="button" class="knopf rahmen" data-gsc="rueck"${bl.log.length > 1 ? '' : ' disabled'}>↶ Rückgängig</button>` : ''}
     <button type="button" class="knopf" data-gsc="auswerten">Spielende</button></div>
-    <div class="gsc-unten">${gscIstGastgeber(r) ? '<button type="button" class="link-knopf" data-gsc="abbrechen">Partie abbrechen</button>'
+    <div class="gsc-unten">${gscWechselKnopf(r)}${gscIstGastgeber(r) ? '<button type="button" class="link-knopf" data-gsc="abbrechen">Partie abbrechen</button>'
       : '<button type="button" class="link-knopf" data-gsc="verlassen">Auf diesem Gerät nicht mehr mitspielen</button>'}
       ${r.modus === 'jeder' ? `<span class="gsc-klein">${(D.metaR[r.id] || {}).dirty ? 'wird abgeglichen …' : 'abgeglichen'}</span>` : ''}</div>`;
   return kopf + blatt + boden + runde + summe + fuss;
@@ -7979,12 +8027,12 @@ function avHtml(r){
     <div class="gsc-titel"><h2>${esc(r.name)}</h2>${liveAnleitungKnopf(r)}<button class="knopf-rund" type="button" data-gsc="zu" aria-label="Schließen">${ic('x')}</button></div>
     ${r.mit.length > 1 ? `<div class="gsc-tabs">${r.mit.map(x => `<button type="button" class="gsc-tab${x.pid === pid ? ' an' : ''}" data-gsc-tab="${esc(x.pid)}">${esc(x.name)} <b>${avZuege(r, x.pid).length || avPapier(r, x.pid) != null ? liveStand(r, x.pid).punkte.gesamt : '–'}</b>${gscDarf(r, x.pid) ? '' : ' 👁'}</button>`).join('')}</div>` : ''}
     ${r.ende || einr ? '' : `<div class="gsc-status"><span>${s.fertig ? 'Alle 14 Runden gespielt' : `Runde <b>${s.runde}</b> von 14 · <b>${seite === 'rechts' ? 'rechtes' : 'linkes'}</b> Tableau`}</span><span><b class="gsc-gesamt">${s.punkte.gesamt}</b> ${s.punkte.gesamt === 1 ? 'Punkt' : 'Punkte'}</span></div>`}
-    ${!darf && !r.ende ? `<p class="gsc-nur-sehen">👁 Das Blatt von ${esc(name)} – nur zum Ansehen${(r.blaetter[pid] || {}).geraet ? '' : ' (spielt nur auf Papier)'}.</p>` : ''}
+    ${!darf && !r.ende ? `<p class="gsc-nur-sehen">👁 Das Blatt von ${esc(name)} – nur zum Ansehen${(r.blaetter[pid] || {}).geraet ? '' : ' (hat noch kein Gerät)'}.${gscHierKnopf(r, pid)}</p>` : ''}
   </div>`;
   const fuss = `<div class="gsc-fuss">
     ${darf ? `<button type="button" class="knopf rahmen" data-gsc="rueck"${bl.log.length > 1 ? '' : ' disabled'}>↶ Rückgängig</button>` : ''}
     <button type="button" class="knopf" data-gsc="auswerten">Spielende</button></div>
-    <div class="gsc-unten">${darf && r.av && !einr ? '<button type="button" class="link-knopf" data-av-e="auf">Karten und Theater ändern</button>' : ''}${gscIstGastgeber(r) ? '<button type="button" class="link-knopf" data-gsc="abbrechen">Partie abbrechen</button>'
+    <div class="gsc-unten">${gscWechselKnopf(r)}${darf && r.av && !einr ? '<button type="button" class="link-knopf" data-av-e="auf">Karten und Theater ändern</button>' : ''}${gscIstGastgeber(r) ? '<button type="button" class="link-knopf" data-gsc="abbrechen">Partie abbrechen</button>'
       : '<button type="button" class="link-knopf" data-gsc="verlassen">Auf diesem Gerät nicht mehr mitspielen</button>'}
       ${r.modus === 'jeder' ? `<span class="gsc-klein">${(D.metaR[r.id] || {}).dirty ? 'wird abgeglichen …' : 'abgeglichen'}</span>` : ''}</div>`;
   if (r.ende) return kopf + avErgebnis(r, solo) ;
@@ -9352,6 +9400,7 @@ const HILFE = [
     <li><b>Ausverkauft – richtig einkreisen:</b> Ihr spielt ganz normal am Tisch, und wer mag, führt sein Theater in der App mit. Zuerst Theaterseite und die vier Wertungskarten antippen (A zuerst). In jeder Runde: <b>1.</b> Fähigkeit oder Siegpunkte wählen, <b>2.</b> den Kreis auf dem Ticket antippen, <b>3.</b> die Form im Theater schieben, bis sie <b>grün</b> ist. Bei Rot steht darunter, was nicht passt. Erst dann auf dem Papier einkreisen und auf „Runde fertig“ tippen.</li>
     <li><b>Ausverkauft – die Nachbarn:</b> Führt dein Nachbar sein Blatt auch in der App, kennt sie seine Kreise schon. Spielt er nur auf Papier, fragt sie vor deinem Zug, welchen Kreis er ausgemalt hat. Ab drei Spielern stellst du am Anfang die Sitzordnung ein. Beim Zusatz-Platz zählt für die Farbe nur die Form selbst, nicht der zusätzliche Platz. Am Ende trägst du für alle, die nur auf Papier gespielt haben, die Gesamtpunkte ein.</li>
     <li><b>Jeder auf seinem Handy:</b> Wer die Partie startet, wählt das so aus. Die anderen bekommen in ihrer App oben „spielst du mit?“ und tippen auf <b>Mitspielen</b>. Jeder sieht die Punkte der anderen und kann deren Blätter ansehen (👁). Am Ende tippt einer auf <b>Spielende</b> und speichert das Ergebnis. Oder <b>Alle auf diesem Gerät</b>: oben zwischen den Spielern umschalten.</li>
+    <li><b>Falscher Name erwischt?</b> Ganz unten im Blatt auf <b>Spieler wechseln</b> tippen und auswählen, wer auf diesem Gerät spielt. Die bisherigen Einträge kannst du dabei mitnehmen. Es gehen auch mehrere, zum Beispiel wenn du für jemanden ohne Handy mitschreibst.</li>
     <li>Eingeben geht per Auswahlfenster: bei <b>Qwixx</b> die Karte eines Spielers antippen und je Farbe einmal die Zahl der Kreuze wählen („Weiter“ führt zum nächsten Spieler). Bei <b>Wizard</b> die Zahl antippen – danach öffnet sich automatisch der nächste Spieler.</li>
     <li><b>Dixit:</b> Jede Runde den Erzähler antippen (★, wechselt danach von selbst weiter) und bei jedem anderen, auf wessen Karte er getippt hat. Die App rechnet nach den Regeln: Haben alle oder niemand die Karte des Erzählers erraten, bekommt er 0 und alle anderen 2 Punkte – sonst bekommen der Erzähler und alle Richtigen 3. Dazu gibt es 1 Bonuspunkt für jeden Tipp auf die eigene Karte. Schluss ist bei 30 Punkten – bei großen Runden lässt sich das Ziel ändern. Vor dem Start „Womit wird gespielt?“ antippen – Grundspiel und Erweiterungen, mehrere möglich, auch nur Erweiterungen. Das steht dann bei der Partie.</li>
     <li><b>📺 Spielbrett für Dixit, Cabo, Skyjo, Flip 7 und Phase 10:</b> Damit alle am Tisch sehen, wo sie stehen – auch wer die App nicht hat. Beim Start wählst du jedem eine Figurfarbe (später über „✏️ Spieler ändern“) und lässt <b>Live teilen</b> an. Auf dem Tablet oder PC dann oben bei „📡 … läuft bei …“ auf <b>Ansehen</b> und <b>📺 Spielbrett zeigen</b>. Nach jeder gespeicherten Runde laufen die Figuren weiter, meist innerhalb von 10 bis 20 Sekunden. Bei Cabo und Skyjo führt der Weg bis 100 – wer hinten bleibt, gewinnt; genau 100 bei Cabo springt zurück auf 50. Flip 7 ist ein Wettrennen bis 200, bei Phase 10 stehen die Figuren auf ihrer aktuellen Phase. Solange das Brett offen ist, hält die App den Bildschirm wach – auf iPhone und iPad ab iOS/iPadOS 18.4. Geht er trotzdem aus: am iPad unter Einstellungen → Anzeige & Helligkeit → Automatische Sperre auf „Nie“ stellen.</li>
@@ -9533,6 +9582,10 @@ function NUR_ADMIN(t){ return { t, admin:true }; }
 function neuSichtbar(n){ return typeof n === 'string' || !n.admin || E.admin; }
 function neuText(n){ return typeof n === 'string' ? n : n.t; }
 const VERSIONEN = [
+  { v:'v2.30', datum:'29.12.2026', neu:[
+    'Ausverkauft, Qwixx, Azul und Co.: Beim Start fragt die App deutlich „Wer spielt auf diesem Gerät?“ – vorher war einfach der Erste aus eurem Haushalt eingestellt',
+    'Neu im laufenden Spiel: „Spieler wechseln“ – wer spielt auf diesem Gerät? Bisherige Einträge lassen sich dabei auf den richtigen Spieler übertragen, und ein Handy kann auch mehrere Blätter führen'
+  ]},
   { v:'v2.29', datum:'29.12.2026', neu:[
     'Neu: Ausverkauft-Block – die App kennt das aktuelle Ticket und zeigt grün oder rot, ob du deine Form so einkreisen darfst, und warum nicht',
     'Ausverkauft: beide Theater (A und B), alle 14 Wertungskarten, Mehrheiten und Siegpunkte werden am Ende ausgerechnet – auch solo gegen den Konkurrenten',
