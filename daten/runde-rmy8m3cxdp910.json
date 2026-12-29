@@ -1,6 +1,15 @@
 {
  "format": 1,
  "app": "v2.30",
+ "av": {
+  "seite": "A",
+  "karten": [
+   "gelb",
+   "lila",
+   "autogramm",
+   "rand"
+  ]
+ },
  "id": "rmy8m3cxdp910",
  "art": "av",
  "name": "Ausverkauft",
@@ -61,5 +70,5 @@
  "ende": false,
  "endeStand": 0,
  "gespeichert": false,
- "stand": 1798543047217
+ "stand": 1798543054888
 }
