@@ -1,6 +1,15 @@
 {
  "format": 1,
  "app": "v2.29",
+ "av": {
+  "seite": "A",
+  "karten": [
+   "gelb",
+   "rot",
+   "hinter",
+   "gruppen"
+  ]
+ },
  "id": "rmy8ipkt4njzi",
  "art": "av",
  "name": "Ausverkauft",
@@ -61,5 +70,5 @@
  "ende": false,
  "endeStand": 0,
  "gespeichert": false,
- "stand": 1798537365400
+ "stand": 1798537415717
 }
