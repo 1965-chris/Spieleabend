@@ -1,6 +1,15 @@
 {
  "format": 1,
  "app": "v2.30",
+ "av": {
+  "seite": "A",
+  "karten": [
+   "gelb",
+   "lila",
+   "autogramm",
+   "gruppen"
+  ]
+ },
  "id": "rmy8li3e6mfvy",
  "art": "av",
  "name": "Ausverkauft",
@@ -18,14 +27,14 @@
    "farbe": "#2F6FDE"
   },
   {
-   "pid": "pmvl9l3p8z309",
-   "name": "Christian",
-   "farbe": "#2F6FDE"
-  },
-  {
    "pid": "pmvlefhlltfpt",
    "name": "Petra",
    "farbe": "#2E9E5B"
+  },
+  {
+   "pid": "pmvl9l3p8z309",
+   "name": "Christian",
+   "farbe": "#2F6FDE"
   },
   {
    "pid": "pmvlefhlltxh1",
@@ -75,5 +84,5 @@
  "ende": false,
  "endeStand": 0,
  "gespeichert": false,
- "stand": 1798542055086
+ "stand": 1798542072182
 }
