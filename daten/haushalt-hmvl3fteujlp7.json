@@ -2888,11 +2888,11 @@
  ],
  "live": {
   "gmvlch98lgubm": {
-   "sid": "smvmpi5egc06c",
+   "sid": "smvmo8ih7nf7b",
    "shid": "hmvl3fteujlp7",
-   "name": "Dixit",
+   "name": "Phase 10",
    "w": {
-    "art": "dixit"
+    "art": "phase10"
    },
    "mit": [
     {
@@ -2906,63 +2906,21 @@
      "farbe": "#2F6FDE"
     },
     {
-     "pid": "pmvlefhlltfpt",
-     "name": "Petra",
-     "farbe": "#8E97A3"
-    },
-    {
      "pid": "pmvlefhlltxh1",
      "name": "Rolf",
      "farbe": "#2E9E4F"
     }
    ],
-   "runden": [
-    {
-     "erz": "pmvl9layukjpl",
-     "tipps": {
-      "pmvl9l3p8z309": "pmvl9layukjpl",
-      "pmvlefhlltfpt": "pmvl9layukjpl",
-      "pmvlefhlltxh1": "pmvl9l3p8z309"
-     },
-     "p": {
-      "pmvl9layukjpl": 3,
-      "pmvl9l3p8z309": 4,
-      "pmvlefhlltfpt": 3,
-      "pmvlefhlltxh1": 0
-     }
-    },
-    {
-     "erz": "pmvl9l3p8z309",
-     "tipps": {
-      "pmvl9layukjpl": "pmvl9l3p8z309",
-      "pmvlefhlltfpt": "pmvl9layukjpl",
-      "pmvlefhlltxh1": "pmvlefhlltfpt"
-     },
-     "p": {
-      "pmvl9layukjpl": 4,
-      "pmvl9l3p8z309": 3,
-      "pmvlefhlltfpt": 1,
-      "pmvlefhlltxh1": 0
-     }
-    }
-   ],
+   "runden": [],
    "plaetze": [],
    "gewinner": [],
    "ende": false,
    "datum": "2026-12-29",
-   "start": 1798532274612,
+   "start": 1798534076212,
    "kreis": "kmvl9jqd69inu",
    "blatt": {},
-   "erw": [
-    "revelations"
-   ],
-   "dx": {
-    "erz": 2,
-    "tipps": {},
-    "ziel": 30
-   },
    "hid": "hmvl3fteujlp7",
-   "stand": 1798534041294
+   "stand": 1798534076214
   },
   "gmvlch98lgubm-1798382939002": {
    "sid": "smvma0zpe7ly8",
@@ -3062,8 +3020,81 @@
    "stand": 1798534041294
   },
   "gmvlch98lgubm-1798532274612": {
-   "aus": true,
-   "stand": 1798534041294
+   "sid": "smvmpi5egc06c",
+   "shid": "hmvl3fteujlp7",
+   "name": "Dixit",
+   "w": {
+    "art": "dixit"
+   },
+   "mit": [
+    {
+     "pid": "pmvl9layukjpl",
+     "name": "Birgit",
+     "farbe": "#D93636"
+    },
+    {
+     "pid": "pmvl9l3p8z309",
+     "name": "Christian",
+     "farbe": "#2F6FDE"
+    },
+    {
+     "pid": "pmvlefhlltfpt",
+     "name": "Petra",
+     "farbe": "#8E97A3"
+    },
+    {
+     "pid": "pmvlefhlltxh1",
+     "name": "Rolf",
+     "farbe": "#2E9E4F"
+    }
+   ],
+   "runden": [
+    {
+     "erz": "pmvl9layukjpl",
+     "tipps": {
+      "pmvl9l3p8z309": "pmvl9layukjpl",
+      "pmvlefhlltfpt": "pmvl9layukjpl",
+      "pmvlefhlltxh1": "pmvl9l3p8z309"
+     },
+     "p": {
+      "pmvl9layukjpl": 3,
+      "pmvl9l3p8z309": 4,
+      "pmvlefhlltfpt": 3,
+      "pmvlefhlltxh1": 0
+     }
+    },
+    {
+     "erz": "pmvl9l3p8z309",
+     "tipps": {
+      "pmvl9layukjpl": "pmvl9l3p8z309",
+      "pmvlefhlltfpt": "pmvl9layukjpl",
+      "pmvlefhlltxh1": "pmvlefhlltfpt"
+     },
+     "p": {
+      "pmvl9layukjpl": 4,
+      "pmvl9l3p8z309": 3,
+      "pmvlefhlltfpt": 1,
+      "pmvlefhlltxh1": 0
+     }
+    }
+   ],
+   "plaetze": [],
+   "gewinner": [],
+   "ende": false,
+   "datum": "2026-12-29",
+   "start": 1798532274612,
+   "kreis": "kmvl9jqd69inu",
+   "blatt": {},
+   "erw": [
+    "revelations"
+   ],
+   "dx": {
+    "erz": 2,
+    "tipps": {},
+    "ziel": 30
+   },
+   "hid": "hmvl3fteujlp7",
+   "stand": 1798534076214
   }
  },
  "geloescht": {
