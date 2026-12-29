@@ -1,12 +1,18 @@
 {
  "format": 1,
- "app": "v2.02",
+ "app": "v2.28",
  "id": "hmw7zmlanegf0",
  "name": "Familie Mättig Berlin",
  "farbe": "#E0A100",
  "stand": 1794151748687,
  "spiele": [],
- "spieler": [],
+ "spieler": [
+  {
+   "id": "pmy8i9zwao2vk",
+   "name": "Hans-Jörg",
+   "stand": 1798536638458
+  }
+ ],
  "geraete": [
   {
    "id": "gmvlci8srx8ih",
