@@ -2668,7 +2668,7 @@
    "app": true,
    "version": "v2.28",
    "erst": 1792864131177,
-   "zuletzt": 1798534092485,
+   "zuletzt": 1798534188691,
    "name": "iPhone 16pro Max / Christian",
    "nameStand": 1792941230430,
    "push": {
@@ -2888,57 +2888,6 @@
  ],
  "live": {
   "gmvlch98lgubm": {
-   "sid": "smvmo8ih7nf7b",
-   "shid": "hmvl3fteujlp7",
-   "name": "Phase 10",
-   "w": {
-    "art": "phase10"
-   },
-   "mit": [
-    {
-     "pid": "pmvl9layukjpl",
-     "name": "Birgit",
-     "farbe": "#D93636"
-    },
-    {
-     "pid": "pmvl9l3p8z309",
-     "name": "Christian",
-     "farbe": "#2F6FDE"
-    },
-    {
-     "pid": "pmvlefhlltxh1",
-     "name": "Rolf",
-     "farbe": "#2E9E4F"
-    }
-   ],
-   "runden": [
-    {
-     "pmvl9layukjpl": {
-      "ok": true,
-      "p": 0
-     },
-     "pmvl9l3p8z309": {
-      "ok": false,
-      "p": 60
-     },
-     "pmvlefhlltxh1": {
-      "ok": false,
-      "p": 50
-     }
-    }
-   ],
-   "plaetze": [],
-   "gewinner": [],
-   "ende": false,
-   "datum": "2026-12-29",
-   "start": 1798534076212,
-   "kreis": "kmvl9jqd69inu",
-   "blatt": {},
-   "p10": {},
-   "hid": "hmvl3fteujlp7",
-   "stand": 1798534149780
-  },
-  "gmvlch98lgubm-1798382939002": {
    "sid": "smvma0zpe7ly8",
    "shid": "hmvlefhlj93r0",
    "name": "Cabo",
@@ -3033,7 +2982,11 @@
    "ueb": 1,
    "uebWer": "Christian",
    "hid": "hmvl3fteujlp7",
-   "stand": 1798534041294
+   "stand": 1798534186805
+  },
+  "gmvlch98lgubm-1798382939002": {
+   "aus": true,
+   "stand": 1798534186805
   },
   "gmvlch98lgubm-1798532274612": {
    "sid": "smvmpi5egc06c",
@@ -3111,6 +3064,57 @@
    },
    "hid": "hmvl3fteujlp7",
    "stand": 1798534076214
+  },
+  "gmvlch98lgubm-1798534076212": {
+   "sid": "smvmo8ih7nf7b",
+   "shid": "hmvl3fteujlp7",
+   "name": "Phase 10",
+   "w": {
+    "art": "phase10"
+   },
+   "mit": [
+    {
+     "pid": "pmvl9layukjpl",
+     "name": "Birgit",
+     "farbe": "#D93636"
+    },
+    {
+     "pid": "pmvl9l3p8z309",
+     "name": "Christian",
+     "farbe": "#2F6FDE"
+    },
+    {
+     "pid": "pmvlefhlltxh1",
+     "name": "Rolf",
+     "farbe": "#2E9E4F"
+    }
+   ],
+   "runden": [
+    {
+     "pmvl9layukjpl": {
+      "ok": true,
+      "p": 0
+     },
+     "pmvl9l3p8z309": {
+      "ok": false,
+      "p": 60
+     },
+     "pmvlefhlltxh1": {
+      "ok": false,
+      "p": 50
+     }
+    }
+   ],
+   "plaetze": [],
+   "gewinner": [],
+   "ende": false,
+   "datum": "2026-12-29",
+   "start": 1798534076212,
+   "kreis": "kmvl9jqd69inu",
+   "blatt": {},
+   "p10": {},
+   "hid": "hmvl3fteujlp7",
+   "stand": 1798534186805
   }
  },
  "geloescht": {
