@@ -2911,7 +2911,22 @@
      "farbe": "#2E9E4F"
     }
    ],
-   "runden": [],
+   "runden": [
+    {
+     "pmvl9layukjpl": {
+      "ok": true,
+      "p": 0
+     },
+     "pmvl9l3p8z309": {
+      "ok": false,
+      "p": 60
+     },
+     "pmvlefhlltxh1": {
+      "ok": false,
+      "p": 50
+     }
+    }
+   ],
    "plaetze": [],
    "gewinner": [],
    "ende": false,
@@ -2919,20 +2934,9 @@
    "start": 1798534076212,
    "kreis": "kmvl9jqd69inu",
    "blatt": {},
-   "p10": {
-    "pmvl9layukjpl": {
-     "p": "",
-     "ok": true
-    },
-    "pmvl9l3p8z309": {
-     "p": ""
-    },
-    "pmvlefhlltxh1": {
-     "p": ""
-    }
-   },
+   "p10": {},
    "hid": "hmvl3fteujlp7",
-   "stand": 1798534090441
+   "stand": 1798534149780
   },
   "gmvlch98lgubm-1798382939002": {
    "sid": "smvma0zpe7ly8",
