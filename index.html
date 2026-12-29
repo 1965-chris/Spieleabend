@@ -1017,6 +1017,86 @@ details summary{cursor:pointer;color:var(--filz);font-weight:600;font-size:14.5p
 .gsc-summe span{min-width:36px;padding:4px 6px;border-radius:8px;background:var(--c, #333);color:#1b1d22;font-family:var(--rund);font-weight:800;text-align:center}
 .gsc-summe span.fuchs{background:#c8372d;color:#fff}
 .gsc-summe b{font-family:var(--rund);font-size:24px;color:#fff;margin-left:4px}
+/* Ausverkauft */
+.av-schritt{display:flex;align-items:center;gap:8px;margin:12px 0 7px;font-weight:700;font-size:15px}
+.av-schritt i{flex:none;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;background:#3a3f49;color:#fff;font-style:normal;font-size:13px}
+.av-schritt.ok i{background:#4cc35a;color:#10131a}
+.av-schritt small{color:#aab0bb;font-weight:500;font-size:12.5px}
+.av-wahl{display:grid;grid-template-columns:repeat(7,1fr);gap:5px}
+.av-wahl > div{display:grid;gap:4px;padding:3px;border-radius:12px;background:#262a32}
+.av-wahl > div.weg{opacity:.38}
+.av-w{min-width:0;height:42px;padding:0;border:2px solid transparent;border-radius:9px;background:#fff;color:#1d2a4d;font:inherit;font-family:var(--rund);font-weight:800;font-size:16px;display:grid;place-items:center;cursor:pointer}
+.av-w.p{background:#f0d48a;height:36px}
+.av-w.an{border-color:#4cc35a;background:#4cc35a;color:#10131a}
+.av-w.war{border-color:#5b8fc9}
+.av-bunt{width:20px;height:20px;border-radius:50%;background:conic-gradient(#e2505f 0 25%,#dba637 0 50%,#3f979b 0 75%,#9068d6 0)}
+.av-wtext{min-height:32px}
+.av-wtext b{color:#eef0f4}
+.av-tickets{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.av-ticket{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;padding:7px 6px 9px;border-radius:12px;background:color-mix(in srgb,var(--c) 30%,#1b1e24);border:2px solid var(--c)}
+.av-ticket > b{align-self:flex-start;font-size:12.5px;color:#fff}
+.av-kreise{display:grid;gap:3px}
+.av-k{width:34px;height:34px;padding:0;border-radius:8px;border:0;background:#fff;position:relative;cursor:pointer;display:inline-block;vertical-align:middle}
+.av-k:disabled{cursor:default}
+.av-k::after{content:"";position:absolute;inset:4px;border-radius:50%;border:2px solid #a9b0bc}
+.av-k.ich::after{background:#2f6fde;border-color:#2f6fde}
+.av-k.er::after{background:#23262d;border-color:#23262d}
+.av-k.neu{box-shadow:0 0 0 3px #4cc35a}
+.av-leg{display:flex;align-items:center;gap:6px}
+.av-leg .av-k{width:18px;height:18px;border-radius:5px}.av-leg .av-k::after{inset:2px}
+.av-leg .av-k.er{margin-left:10px}
+.av-saal{padding:10px 6px}
+.av-saal h3,.av-saal .av-schritt{padding:0 4px}
+.av-theater{padding:2px 2px 0}
+.av-theater.mit-r{padding-left:17px}
+.av-plan{position:relative;display:grid;grid-template-columns:repeat(12,1fr);user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+.av-theater.mit-s .av-plan{margin-bottom:17px}
+.av-s{position:relative;aspect-ratio:1;min-width:0;padding:0;border:0 solid #10131a;border-radius:0;background:var(--sf);cursor:pointer;-webkit-tap-highlight-color:transparent}
+.av-s.leer{background:transparent;cursor:default}
+.av-s.f0{--sf:#dba637}.av-s.f1{--sf:#3f979b}.av-s.f2{--sf:#9068d6}.av-s.f3{--sf:#e2505f}
+.av-s:not(.leer)::before{content:"";position:absolute;inset:0;border:1px solid rgba(16,19,26,.35)}
+.av-s.ko{border-top-width:2px}.av-s.kr{border-right-width:2px}.av-s.ku{border-bottom-width:2px}.av-s.kl{border-left-width:2px}
+.av-s.bes{background:color-mix(in srgb,var(--sf) 42%,#10131a)}
+.av-s.bes::after{content:"";position:absolute;inset:12%;border-radius:50%;border:2.5px solid #fff;background:rgba(255,255,255,.16)}
+.av-s.bes.zuletzt::after{border-color:#8fd0ff}
+.av-s.form{z-index:1;touch-action:none;cursor:grab;background:#35c45c}
+.av-s.form::after{content:"";position:absolute;inset:12%;border-radius:50%;border:2.5px solid #fff;background:rgba(255,255,255,.25)}
+.av-s.form.blass{background:color-mix(in srgb,#ffb4b4 60%,var(--sf,#444))}
+.av-s.form.nein{background:repeating-linear-gradient(45deg,#c81e2d 0 5px,#8e1420 5px 10px)}
+.av-s.extra{z-index:1;background:#8fe0a4}
+.av-s.extra::after{content:"+";position:absolute;inset:0;display:grid;place-items:center;font-weight:900;font-size:20px;color:#10131a}
+.av-z,.av-fan{position:absolute;z-index:1;font-style:normal;line-height:1;color:#fff;text-shadow:0 0 2px #000;pointer-events:none}
+.av-z{left:2px;top:0;font-size:13px;font-weight:900}
+.av-fan{right:1px;bottom:1px;padding:1px 2px;border-radius:3px;background:rgba(255,255,255,.88);color:#10131a;text-shadow:none;font-size:9px}
+.av-hi{position:absolute;left:50%;top:50%;width:5px;height:5px;margin:-2.5px;border-radius:50%;background:#10131a;pointer-events:none}
+.av-gruppe,.av-saeule{position:absolute;z-index:2;transform:translate(-50%,-50%);pointer-events:none}
+.av-gruppe i{display:block;width:14px;height:14px;border-radius:50%;border:2.5px solid #fff;box-shadow:0 0 0 1.5px #10131a}
+.av-saeule svg{display:block;width:16px;height:18px;fill:#eef0f4;stroke:#10131a;stroke-width:1.2}
+.av-kr,.av-ks{position:absolute;width:10px;height:10px;border:1.5px solid #9aa1ad;border-radius:2px}
+.av-kr{left:-15px;margin-top:-5px}.av-ks{bottom:-15px;margin-left:-5px}
+.av-kr.an,.av-ks.an{background:#4cc35a;border-color:#4cc35a}
+.av-buehne{margin:6px auto 0;width:60%;padding:2px 0;border-radius:4px 4px 12px 12px;background:#5a1f2a;color:#f3d9b0;font-size:12px;text-align:center;letter-spacing:.08em}
+.av-meldung{margin:10px 4px;padding:9px 12px;border-radius:12px;font-weight:700;font-size:14.5px;background:#262a32}
+.av-meldung.ja{background:#17402180;color:#8fe0a4}.av-meldung.nein{background:#4a1820;color:#ffb3b3}
+.av-steuer{display:flex;justify-content:center;gap:8px;margin:0 0 10px}
+.av-streit{margin:8px 0;padding:8px 10px;border-radius:10px;background:#3a2f0b;color:#f2d98a;font-size:13.5px}
+.av-frage{margin:14px 0 6px;font-weight:700}.av-frage small{display:block;font-weight:500;color:#aab0bb;font-size:13px}
+.av-wahl2{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:4px 0 10px}
+.av-knopf,.av-karte{min-height:44px;padding:6px 10px;border-radius:12px;border:1.5px solid #3a3f49;background:#262a32;color:#eef0f4;font:inherit;font-weight:650;cursor:pointer}
+.av-knopf.an,.av-karte.an{border-color:#4cc35a;background:#1f3a27}
+.av-knopf:disabled{opacity:.45}
+.av-karten{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:5px}
+.av-karte{position:relative;text-align:left;font-size:14px;line-height:1.25;hyphens:auto}
+.av-karte small{display:block;color:#aab0bb;font-weight:500;font-size:12px;margin-top:2px}
+.av-karte em{float:right;margin:0 0 0 6px;width:24px;height:24px;border-radius:7px;display:grid;place-items:center;background:#4cc35a;color:#10131a;font-style:normal;font-weight:800}
+.av-sitz > div{display:flex;align-items:center;gap:8px;padding:4px 0}.av-sitz span{flex:1}
+.av-details{display:block}
+.av-details summary{display:flex;justify-content:space-between;font-weight:700;cursor:pointer;min-height:28px;align-items:center}
+.av-details summary b,.av-werte b{font-family:var(--rund)}
+.av-werte{display:grid;grid-template-columns:1fr auto;gap:7px 12px;margin-top:8px;font-size:14px}
+.av-werte small{display:block;color:#aab0bb;font-size:12.5px}
+.av-werte b{text-align:right;font-size:17px}
+@media (min-width:700px){ .av-theater{max-width:520px;margin-inline:auto} }
 .gsc-fuss{display:flex;gap:8px;margin:14px 12px 0}
 .gsc-fuss .knopf{flex:1}
 .gsc-unten{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:10px 14px 0}
@@ -1291,7 +1371,7 @@ details summary{cursor:pointer;color:var(--filz);font-weight:600;font-size:14.5p
    Daten:  daten/haushalt-<id>.json  (eine Datei pro Haushalt)
    Fotos:  bilder/<spiel>-<zeit>.jpg (eine Datei pro Foto)
    ===================================================================== */
-const VERSION = 'v2.28';
+const VERSION = 'v2.29';
 /* Erhöht sich, wenn neue Angaben dazukommen (2 = Mitspieler). Dann holt jedes Gerät einmal alle Dateien neu,
    damit nichts fehlt, was eine ältere App-Version beim Laden weggelassen hat. */
 const DATENSTAND = 2;
@@ -1347,6 +1427,8 @@ const SPEZIAL = [
     passt:n => azPasst(n) },
   { k:'azb', t:'Azul-Block (Seite B, graue Wand)', min:1, max:4, b:'Die graue Rückseite: jede Fliese frei in ihre Reihe legen – jede Farbe nur einmal pro Reihe und Spalte. Gewertet wird wie auf Seite A.',
     passt:n => azPasst(n) },
+  { k:'av', t:'Ausverkauft-Block', min:1, max:6, b:'Gespielt wird wie immer auf dem Tisch. Jeder führt sein Theater auf dem Handy mit: Die App zeigt das Tableau, das gerade dran ist, prüft Kreis und Form, bevor du einkreist, und wertet am Ende alles aus.',
+    passt:n => n.startsWith('ausverkauft') },
   { k:'qwixx', t:'Qwixx-Auswertung', min:1, b:'Am Ende je Farbe die Kreuze und die Fehlwürfe eintragen – die App rechnet die Punkte aus.',
     passt:n => n.includes('qwixx') },
   { k:'gsc', t:'Ganz-schön-clever-Block', min:1, max:4, b:'Der Original-Block zum Antippen: Kreuze und Zahlen eintragen, die App prüft die Regeln, zeigt offene Boni, zählt Neuwürfe, +1 und Füchse – und rechnet alles aus.',
@@ -2396,7 +2478,7 @@ async function sync(anlass){
       if (m.laeuft) continue;
       const fern = await rundeLesen(id);
       if (!fern.daten) continue;
-      D.runden[id] = D.runden[id] ? rundeMischen(D.runden[id], fern.daten) : rundeNorm(fern.daten);
+      D.runden[id] = D.runden[id] ? rundeMischen(D.runden[id], fern.daten) : rundeNorm(fern.daten); blattAuffrischen(id);
       m.sha = fern.sha; m.etag = fern.etag; m.aufServer = true; neuZeichnen = true;
     }
     if (liste.size || liste.termine.size){
@@ -6446,7 +6528,7 @@ async function rundeHochladen(id){
       if (res.status === 409 || res.status === 422){
         // Ein anderes Gerät war schneller: frischen Stand holen, zusammenführen, nochmal
         const fern = await rundeLesen(id);
-        if (fern.daten){ D.runden[id] = rundeMischen(D.runden[id], fern.daten); m.sha = fern.sha; gemischt = true; }
+        if (fern.daten){ D.runden[id] = rundeMischen(D.runden[id], fern.daten); m.sha = fern.sha; gemischt = true; blattAuffrischen(id); }
         else if (m.aufServer){ delete D.runden[id]; delete D.metaR[id]; speichern(); return true; }
         else m.sha = null;
         speichern(); await warte(120 + Math.random() * 380); continue;
@@ -6477,6 +6559,8 @@ async function rundeAbrufen(id){
   m.sha = fern.sha; m.aufServer = true; speichern();
   return true;
 }
+/* Kam beim Abgleich etwas von den anderen dazu, das offene Blatt neu zeichnen */
+function blattAuffrischen(id){ if (LIVE && LIVE.id === id) setTimeout(gscNeuZeichnen, 0); }
 const LIVE_T = { timer:null };
 function rundeBald(id){ clearTimeout(LIVE_T.timer); LIVE_T.timer = setTimeout(() => rundeSofort(id), 600); }
 async function rundeSofort(id){
@@ -6509,7 +6593,7 @@ async function rundenAufraeumen(){
 }
 function gscDarf(r, pid){ const b = r.blaetter[pid]; return r.modus === 'eins' || (!!b && b.geraet === E.geraetId); }
 /* Stand eines Blatts – je nach Spiel (Ganz schön clever oder Clever 4ever) */
-function liveStand(r, pid){ const log = ((r.blaetter || {})[pid] || { log:[] }).log; return CF[r.art] ? CF[r.art].stand(log) : gscStand(log); }
+function liveStand(r, pid){ if (CF[r.art] && CF[r.art].standR) return CF[r.art].standR(r, pid); const log = ((r.blaetter || {})[pid] || { log:[] }).log; return CF[r.art] ? CF[r.art].stand(log) : gscStand(log); }
 function liveAnleitung(r){
   if (!r || !funktionAn('anleitung')) return '';
   const sp = spielFinden(r.sid), a = sp ? anleitungFuer(sp, r.name) : null;
@@ -6587,8 +6671,10 @@ function gscStarten({ sp, mit, modus, ich, kreis, art = 'gsc' }){
 let GSCUI = null;
 function gscNeuZeichnen(){
   if (!GSCUI || !GSCUI.s.isConnected) return;
+  if (GSCUI.zieht){ GSCUI.spaeter = true; return; }      // gerade wird eine Form geschoben – danach neu zeichnen
   const el = $('[data-gsc-inhalt]', GSCUI.s), oben = GSCUI.s.scrollTop;
   el.innerHTML = gscHtml(); el.dataset.art = (D.runden[(LIVE || {}).id] || {}).art || ''; GSCUI.s.scrollTop = oben;
+  const def = CF[el.dataset.art]; if (def && def.nachher) def.nachher();
 }
 function gscZeigen(){
   if (!LIVE || !D.runden[LIVE.id]) return;
@@ -6680,6 +6766,7 @@ function gscHtml(){
 function liveSieger(r){
   const def = CF[r.art], tb = def && def.gleichstand, z = r.mit.map(x => ({ x, s:liveStand(r, x.pid) }));
   const best = z.length ? Math.max(...z.map(a => a.s.punkte.gesamt)) : 0;
+  const eigen = def && def.sieger ? def.sieger(r) : null; if (eigen) return { best, sieger:eigen, grund:'' };
   let sieger = z.filter(a => a.s.punkte.gesamt === best), grund = '';
   if (tb && sieger.length > 1){ const m = Math.max(...sieger.map(a => tb(a.s))), neu = sieger.filter(a => tb(a.s) === m); if (neu.length < sieger.length){ sieger = neu; grund = def.gleichstandText || ''; } }
   return { best, sieger:sieger.map(a => a.x.pid), grund };
@@ -6693,7 +6780,7 @@ function gscErgebnisHtml(r){
   return `<section class="gsc-bereich" style="--c:#4cc35a"><h3>Spielende</h3>
     <div class="pb-tabelle-rahmen"><table class="gsc-tabelle"><thead><tr><th></th>${farben.map(([, t, c]) => `<th${c ? ` style="color:var(--${c})"` : ''}>${t}</th>`).join('')}<th>Σ</th></tr></thead>
     <tbody>${zeilen.map(({ x, s }) => { const p = s.punkte; return `<tr><td>${sieger.includes(x.pid) ? '👑 ' : ''}${esc(x.name)}</td>${farben.map(([k]) => `<td>${p[k]}</td>`).join('')}<td><b>${p.gesamt}</b></td></tr>`; }).join('')}</tbody></table></div>
-    <p style="text-align:center;font-size:18px;margin:12px 0">🏆 ${esc(zeilen.filter(z => sieger.includes(z.x.pid)).map(z => z.x.name).join(', '))} mit ${best} Punkten${grund ? ` <small style="display:block;font-size:13px;opacity:.8">Gleichstand – entschieden durch ${esc(grund)}</small>` : ''}</p>
+    ${sieger.length ? '' : '<!--'}<p style="text-align:center;font-size:18px;margin:12px 0">🏆 ${esc(zeilen.filter(z => sieger.includes(z.x.pid)).map(z => z.x.name).join(', '))} mit ${best} Punkten${grund ? ` <small style="display:block;font-size:13px;opacity:.8">Gleichstand – entschieden durch ${esc(grund)}</small>` : ''}</p>${sieger.length ? '' : '-->'}
     ${r.gespeichert ? '<p class="gsc-klein" style="text-align:center">✓ Das Ergebnis ist gespeichert.</p>'
       : '<button type="button" class="knopf breit" data-gsc="speichern">Ergebnis speichern</button><button type="button" class="knopf rahmen breit" data-gsc="weiterspielen" style="margin-top:8px">Doch weiterspielen</button>'}
     <button type="button" class="knopf ${r.gespeichert ? '' : 'rahmen '}breit" data-gsc="fertig" style="margin-top:8px">Schließen</button></section>`;
@@ -6703,7 +6790,7 @@ function gscEintragen(a){
   const r = LIVE && D.runden[LIVE.id]; if (!r) return false;
   const pid = GSCUI.pid; if (!gscDarf(r, pid) || r.ende) return false;
   const bl = r.blaetter[pid] || (r.blaetter[pid] = { log:[{ t:'runde' }], stand:0, geraet:E.geraetId });
-  const def = CF[r.art], stand = def ? def.stand : gscStand;
+  const def = CF[r.art], stand = def && def.standR ? () => def.standR(r, pid) : def ? def.stand : gscStand;
   const vorher = stand(bl.log), fehler = (def ? def.fehler : gscFehler)(vorher, a);
   if (fehler){ toast(fehler, 'fehler'); return false; }
   bl.log = [...bl.log, Object.fromEntries(Object.entries(a).filter(([, v]) => v !== undefined && v !== null && v !== ''))];
@@ -6758,7 +6845,8 @@ function gscBonusEinloesen(id){
   ws.addEventListener('click', e => { const b = e.target.closest('[data-ziel]'); if (!b) return; const [art, f] = b.dataset.ziel.split('|'); ws.schliessen(); setTimeout(() => ausfuehren(art, f, 6), 230); });
 }
 async function gscKlick(e){
-  const r = LIVE && D.runden[LIVE.id]; if (!r || !GSCUI) return;
+  let r = LIVE && D.runden[LIVE.id]; if (!r || !GSCUI) return;
+  const id0 = r.id, frisch = () => (r = D.runden[id0]);                      // nach einer Rückfrage: der Abgleich kann die Partie inzwischen ersetzt haben
   const tab = e.target.closest('[data-gsc-tab]');
   if (tab){
     GSCUI.pid = tab.dataset.gscTab; GSCUI.modus = null;
@@ -6800,19 +6888,19 @@ async function gscKlick(e){
     bl.log = bl.log.slice(0, -1); bl.stand = Date.now(); GSCUI.modus = null; gscGeaendert(r, 'Rückgängig'); return;
   }
   if (was === 'auswerten'){
-    if (!await frage('Spielende?', 'Die Blätter aller Spieler werden ausgewertet. Mit „Doch weiterspielen“ geht es danach noch weiter.', 'Auswerten', false)) return;
+    if (!await frage('Spielende?', 'Die Blätter aller Spieler werden ausgewertet. Mit „Doch weiterspielen“ geht es danach noch weiter.', 'Auswerten', false) || !frisch()) return;
     r.ende = true; r.endeStand = Date.now(); r.stand = Date.now(); gscGeaendert(r, 'Spielende'); return;
   }
   if (was === 'weiterspielen'){ r.ende = false; r.endeStand = Date.now(); r.stand = Date.now(); gscGeaendert(r, 'weiter'); return; }
   if (was === 'speichern'){ gscErgebnisSpeichern(r); return; }
   if (was === 'fertig'){
-    if (!r.gespeichert && !await frage('Ohne Speichern schließen?', 'Das Ergebnis ist noch nicht gespeichert.', 'Trotzdem schließen')) return;
+    if (!r.gespeichert && !await frage('Ohne Speichern schließen?', 'Das Ergebnis ist noch nicht gespeichert.', 'Trotzdem schließen') || !frisch()) return;
     LIVE = null; liveSpeichern();
     if (r.lokal) delete D.runden[r.id];
     speichern(); GSCUI.s.schliessen(); renderAlles(); return;
   }
   if (was === 'verlassen'){
-    if (!await frage('Nicht mehr mitspielen?', `Das Blatt von ${name} bleibt erhalten – ein anderes Gerät kann es übernehmen.`, 'Verlassen')) return;
+    if (!await frage('Nicht mehr mitspielen?', `Das Blatt von ${name} bleibt erhalten – ein anderes Gerät kann es übernehmen.`, 'Verlassen') || !frisch()) return;
     const b = r.blaetter[LIVE.pid]; if (b && b.geraet === E.geraetId){ b.geraet = ''; b.stand = Date.now(); gscGeaendert(r, 'verlassen'); }
     LIVE = null; liveSpeichern(); GSCUI.s.schliessen(); renderAlles(); return;
   }
@@ -6831,7 +6919,7 @@ function gscErgebnisSpeichern(r){
   mein.partien = [...(mein.partien || []).filter(x => !(x.datum === p.datum && nameSchluessel(x.name) === k && !x.gewinner.length && !(x.mit || []).length)), p];
   markiere(mein.id, `${r.name} gespielt`);
   r.gespeichert = true; r.stand = Date.now();
-  toast(`Gespeichert – 🏆 ${p.gewinner.map(spielerName).join(', ')}`);
+  toast(p.gewinner.length ? `Gespeichert – 🏆 ${p.gewinner.map(spielerName).join(', ')}` : 'Gespeichert');
   gscGeaendert(r, 'Ergebnis gespeichert'); syncBald();
 }
 
@@ -7654,6 +7742,416 @@ for (const [art, block] of [['az', 'Azul-Block (Seite A)'], ['azb', 'Azul-Block 
   fehler:(st, a) => azFehler(art, st, a), html:azHtml, klickGanz:azKlick, farben:[],
   spalten:[['leiste', 'Leiste', ''], ['reihen', 'Reihen', ''], ['spalten', 'Spalten', ''], ['farben', 'Farben', '']],
   gleichstand:st => st.volleReihen, gleichstandText:'mehr volle Reihen' };
+
+/* ---------- Ausverkauft (Share & Write): Kontrolle und Auswertung ----------
+   Jeder führt sein Theater mit; zwischen zwei Nachbarn liegt je ein Tableau. Runde 1, 3, 5 … ist das rechte dran, sonst das linke.
+   Was der Nachbar darauf ausgemalt hat, kommt aus dessen Blatt – führt er keins, tippt man es selbst an ({ t:'nb' }). */
+const AV_FARBEN = [
+  { k:'gelb', t:'Gelb', von:'gelben', wer:'Allgemeines Publikum', c:'#dba637' }, { k:'gruen', t:'Grün', von:'grünen', wer:'Presse', c:'#3f979b' },
+  { k:'lila', t:'Lila', von:'lila', wer:'Prominente', c:'#9068d6' }, { k:'rot', t:'Rot', von:'roten', wer:'Politiker', c:'#e2505f' }];
+const AV_TICKET = ['xxx/.xx/xxx', 'xxxx/xxxx', '.xx/xxx/xxx', '.xx./xxxx/.xx.'].map(t => t.split('/').flatMap((z, r) => [...z].flatMap((x, c) => x === 'x' ? [[r, c]] : [])));
+const AV_WAHL = [['drehen', 1], ['drehen', 1], ['farbe', 2], ['farbe', 2], ['zusatz', 2], ['einzel', 3], ['doppel', 3]].map(([f, p]) => ({ f, p }));
+const AV_FAEHIG = {
+  drehen:{ z:'↻', t:'Drehen und spiegeln', b:'Du darfst die Form drehen und spiegeln.' },
+  farbe:{ z:'<i class="av-bunt"></i>', t:'Keine Farbbeschränkung', b:'Die Form darf überall hin, die Farbe des Tickets ist egal.' },
+  zusatz:{ z:'+▫', t:'Zusatz-Platz', b:'Ein Platz mehr, der direkt an die Form grenzt (nicht schräg) – Farbe egal.' },
+  einzel:{ z:'+1', t:'Einzelplatz', b:'Zusätzlich ein einzelner Platz, wo du willst.' },
+  doppel:{ z:'×2', t:'Doppelreservierung', b:'Auf dem Ticket malst du zwei Kreise aus statt einem.' } };
+/* Sitzpläne von der Bühne weg gelesen: oberste Zeile = hinterste Reihe (0 gelb, 1 grün, 2 lila, 3 rot) */
+const AV_THEATER = {
+  A:{ plan:['...000000...', '.0000000000.', '000011110000', '011111111110', '.1122222211.', '.1122332211.', '.1223333221.', '.1223333221.', '..22333322..', '..23333332..', '..23333332..'],
+    fan:[[5, 2], [5, 3], [5, 8], [5, 9], [6, 1], [6, 4], [6, 7], [6, 10], [7, 1], [7, 4], [7, 7], [7, 10], [8, 2], [8, 3], [8, 4], [8, 7], [8, 8], [8, 9], [9, 2], [9, 5], [9, 6], [9, 9], [10, 2], [10, 5], [10, 6], [10, 9]],
+    saeulen:[[2, 2], [3, 11], [4, 8], [5, 4], [7, 7]], gruppen:[[1, 4], [1, 8], [4, 2], [4, 10], [7, 3], [7, 9], [10, 4], [10, 8]],
+    reihen:[0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10], spalten:[2, 3, 4, 5, 6, 7, 8, 9] },
+  B:{ plan:['00........00', '000......000', '1000....0001', '11000..00011', '111100001111', '222111111222', '222211112222', '333221122333', '.3332222333.', '..33222233..', '...333333...', '....3333....'],
+    fan:[[4, 1], [4, 2], [4, 9], [4, 10], [5, 0], [5, 3], [5, 8], [5, 11], [6, 0], [6, 3], [6, 8], [6, 11], [7, 1], [7, 2], [7, 3], [7, 8], [7, 9], [7, 10], [8, 1], [8, 4], [8, 7], [8, 10], [9, 4], [9, 7], [10, 3], [10, 8]],
+    saeulen:[[1, 11], [4, 4], [5, 7], [7, 2], [9, 8]], gruppen:[[2, 2], [2, 10], [4, 1], [4, 11], [6, 2], [6, 10], [9, 3], [9, 9]],
+    reihen:[2, 3, 4, 5, 6, 7, 8, 9, 10], spalten:[0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11] } };
+for (const th of Object.values(AV_THEATER)){
+  th.zeilen = th.plan.length; th.farbe = th.plan.flatMap(z => [...z].map(x => x === '.' ? -1 : Number(x)));
+  const plaetze = th.farbe.flatMap((f, i) => f >= 0 ? [i] : []);
+  th.plaetze = plaetze; th.fan = new Set(th.fan.map(([r, c]) => r * 12 + c));
+  th.rand = new Set(th.plan.flatMap((z, r) => { const c = [...z].flatMap((x, i) => x === '.' ? [] : [i]); return [r * 12 + c[0], r * 12 + c[c.length - 1]]; }));
+  // Säulen und Gruppen sitzen auf dem Kreuzungspunkt von vier Plätzen
+  const um = ([r, c]) => [[r - 1, c - 1], [r - 1, c], [r, c - 1], [r, c]].map(([a, b]) => a * 12 + b);
+  th.umSaeule = th.saeulen.map(um); th.umGruppe = th.gruppen.map(um);
+  th.hinter = new Set(plaetze.filter(i => th.saeulen.some(([r, c]) => Math.floor(i / 12) < r && (i % 12 === c - 1 || i % 12 === c))));
+}
+const avFreiPunkte = n => n === 0 ? 15 : n <= 5 ? 9 : n <= 10 ? 4 : 0;
+const avFreiKarte = menge => (bes, th, x) => { const n = menge(th).filter(i => !bes.has(i)).length; return { p:avFreiPunkte(n), t:n ? `${n} frei` : 'ausverkauft' }; };
+const AV_KARTEN = [
+  { k:'gelb', s:1, t:'Vorstellung für die Allgemeinheit', b:'Gelber Bereich', w:avFreiKarte(th => th.plaetze.filter(i => th.farbe[i] === 0)) },
+  { k:'gruen', s:1, t:'Bringt es in die Zeitungen!', b:'Grüner Bereich', w:avFreiKarte(th => th.plaetze.filter(i => th.farbe[i] === 1)) },
+  { k:'lila', s:1, t:'Galaabend', b:'Lila Bereich', w:avFreiKarte(th => th.plaetze.filter(i => th.farbe[i] === 2)) },
+  { k:'rot', s:1, t:'Politisches Theater', b:'Roter Bereich', w:avFreiKarte(th => th.plaetze.filter(i => th.farbe[i] === 3)) },
+  { k:'spalten', s:1, t:'Füllt Spalten aus', b:'4 je volle Spalte', w:(bes, th) => { const n = avVoll(bes, th).spalten.length; return { p:n * 4, t:`${n} ${n === 1 ? 'Spalte' : 'Spalten'} voll` }; } },
+  { k:'reihen', s:1, t:'Füllt Reihen aus', b:'3 je volle Reihe', w:(bes, th) => { const n = avVoll(bes, th).reihen.length; return { p:n * 3, t:`${n} ${n === 1 ? 'Reihe' : 'Reihen'} voll` }; } },
+  { k:'autogramm', s:2, t:'Autogrammkarten', b:'Fanplätze', w:avFreiKarte(th => [...th.fan]) },
+  { k:'hinter', s:2, t:'Besetzt die Plätze hinter den Säulen', b:'Hinter den Säulen', w:avFreiKarte(th => [...th.hinter]) },
+  { k:'gruppen', s:2, t:'Gruppen', b:'2 je volle Gruppe', w:(bes, th) => { const n = th.umGruppe.filter(g => g.every(i => bes.has(i))).length; return { p:n * 2, t:`${n} ${n === 1 ? 'Gruppe' : 'Gruppen'} voll` }; } },
+  { k:'um', s:2, t:'Besetzt Plätze um Säulen', b:'1/3/6/10/15', w:(bes, th) => { const n = th.umSaeule.filter(g => g.every(i => bes.has(i))).length; return { p:[0, 1, 3, 6, 10, 15][n], t:`${n} ${n === 1 ? 'Säule' : 'Säulen'} umschlossen` }; } },
+  { k:'rand', s:3, t:'Plätze am Rand', b:'Zickzack-Plätze', w:avFreiKarte(th => [...th.rand]) },
+  { k:'leer', s:3, t:'Leere Bereiche', b:'1 je leerer Bereich', w:(bes, th) => { const n = avTeile(th.plaetze.filter(i => !bes.has(i)).map(i => [Math.floor(i / 12), i % 12])); return { p:n, t:`${n} ${n === 1 ? 'leerer Bereich' : 'leere Bereiche'}` }; } },
+  { k:'quadrat', s:3, t:'Das größte Quadrat', b:'2 × Seitenlänge', w:(bes, th) => { const n = avQuadrat(bes, th); return { p:2 * n, t:`${n} × ${n}` }; } },
+  { k:'kaum', s:3, t:'Kaum besetzter Bereich', b:'1 je Platz im schwächsten Bereich', w:(bes, th) => { const z = [0, 1, 2, 3].map(f => th.plaetze.filter(i => th.farbe[i] === f && bes.has(i)).length), n = Math.min(...z); return { p:n, t:`${AV_FARBEN[z.indexOf(n)].t}: ${n} besetzt` }; } }];
+
+/* In wie viele zusammenhängende Teile zerfallen die Felder? (schräg zählt nicht) */
+function avTeile(zellen){
+  const offen = new Set(zellen.map(z => z.join())); let n = 0;
+  while (offen.size){
+    n++; const stapel = [offen.values().next().value]; offen.delete(stapel[0]);
+    while (stapel.length){ const [r, c] = stapel.pop().split(',').map(Number); for (const x of [[r - 1, c], [r + 1, c], [r, c - 1], [r, c + 1]].map(y => y.join())) if (offen.delete(x)) stapel.push(x); }
+  }
+  return n;
+}
+function avVoll(bes, th){
+  const voll = passt => th.plaetze.filter(passt).every(i => bes.has(i));
+  return { reihen:th.reihen.filter(r => voll(i => Math.floor(i / 12) === r)), spalten:th.spalten.filter(c => voll(i => i % 12 === c)) };
+}
+function avQuadrat(bes, th){
+  const m = Array(th.zeilen * 12).fill(0); let best = 0;
+  for (let i = 0; i < m.length; i++) if (bes.has(i)){ m[i] = i < 12 || i % 12 === 0 ? 1 : 1 + Math.min(m[i - 1], m[i - 12], m[i - 13]); best = Math.max(best, m[i]); }
+  return best;
+}
+const avLog = (r, pid) => ((r.blaetter || {})[pid] || { log:[] }).log;
+const avZuege = (r, pid) => avLog(r, pid).filter(a => a.t === 'zug');
+const avPapier = (r, pid) => avLog(r, pid).reduce((v, a) => a.t === 'papier' ? a.v : v, null);
+const avSeite = runde => runde % 2 ? 'rechts' : 'links';                     // welches Tableau nehme ich in dieser Runde?
+const avNbSeite = runde => runde % 2 ? 'links' : 'rechts';                   // wo malt in dieser Runde ein Nachbar? (Runde 1: der linke nimmt sein rechtes = mein linkes)
+/* r.mit steht in Sitzreihenfolge im Uhrzeigersinn: der Nächste sitzt links von mir */
+function avNachbar(r, pid, seite){ const n = r.mit.length, i = r.mit.findIndex(p => p.pid === pid); return n < 2 ? null : r.mit[(i + (seite === 'links' ? 1 : n - 1)) % n]; }
+function avNbName(r, pid, seite){ const x = avNachbar(r, pid, seite); return x ? x.name : 'Der Konkurrent'; }
+/* Was hat der Nachbar in Runde q auf unserem gemeinsamen Tableau ausgemalt? */
+function avNb(r, pid, q){
+  const x = avNachbar(r, pid, avNbSeite(q)), app = x ? avZuege(r, x.pid)[q - 1] : null, selbst = avLog(r, pid).reduce((v, a) => a.t === 'nb' && a.q === q ? a : v, null);
+  if (app) return { f:app.f, k:app.k, app:true, streit:!!selbst && (selbst.f !== app.f || [...selbst.k].sort().join() !== [...app.k].sort().join()) };
+  return selbst;
+}
+/* Kreise eines Tableaus vor Runde „bis“: 0 frei, 1 meiner, 2 vom Nachbarn */
+function avTableau(r, pid, seite, bis){
+  const t = AV_TICKET.map(x => x.map(() => 0));
+  for (let q = 1; q < bis && q <= 14; q++){
+    if (avNbSeite(q) === seite){ const n = avNb(r, pid, q); if (n) n.k.forEach(i => { t[n.f][i] = 2; }); }
+    else { const z = avZuege(r, pid)[q - 1]; if (z) z.k.forEach(i => { t[z.f][i] = 1; }); }
+  }
+  return t;
+}
+function avStand(r, pid){
+  const z = avZuege(r, pid), av = r.av || {}, th = AV_THEATER[av.seite] || AV_THEATER.A, bes = new Set(z.flatMap(a => [...(a.z || []), ...(a.x != null ? [a.x] : [])]));
+  const runde = Math.min(z.length + 1, 14), fertig = z.length >= 14;
+  let fehlt = 0; for (let q = 1; q <= z.length && !fehlt; q++) if (!avNb(r, pid, q)) fehlt = q;
+  const karten = (av.karten || []).map((k, i) => { const x = AV_KARTEN.find(y => y.k === k), w = x.w(bes, th); return { k, name:x.t, text:w.t, p:w.p * (i ? 1 : 2), einfach:w.p }; });
+  // Mehrheiten: mehr als der Nachbar = 2 Zahlen, gleich viele = 1, weniger = 0 – erst das rechte, dann das linke Tableau
+  const tabs = ['rechts', 'links'].map(s => avTableau(r, pid, s, 15)), wert = [0, 2, 8, 10, 20], zahl = (l, w) => l.filter(x => x === w).length;
+  const ende = fertig || r.ende;                                              // solange auf einem Ticket noch keiner gemalt hat, zählt 0 : 0 im Zwischenstand nicht
+  const kreise = (ich, er) => AV_FARBEN.map((_, f) => tabs.reduce((n, t) => { const a = zahl(t[f], ich), b = zahl(t[f], er); return n + (a > b ? 2 : a === b && (a || ende) ? 1 : 0); }, 0));
+  const mehr = kreise(1, 2), tab = z.reduce((n, a) => n + (a.w === 'p' ? AV_WAHL[a.i].p : 0), 0), papier = avPapier(r, pid), summe = l => l.reduce((a, b) => a + b, 0);
+  const p = { karten:summe(karten.map(x => x.p)), mehr:summe(mehr.map(n => wert[n])), tab };
+  p.gesamt = papier != null ? papier : p.karten + p.mehr + p.tab;
+  if (papier != null) p.karten = p.mehr = p.tab = '–';
+  return { runde, fertig, fehlt, zuege:z, besetzt:bes, th, karten, mehr:mehr.map(n => ({ n, p:wert[n] })), punkte:p, papier, bonus:[], rivale:summe(kreise(2, 1).map(n => wert[n])) * 4 };
+}
+/* Welche der 7 Auswahlmöglichkeiten sind auf diesem Tableau schon weg? */
+const avVerbraucht = (s, seite) => new Map(s.zuege.flatMap((a, j) => avSeite(j + 1) === seite ? [[a.i, a.w]] : []));
+/* Darf dieser Kreis noch ausgemalt werden? */
+function avKreisFehler(ticket, f, k){
+  const rest = AV_TICKET[f].filter((_, i) => !ticket[i] && !k.includes(i));
+  if (!rest.length) return 'Es muss noch eine Form übrig bleiben.';
+  if (avTeile(rest) > 1) return 'So zerfällt das Ticket in zwei Teile – schräg zählt nicht als verbunden.';
+  return '';
+}
+/* Übrig gebliebene Form, gedreht (d % 4) und gespiegelt (d ≥ 4), links oben angelegt */
+function avForm(ticket, f, k, d = 0){
+  let z = AV_TICKET[f].filter((_, i) => !ticket[i] && !k.includes(i));
+  if (d >= 4) z = z.map(([r, c]) => [r, -c]);
+  for (let i = 0; i < d % 4; i++) z = z.map(([r, c]) => [c, -r]);
+  const r0 = Math.min(...z.map(x => x[0])), c0 = Math.min(...z.map(x => x[1]));
+  return z.map(([r, c]) => [r - r0, c - c0]);
+}
+function avMasse(form){ return [Math.max(...form.map(x => x[0])) + 1, Math.max(...form.map(x => x[1])) + 1]; }
+function avLegen(s, form, pos, f, farbeEgal){
+  const zellen = form.map(([r, c]) => (r + pos[0]) * 12 + c + pos[1]), schlecht = new Set(), th = s.th; let grund = '';
+  const rand = zellen.filter(i => !(th.farbe[i] >= 0)), voll = zellen.filter(i => s.besetzt.has(i));
+  if (rand.length){ rand.forEach(i => schlecht.add(i)); grund = 'Die Form ragt über den Sitzbereich hinaus.'; }
+  if (voll.length){ voll.forEach(i => schlecht.add(i)); grund = grund || `${voll.length === 1 ? 'Ein Platz ist' : voll.length + ' Plätze sind'} schon besetzt.`; }
+  if (!grund && !farbeEgal && !zellen.some(i => th.farbe[i] === f)){ zellen.forEach(i => schlecht.add(i)); grund = `Mindestens ein Platz muss im ${AV_FARBEN[f].von} Bereich liegen.`; }
+  return { zellen, schlecht, grund };
+}
+/* Gibt es überhaupt eine erlaubte Stelle? */
+function avPasstIrgendwo(s, formen, f, farbeEgal){
+  return formen.some(form => { const [h, b] = avMasse(form); for (let r = 0; r + h <= s.th.zeilen; r++) for (let c = 0; c + b <= 12; c++) if (!avLegen(s, form, [r, c], f, farbeEgal).grund) return true; return false; });
+}
+
+/* ---------- Ausverkauft: das Blatt auf dem Bildschirm ---------- */
+function avUi(pid, s){
+  const alle = GSCUI.av || (GSCUI.av = {}), marke = `${s.zuege.length}|${s.fehlt}`;
+  if (!alle[pid] || alle[pid].marke !== marke) alle[pid] = { marke, nbF:-1, nbK:[], i:-1, w:'', f:-1, k:[], d:0, pos:null, x:null, was:'form' };
+  return alle[pid];
+}
+const avFaehigkeit = u => u.w === 'f' && u.i >= 0 ? AV_WAHL[u.i].f : '';
+/* Alles, was sich aus dem angefangenen Zug ergibt */
+function avZug(r, pid, s, u){
+  const fk = avFaehigkeit(u), seite = avSeite(s.runde), t = avTableau(r, pid, seite, s.runde), noetig = fk === 'doppel' ? 2 : 1, x = { fk, seite, t, noetig, malt:u.f >= 0 && u.k.length === noetig };
+  if (!x.malt || u.i < 0) return x;
+  if (fk !== 'drehen') u.d = 0;
+  x.form = avForm(t[u.f], u.f, u.k, u.d);
+  const [h, b] = avMasse(x.form); x.h = h; x.b = b;
+  if (!u.pos) u.pos = [Math.floor((s.th.zeilen - h) / 2), Math.floor((12 - b) / 2)];
+  u.pos = [Math.max(0, Math.min(s.th.zeilen - h, u.pos[0])), Math.max(0, Math.min(12 - b, u.pos[1]))];
+  Object.assign(x, avLegen(s, x.form, u.pos, u.f, fk === 'farbe'));
+  if (!['zusatz', 'einzel'].includes(fk)){ u.x = null; u.was = 'form'; }
+  if (u.x != null && avPlatzFehler(s, x, u.x)) u.x = null;
+  x.nirgends = !avPasstIrgendwo(s, fk === 'drehen' ? [0, 1, 2, 3, 4, 5, 6, 7].map(d => avForm(t[u.f], u.f, u.k, d)) : [x.form], u.f, fk === 'farbe');
+  return x;
+}
+function avPlatzFehler(s, x, i){
+  if (!(s.th.farbe[i] >= 0)) return 'Da ist kein Platz.';
+  if (s.besetzt.has(i)) return 'Der Platz ist schon besetzt.';
+  if (x.zellen.includes(i)) return 'Der Platz gehört schon zur Form.';
+  if (x.fk === 'zusatz' && !x.zellen.some(j => (Math.abs(j - i) === 12) || (Math.abs(j - i) === 1 && Math.floor(j / 12) === Math.floor(i / 12)))) return 'Der Zusatz-Platz muss direkt an die Form grenzen (nicht schräg).';
+  return '';
+}
+function avTicketHtml(f, t, neu, art, tippen){
+  const [h, b] = avMasse(AV_TICKET[f]), feld = new Map(AV_TICKET[f].map(([r, c], i) => [r * b + c, i]));
+  return `<div class="av-ticket" style="--c:${AV_FARBEN[f].c}"><b>${AV_FARBEN[f].t}</b><div class="av-kreise" style="grid-template-columns:repeat(${b},1fr)">${Array.from({ length:h * b }, (_, j) => {
+    const i = feld.get(j); if (i == null) return '<span></span>';
+    const st = neu.includes(i) ? ` ${art} neu` : t[i] === 1 ? ' ich' : t[i] === 2 ? ' er' : '';
+    return `<button type="button" class="av-k${st}" ${tippen ? `data-av-kreis="${f}|${i}"` : 'disabled'} aria-label="${AV_FARBEN[f].t}, Kreis ${i + 1}${t[i] ? ', ausgemalt' : ''}"></button>`; }).join('')}</div></div>`;
+}
+/* Nur die Zeichen zeigen, die für die gewählten Karten zählen */
+function avTheaterHtml(r, s, u, x){
+  const k = (r.av || {}).karten || [], zeig = n => !k.length || k.includes(n), th = s.th, voll = avVoll(s.besetzt, th), letzte = s.zuege[s.zuege.length - 1], neu = new Set(letzte ? [...(letzte.z || []), letzte.x] : []);
+  const punkt = (l, kl, z) => l.map(([a, c]) => `<span class="${kl}" style="left:${c / 12 * 100}%;top:${a / th.zeilen * 100}%">${z(a, c)}</span>`).join('');
+  return `<div class="av-theater${zeig('reihen') ? ' mit-r' : ''}${zeig('spalten') ? ' mit-s' : ''}"><div class="av-plan" data-av-plan>${th.farbe.map((f, i) => {
+      if (f < 0) return `<button type="button" class="av-s leer" data-av-platz="${i}" tabindex="-1" aria-hidden="true"></button>`;
+      const bes = s.besetzt.has(i), g = j => th.farbe[j], rand = [i < 12 || g(i - 12) !== f ? 'o' : '', i % 12 === 11 || g(i + 1) !== f ? 'r' : '', g(i + 12) !== f ? 'u' : '', i % 12 === 0 || g(i - 1) !== f ? 'l' : ''].filter(Boolean).map(z => ' k' + z).join('');
+      return `<button type="button" class="av-s f${f}${rand}${bes ? ' bes' : ''}${bes && neu.has(i) ? ' zuletzt' : ''}" data-av-platz="${i}" aria-label="Reihe ${Math.floor(i / 12) + 1}, Platz ${i % 12 + 1}, ${AV_FARBEN[f].t}${bes ? ', besetzt' : ''}">${th.rand.has(i) && zeig('rand') ? '<i class="av-z">≈</i>' : ''}${th.fan.has(i) && zeig('autogramm') ? '<i class="av-fan">✎</i>' : ''}${th.hinter.has(i) && k.includes('hinter') ? '<i class="av-hi"></i>' : ''}</button>`; }).join('')}
+    ${zeig('gruppen') ? punkt(th.gruppen, 'av-gruppe', (a, c) => `<i style="background:${AV_FARBEN[th.farbe[a * 12 + c]].c}"></i>`) : ''}
+    ${zeig('hinter') || zeig('um') ? punkt(th.saeulen, 'av-saeule', () => '<svg viewBox="0 0 20 22" aria-hidden="true"><path d="M2 1h16v4H2zM4 6h3v11H4zM8.500 6h3v11h-3zM13 6h3v11h-3zM2 18h16v3H2z"/></svg>') : ''}
+    ${zeig('reihen') ? th.reihen.map(a => `<span class="av-kr${voll.reihen.includes(a) ? ' an' : ''}" style="top:${(a + .5) / th.zeilen * 100}%"></span>`).join('') : ''}
+    ${zeig('spalten') ? th.spalten.map(c => `<span class="av-ks${voll.spalten.includes(c) ? ' an' : ''}" style="left:${(c + .5) / 12 * 100}%"></span>`).join('') : ''}</div>
+    <div class="av-buehne">Bühne</div></div>`;
+}
+/* Vorschau der Form einfärben, ohne alles neu zu bauen (fürs Schieben mit dem Finger) */
+function avVorschau(){
+  const r = LIVE && D.runden[LIVE.id]; if (!r || !GSCUI) return;
+  const plan = $('[data-av-plan]', GSCUI.s), pid = GSCUI.pid; if (!plan) return;
+  const s = avStand(r, pid), u = avUi(pid, s), x = !s.fertig && !s.fehlt && gscDarf(r, pid) && !r.ende ? avZug(r, pid, s, u) : {};
+  const form = new Set(x.zellen || []);
+  $$('[data-av-platz]', plan).forEach(b => {
+    const i = Number(b.dataset.avPlatz), an = form.has(i);
+    b.classList.toggle('form', an); b.classList.toggle('nein', an && (x.schlecht.has(i))); b.classList.toggle('blass', an && !!x.grund && !x.schlecht.has(i)); b.classList.toggle('extra', u.x === i);
+  });
+  const m = $('[data-av-meldung]', GSCUI.s), ok = $('[data-av-fertig]', GSCUI.s);
+  if (m && x.form){
+    const fehltX = !x.grund && ['zusatz', 'einzel'].includes(x.fk) && u.x == null;
+    m.className = 'av-meldung ' + (x.grund ? 'nein' : 'ja');
+    m.textContent = x.grund ? '✕ ' + x.grund : fehltX ? `✓ Passt. ${x.fk === 'zusatz' ? 'Jetzt noch den Zusatz-Platz' : 'Jetzt noch den Einzelplatz'} antippen (oder ohne weiter).` : '✓ Passt – so darfst du einkreisen.';
+  }
+  if (ok) ok.disabled = !x.form || !!x.grund;
+}
+function avPunkteHtml(r, s){
+  const p = s.punkte;
+  if (s.papier != null) return `<p class="gsc-klein">Auf Papier gespielt: <b>${s.papier}</b> Punkte.</p>`;
+  return `<div class="av-werte">${s.karten.map((x, i) => `<span>${'ABCD'[i]} · ${esc(x.name)}<small>${esc(x.text)}${i ? '' : ` → ${x.einfach} × 2`}</small></span><b>${x.p}</b>`).join('')}
+    ${s.mehr.map((m, f) => `<span>Mehrheit ${AV_FARBEN[f].t}<small>${m.n} ${m.n === 1 ? 'Zahl' : 'Zahlen'} umkreist</small></span><b>${m.p}</b>`).join('')}
+    <span>Siegpunkte vom Tableau</span><b>${p.tab}</b><span><strong>Zusammen</strong></span><b>${p.gesamt}</b></div>`;
+}
+function avEinrichten(r, darf){
+  const e = GSCUI.avE || (GSCUI.avE = { seite:(r.av || {}).seite || 'A', karten:[...((r.av || {}).karten || [])], mit:r.mit.map(p => p.pid) }), los = r.mit.some(p => avZuege(r, p.pid).length);
+  const leute = e.mit.map(id => r.mit.find(p => p.pid === id)).filter(Boolean);
+  if (!darf) return `<section class="gsc-bereich" style="--c:#dba637"><h3>Vorbereitung</h3><p class="gsc-klein">Hier wird gerade noch eingerichtet, mit welchem Theater und welchen Karten gespielt wird.</p></section>`;
+  return `<section class="gsc-bereich av-einr" style="--c:#dba637"><h3>Vorbereitung <small>einmal für alle</small></h3>
+    <p class="av-frage">Welche Seite vom Theater?</p>
+    <div class="av-wahl2">${['A', 'B'].map(k => `<button type="button" class="av-knopf${e.seite === k ? ' an' : ''}" data-av-e="seite|${k}"${los ? ' disabled' : ''}>Theater ${k}</button>`).join('')}</div>
+    <p class="av-frage">Welche vier Wertungskarten liegen aus? <small>In der Reihenfolge A, B, C, D antippen – A zählt doppelt.</small></p>
+    ${[1, 2, 3].map(st => `<p class="gsc-klein">Schwierigkeit ${st}</p><div class="av-karten">${AV_KARTEN.filter(k => k.s === st).map(k => { const n = e.karten.indexOf(k.k); return `<button type="button" class="av-karte${n >= 0 ? ' an' : ''}" data-av-e="karte|${k.k}">${n >= 0 ? `<em>${'ABCD'[n]}</em>` : ''}${esc(k.t)}<small>${esc(k.b)}</small></button>`; }).join('')}</div>`).join('')}
+    ${r.mit.length > 2 ? `<p class="av-frage">Wie sitzt ihr? <small>Im Uhrzeigersinn – der Nächste in der Liste sitzt links.</small></p>
+      <div class="av-sitz">${leute.map((p, i) => `<div><span>${i + 1}. ${esc(p.name)}</span>${los ? '' : `<button type="button" class="knopf-rund" data-av-e="hoch|${i}" aria-label="${esc(p.name)} nach oben"${i ? '' : ' disabled'}>↑</button><button type="button" class="knopf-rund" data-av-e="runter|${i}" aria-label="${esc(p.name)} nach unten"${i < leute.length - 1 ? '' : ' disabled'}>↓</button>`}</div>`).join('')}</div>
+      <p class="gsc-klein" data-av-sitztext>${(i => `Bei ${esc(leute[i].name)} sitzt links ${esc(leute[(i + 1) % leute.length].name)} und rechts ${esc(leute[(i + leute.length - 1) % leute.length].name)}.`)(Math.max(0, leute.findIndex(p => p.pid === GSCUI.pid)))}${los ? ' Die Sitzordnung liegt nach dem ersten Zug fest.' : ''}</p>` : ''}
+    <button type="button" class="knopf breit" data-av-e="fertig" style="margin-top:12px">${r.av ? 'Übernehmen' : 'Los geht’s'}</button>
+    ${r.av ? '<button type="button" class="knopf rahmen breit" data-av-e="weg" style="margin-top:8px">Abbrechen</button>' : ''}</section>`;
+}
+function avHtml(r){
+  const pid = GSCUI.pid, ich = r.mit.find(p => p.pid === pid), s = avStand(r, pid), bl = r.blaetter[pid] || { log:[] }, darf = gscDarf(r, pid) && !r.ende, name = ich ? ich.name : '', solo = r.mit.length < 2;
+  const einr = !r.ende && (!r.av || GSCUI.avE), seite = avSeite(s.runde), nbN = solo ? '' : avNbName(r, pid, seite);
+  const kopf = `<div class="gsc-kopf">
+    <div class="gsc-titel"><h2>${esc(r.name)}</h2>${liveAnleitungKnopf(r)}<button class="knopf-rund" type="button" data-gsc="zu" aria-label="Schließen">${ic('x')}</button></div>
+    ${r.mit.length > 1 ? `<div class="gsc-tabs">${r.mit.map(x => `<button type="button" class="gsc-tab${x.pid === pid ? ' an' : ''}" data-gsc-tab="${esc(x.pid)}">${esc(x.name)} <b>${avZuege(r, x.pid).length || avPapier(r, x.pid) != null ? liveStand(r, x.pid).punkte.gesamt : '–'}</b>${gscDarf(r, x.pid) ? '' : ' 👁'}</button>`).join('')}</div>` : ''}
+    ${r.ende || einr ? '' : `<div class="gsc-status"><span>${s.fertig ? 'Alle 14 Runden gespielt' : `Runde <b>${s.runde}</b> von 14 · <b>${seite === 'rechts' ? 'rechtes' : 'linkes'}</b> Tableau`}</span><span><b class="gsc-gesamt">${s.punkte.gesamt}</b> ${s.punkte.gesamt === 1 ? 'Punkt' : 'Punkte'}</span></div>`}
+    ${!darf && !r.ende ? `<p class="gsc-nur-sehen">👁 Das Blatt von ${esc(name)} – nur zum Ansehen${(r.blaetter[pid] || {}).geraet ? '' : ' (spielt nur auf Papier)'}.</p>` : ''}
+  </div>`;
+  const fuss = `<div class="gsc-fuss">
+    ${darf ? `<button type="button" class="knopf rahmen" data-gsc="rueck"${bl.log.length > 1 ? '' : ' disabled'}>↶ Rückgängig</button>` : ''}
+    <button type="button" class="knopf" data-gsc="auswerten">Spielende</button></div>
+    <div class="gsc-unten">${darf && r.av && !einr ? '<button type="button" class="link-knopf" data-av-e="auf">Karten und Theater ändern</button>' : ''}${gscIstGastgeber(r) ? '<button type="button" class="link-knopf" data-gsc="abbrechen">Partie abbrechen</button>'
+      : '<button type="button" class="link-knopf" data-gsc="verlassen">Auf diesem Gerät nicht mehr mitspielen</button>'}
+      ${r.modus === 'jeder' ? `<span class="gsc-klein">${(D.metaR[r.id] || {}).dirty ? 'wird abgeglichen …' : 'abgeglichen'}</span>` : ''}</div>`;
+  if (r.ende) return kopf + avErgebnis(r, solo) ;
+  if (einr) return kopf + avEinrichten(r, darf) + fuss;
+  const u = avUi(pid, s), theater = x => `<section class="gsc-bereich av-saal" style="--c:#8f97a3"><h3>Theater ${r.av.seite}<small>${s.besetzt.size} von ${s.th.plaetze.length} Plätzen besetzt</small></h3>${avTheaterHtml(r, s, u, x)}`;
+  const werte = `<details class="gsc-bereich av-details" style="--c:#8f97a3"${GSCUI.avAuf ? ' open' : ''}><summary>Punkte bis jetzt<b>${s.punkte.gesamt}</b></summary>${avPunkteHtml(r, s)}
+    ${r.av.karten.length < 4 ? `<p class="gsc-klein">${r.av.karten.length ? 'Es sind noch nicht alle vier' : 'Es sind noch keine'} Wertungskarten eingetragen – unten auf „Karten und Theater ändern“.</p>` : ''}</details>`;
+  if (!darf || (s.fertig && !s.fehlt) || s.papier != null) return kopf + (s.fertig && darf ? '<section class="gsc-bereich" style="--c:#4cc35a"><p class="av-frage" style="margin:0">Fertig! Wenn alle so weit sind, unten auf „Spielende“ tippen.</p></section>' : '') + theater({}) + '</section>' + werte + fuss;
+  const legende = `<p class="gsc-klein av-leg"><i class="av-k ich"></i> du <i class="av-k er"></i> ${esc(solo ? 'Konkurrent' : s.fehlt ? avNbName(r, pid, avNbSeite(s.fehlt)) : nbN)}</p>`;
+  // Erst eintragen, was der Nachbar gemalt hat (wenn sein Blatt nicht in der App geführt wird)
+  if (s.fehlt){
+    const sn = avNbSeite(s.fehlt), wer = avNbName(r, pid, sn), t = avTableau(r, pid, sn, s.fehlt + 1), nb = avNachbar(r, pid, sn), fuehrt = nb && (avZuege(r, nb.pid).length || (r.blaetter[nb.pid] || {}).geraet);
+    return kopf + `<section class="gsc-bereich" style="--c:#dba637"><h3>Was hat ${esc(solo ? 'der Konkurrent' : wer)} ausgemalt? <small>Runde ${s.fehlt}</small></h3>
+      <p class="gsc-klein" style="margin-top:0">${sn === 'rechts' ? 'Rechtes' : 'Linkes'} Tableau: den neuen Kreis antippen – bei Doppelreservierung zwei.${fuehrt ? ` Führt ${esc(wer)} das Blatt in der App, kommt es gleich von selbst.` : ''}</p>
+      <div class="av-tickets">${AV_FARBEN.map((_, f) => avTicketHtml(f, t[f], u.nbF === f ? u.nbK : [], 'er', true)).join('')}</div>${legende}
+      <button type="button" class="knopf breit" data-av-nb${u.nbK.length ? '' : ' disabled'}>${s.fertig ? 'Eintragen' : 'Weiter zu meinem Zug'}</button></section>` + theater({}) + '</section>' + werte + fuss;
+  }
+  const x = avZug(r, pid, s, u), weg = avVerbraucht(s, x.seite), streit = s.runde > 1 && avNb(r, pid, s.runde - 1).streit;
+  const wahl = `<div class="av-wahl">${AV_WAHL.map((w, i) => { const v = weg.get(i); return `<div class="${v ? 'weg' : ''}">${[['f', AV_FAEHIG[w.f].z, AV_FAEHIG[w.f].t], ['p', w.p, `${w.p} Siegpunkt${w.p > 1 ? 'e' : ''}`]].map(([a, z, t]) => `<button type="button" class="av-w ${a}${v === a ? ' war' : ''}${u.i === i && u.w === a ? ' an' : ''}" data-av-wahl="${i}|${a}"${v ? ' disabled' : ''} aria-label="${t}">${z}</button>`).join('')}</div>`; }).join('')}</div>
+    <p class="gsc-klein av-wtext">${u.i < 0 ? 'Oben die Fähigkeiten, darunter die Siegpunkte – von jeder Spalte nur eins.' : u.w === 'p' ? `<b>${AV_WAHL[u.i].p} Siegpunkt${AV_WAHL[u.i].p > 1 ? 'e' : ''}</b> – ohne Fähigkeit.` : `<b>${AV_FAEHIG[x.fk].t}:</b> ${AV_FAEHIG[x.fk].b}`}</p>`;
+  const schritt = (n, t, fertig) => `<p class="av-schritt${fertig ? ' ok' : ''}"><i>${fertig ? '✓' : n}</i>${t}</p>`;
+  const zug = `<section class="gsc-bereich" style="--c:#5b8fc9"><h3>${x.seite === 'rechts' ? 'Rechtes' : 'Linkes'} Tableau${solo ? '' : `<small>mit ${esc(nbN)}</small>`}</h3>
+    ${streit ? `<p class="av-streit">⚠️ ${esc(avNbName(r, pid, avNbSeite(s.runde - 1)))} hat in der App etwas anderes eingetragen als du – es gilt der Eintrag dort. Schaut kurz aufs Tableau.</p>` : ''}
+    ${schritt(1, 'Fähigkeit oder Siegpunkte', u.i >= 0)}${wahl}
+    ${schritt(2, x.noetig === 2 ? `Zwei Kreise auf einem Ticket ausmalen${u.k.length === 1 ? ' – noch einer' : ''}` : 'Einen Kreis ausmalen', x.malt)}
+    <div class="av-tickets">${AV_FARBEN.map((_, f) => avTicketHtml(f, x.t[f], u.f === f ? u.k : [], 'ich', true)).join('')}</div>${legende}</section>`;
+  const pfeil = (a, z, t) => `<button type="button" class="knopf-rund" data-av-pfeil="${a}" aria-label="${t}">${z}</button>`;
+  const legen = !x.form ? `${schritt(3, x.malt ? 'Oben noch Fähigkeit oder Siegpunkte wählen' : 'Danach die Form ins Theater legen', false)}${avTheaterHtml(r, s, u, x)}`
+    : `${schritt(3, 'Form legen <small>schieben, antippen oder Pfeile</small>', !x.grund)}
+      ${['zusatz', 'einzel'].includes(x.fk) ? `<div class="av-wahl2"><button type="button" class="av-knopf${u.was === 'form' ? ' an' : ''}" data-av-was="form">Form schieben</button><button type="button" class="av-knopf${u.was === 'x' ? ' an' : ''}" data-av-was="x"${x.grund ? ' disabled' : ''}>${AV_FAEHIG[x.fk].t}${u.x != null ? ' ✓' : ''}</button></div>` : ''}
+      ${avTheaterHtml(r, s, u, x)}
+      <p class="av-meldung" data-av-meldung aria-live="polite"></p>
+      <div class="av-steuer">${pfeil('l', '←', 'nach links')}${pfeil('o', '↑', 'nach hinten')}${pfeil('u', '↓', 'nach vorn')}${pfeil('r', '→', 'nach rechts')}${x.fk === 'drehen' ? pfeil('d', '↻', 'drehen') + pfeil('s', '⇋', 'spiegeln') : ''}</div>
+      ${x.nirgends ? '<p class="av-streit">Diese Form passt im Moment nirgends. Versuch einen anderen Kreis, ein anderes Ticket oder eine andere Fähigkeit.</p><button type="button" class="link-knopf" data-av-ohne>Ich finde keine Möglichkeit – ohne Form weiter</button>' : ''}
+      <button type="button" class="knopf breit" data-av-fertig>Eingekreist – Runde ${s.runde} fertig</button>`;
+  return kopf + zug + `<section class="gsc-bereich av-saal" style="--c:#8f97a3"><h3>Theater ${r.av.seite}<small>${s.besetzt.size} von ${s.th.plaetze.length} Plätzen besetzt</small></h3>${legen}</section>` + werte + fuss;
+}
+function avErgebnis(r, solo){
+  const pid = GSCUI.pid, s = avStand(r, pid), name = (r.mit.find(p => p.pid === pid) || {}).name || '';
+  const papier = r.gespeichert ? [] : r.mit.filter(p => !avZuege(r, p.pid).length && (gscDarf(r, p.pid) || !(r.blaetter[p.pid] || {}).geraet));
+  const offen = r.mit.filter(p => { const n = avZuege(r, p.pid).length; return n && (n < 14 || avStand(r, p.pid).fehlt); });
+  return `${offen.length ? `<section class="gsc-bereich" style="--c:#dba637"><p class="gsc-klein" style="margin:0">Noch nicht alles eingetragen bei: ${offen.map(p => esc(p.name)).join(', ')}. Mit „Doch weiterspielen“ geht das noch.</p></section>` : ''}
+    ${papier.length ? `<section class="gsc-bereich" style="--c:#dba637"><h3>Auf Papier gespielt</h3><p class="gsc-klein" style="margin-top:0">Hier fehlen nur die Gesamtpunkte vom Blatt.</p>${papier.map(p => { const v = avPapier(r, p.pid); return `<button type="button" class="knopf zweit breit" data-av-papier="${esc(p.pid)}" style="margin-top:6px">${esc(p.name)}: ${v == null ? 'Punkte eintragen' : v + ' Punkte ✎'}</button>`; }).join('')}</section>` : ''}
+    ${solo ? `<section class="gsc-bereich" style="--c:#e2505f"><p class="av-frage" style="margin:0">Der Konkurrent kommt auf <b>${s.rivale}</b> Punkte (Mehrheiten × 4) – ${s.punkte.gesamt > s.rivale ? 'du hast gewonnen! 🎉' : 'diesmal hat er gewonnen.'}</p></section>` : ''}
+    ${gscErgebnisHtml(r)}
+    <section class="gsc-bereich" style="--c:#8f97a3"><h3>So kommt es zusammen <small>${esc(name)}</small></h3>${avPunkteHtml(r, s)}${s.papier == null ? avTheaterHtml(r, s, {}, {}) : ''}</section>`;
+}
+function avNeu(){ gscNeuZeichnen(); }
+function avKlick(e, r, s, darf, name){
+  if (GSCUI.avZog){ GSCUI.avZog = false; if (e.target.closest('[data-av-platz]')) return true; }
+  const sum = e.target.closest('.av-details summary'); if (sum){ GSCUI.avAuf = !sum.parentElement.open; return true; }
+  const el = e.target.closest('[data-av-e],[data-av-kreis],[data-av-nb],[data-av-wahl],[data-av-platz],[data-av-pfeil],[data-av-was],[data-av-fertig],[data-av-ohne],[data-av-papier]'); if (!el) return false;
+  const d = el.dataset, pid = GSCUI.pid;
+  if (d.avPapier != null){ avPapierSheet(r, d.avPapier); return true; }
+  if (r.ende) return true;
+  if (!darf){ if (d.avPlatz == null) cfNurSehen(r, name); return true; }
+  if (d.avE != null){ avEinrKlick(r, d.avE); return true; }
+  const u = avUi(pid, s);
+  if (d.avNb != null){ if (u.nbK.length) gscEintragen({ t:'nb', q:s.fehlt, f:u.nbF, k:[...u.nbK] }); return true; }
+  if (d.avKreis != null){
+    const [f, i] = d.avKreis.split('|').map(Number), nb = !!s.fehlt, t = nb ? avTableau(r, pid, avNbSeite(s.fehlt), s.fehlt + 1) : avTableau(r, pid, avSeite(s.runde), s.runde), max = nb || avFaehigkeit(u) === 'doppel' ? 2 : 1;
+    const alt = nb ? { f:u.nbF, k:u.nbK } : { f:u.f, k:u.k };
+    if (t[f][i]){ toast('Dieser Kreis ist schon ausgemalt.'); return true; }
+    let k = alt.f !== f ? [i] : alt.k.includes(i) ? alt.k.filter(j => j !== i) : alt.k.length < max ? [...alt.k, i] : [...alt.k.slice(1), i];
+    // Beim ersten von zwei Kreisen darf es noch zerfallen, wenn der zweite es wieder heilt – geprüft wird, sobald alle gemalt sind
+    const halb = max === 2 && k.length === 1, heilbar = halb && AV_TICKET[f].some((_, j) => !t[f][j] && j !== i && !avKreisFehler(t[f], f, [...k, j]));
+    const fehler = k.length && (!halb || (!nb && !heilbar)) ? avKreisFehler(t[f], f, k) : '';
+    if (fehler && !(halb && heilbar)){
+      if (k.length === 2 && !avKreisFehler(t[f], f, [i])) k = [i]; else { toast(fehler, 'fehler'); return true; }
+      toast(fehler, 'fehler');
+    }
+    if (nb){ u.nbF = k.length ? f : -1; u.nbK = k; } else { u.f = k.length ? f : -1; u.k = k; u.x = null; u.was = 'form'; }
+    avNeu(); return true;
+  }
+  if (d.avWahl != null){
+    const [i, w] = d.avWahl.split('|');
+    if (u.i === Number(i) && u.w === w){ u.i = -1; u.w = ''; } else { u.i = Number(i); u.w = w; }
+    if (avFaehigkeit(u) !== 'doppel' && u.k.length > 1) u.k = u.k.slice(0, 1);
+    if (u.k.length === 1 && avFaehigkeit(u) !== 'doppel' && avKreisFehler(avTableau(r, pid, avSeite(s.runde), s.runde)[u.f], u.f, u.k)){ u.k = []; u.f = -1; }
+    u.x = null; u.was = 'form'; avNeu(); return true;
+  }
+  const x = avZug(r, pid, s, u);
+  if (d.avPlatz != null){
+    const i = Number(d.avPlatz);
+    if (!x.form) return true;
+    if (u.was === 'x' && !x.grund){
+      const f = u.x === i ? '' : avPlatzFehler(s, x, i); if (f){ toast(f, 'fehler'); return true; }
+      u.x = u.x === i ? null : i; avNeu(); return true;
+    }
+    if (!(s.th.farbe[i] >= 0)) return true;
+    u.pos = [Math.floor(i / 12) - Math.floor((x.h - 1) / 2), i % 12 - Math.floor((x.b - 1) / 2)]; avNeu(); return true;
+  }
+  if (d.avPfeil != null){
+    const a = d.avPfeil;
+    if (a === 'd') u.d = u.d < 4 ? (u.d + 1) % 4 : 4 + (u.d + 1) % 4;
+    else if (a === 's') u.d = u.d < 4 ? 4 + (4 - u.d) % 4 : (8 - u.d) % 4;
+    else u.pos = [u.pos[0] + ({ o:-1, u:1 }[a] || 0), u.pos[1] + ({ l:-1, r:1 }[a] || 0)];
+    avNeu(); return true;
+  }
+  if (d.avWas != null){ u.was = d.avWas; avNeu(); return true; }
+  if (d.avFertig != null){
+    if (!x.form) return true;
+    if (x.grund){ toast(x.grund, 'fehler'); return true; }
+    const runde = s.runde;
+    if (gscEintragen({ t:'zug', i:u.i, w:u.w, f:u.f, k:[...u.k], z:[...x.zellen], x:u.x })){ GSCUI.s.scrollTop = 0; toast(runde < 14 ? `Runde ${runde} eingetragen – als Nächstes das ${avSeite(runde + 1) === 'rechts' ? 'rechte' : 'linke'} Tableau` : 'Letzte Runde eingetragen'); }
+    return true;
+  }
+  if (d.avOhne != null){
+    frage('Ohne Form weiter?', 'Der Kreis und deine Auswahl zählen, im Theater kommt nichts dazu. Die Anleitung sagt zu diesem Fall nichts – sprecht euch kurz ab.', 'Ohne Form weiter', false)
+      .then(ja => { if (ja) gscEintragen({ t:'zug', i:u.i, w:u.w, f:u.f, k:[...u.k], z:[] }); });
+  }
+  return true;
+}
+function avEinrKlick(r, was){
+  const [a, v] = was.split('|'), e = GSCUI.avE;
+  if (a === 'auf'){ GSCUI.avE = null; avEinrichten(r, true); avNeu(); GSCUI.s.scrollTop = 0; return; }
+  if (!e) return;
+  if (a === 'weg'){ GSCUI.avE = null; avNeu(); return; }
+  if (a === 'seite') e.seite = v;
+  if (a === 'karte'){ if (e.karten.includes(v)) e.karten = e.karten.filter(k => k !== v); else if (e.karten.length < 4) e.karten.push(v); else { toast('Es liegen vier Karten aus – erst eine wieder abwählen.'); return; } }
+  if (a === 'hoch' || a === 'runter'){ const i = Number(v), j = i + (a === 'hoch' ? -1 : 1); [e.mit[i], e.mit[j]] = [e.mit[j], e.mit[i]]; }
+  if (a === 'fertig'){
+    const los = r.mit.some(p => avZuege(r, p.pid).length);
+    r.av = { seite:los && r.av ? r.av.seite : e.seite, karten:e.karten };
+    if (!los) r.mit = [...r.mit].sort((x, y) => e.mit.indexOf(x.pid) - e.mit.indexOf(y.pid));
+    r.stand = Date.now(); GSCUI.avE = null; GSCUI.s.scrollTop = 0; gscGeaendert(r, 'Vorbereitung');
+    if (e.karten.length < 4) toast('Die fehlenden Wertungskarten kannst du später noch eintragen.');
+    return;
+  }
+  avNeu();
+}
+function avPapierSheet(r, pid){
+  const p = r.mit.find(x => x.pid === pid), v = avPapier(r, pid); if (!p) return;
+  const hs = sheet(`<form><div class="sheet-kopf"><h2>Punkte von ${esc(p.name)}</h2><button class="knopf-rund" type="button" data-zu aria-label="Schließen">${ic('x')}</button></div>
+    <label class="feld"><span class="feld-titel">Gesamtpunkte vom Papierblatt</span><input class="eingabe" name="p" type="number" inputmode="numeric" min="0" max="300" value="${v == null ? '' : v}"></label><button class="knopf breit" type="submit">Eintragen</button></form>`);
+  $('form', hs).addEventListener('submit', e => {
+    e.preventDefault(); const t = $('[name="p"]', hs).value.trim(), n = Math.round(Number(t)); if (!t || !(n >= 0 && n <= 300)){ toast('Bitte eine Zahl eintragen.', 'fehler'); return; }
+    const akt = D.runden[r.id]; if (!akt) return;
+    const b = akt.blaetter[pid] || (akt.blaetter[pid] = { log:[], geraet:'' });
+    b.log = [{ t:'runde' }, { t:'papier', v:n }]; b.stand = Date.now(); hs.schliessen(); gscGeaendert(akt, 'Punkte vom Papier');
+  });
+}
+/* Form mit dem Finger oder der Maus schieben */
+document.addEventListener('pointerdown', e => {
+  const b = e.target.closest && e.target.closest('[data-av-platz].form'); if (!b || !GSCUI || !LIVE) return;
+  const r = D.runden[LIVE.id], pid = GSCUI.pid; if (!r || !gscDarf(r, pid)) return;
+  const s = avStand(r, pid), u = avUi(pid, s); if (u.was !== 'form' || !u.pos) return;
+  const plan = b.closest('[data-av-plan]').getBoundingClientRect(), weite = plan.width / 12, start = [...u.pos], x0 = e.clientX, y0 = e.clientY; let zog = false;
+  GSCUI.avZog = false; GSCUI.zieht = true;
+  const zieh = ev => {
+    if (ev.pointerId !== e.pointerId) return;
+    const neu = [start[0] + Math.round((ev.clientY - y0) / weite), start[1] + Math.round((ev.clientX - x0) / weite)];
+    if (!zog && Math.hypot(ev.clientX - x0, ev.clientY - y0) > 8) zog = true;
+    if (zog && (neu[0] !== u.pos[0] || neu[1] !== u.pos[1])){ u.pos = neu; avVorschau(); }
+  };
+  const ende = ev => {
+    if (ev.pointerId !== e.pointerId) return;
+    document.removeEventListener('pointermove', zieh); document.removeEventListener('pointerup', ende); document.removeEventListener('pointercancel', ende);
+    if (!GSCUI) return;
+    GSCUI.zieht = false; const neu = zog || GSCUI.spaeter; GSCUI.spaeter = false; GSCUI.avZog = zog;
+    if (neu) setTimeout(() => { if (GSCUI){ GSCUI.avZog = false; avNeu(); } }, 60);
+  };
+  document.addEventListener('pointermove', zieh); document.addEventListener('pointerup', ende); document.addEventListener('pointercancel', ende);
+});
+CF.av = { name:'Ausverkauft', block:'Ausverkauft-Block', stand:() => ({ punkte:{ gesamt:0 }, bonus:[] }), standR:avStand, fehler:() => '', html:avHtml, nachher:avVorschau, klickGanz:avKlick, farben:[],
+  spalten:[['karten', 'Karten', ''], ['mehr', 'Mehrheit', ''], ['tab', 'Tableau', '']], gleichstand:s => Number(s.punkte.tab) || 0, gleichstandText:'mehr Punkte auf den Tableaus',
+  sieger:r => { const s = avStand(r, r.mit[0].pid); return r.mit.length === 1 && s.punkte.gesamt <= s.rivale ? [] : null; } };
 
 /* ---------- Spezielle Spielblöcke ----------
    Jeder Block bringt eigene Ansicht (html), eigene Bedienung (klick, data-pb="x-…") und eigene Auswertung (ergebnis). */
@@ -8845,12 +9343,14 @@ const HILFE = [
   { id:'gespielt', titel:'Gespielt und Rückblick', seite:'runde', fkt:'gespielt', text:`
     <ul><li><b>Punkteblock</b>: Spiel antippen → <b>Punkteblock starten</b> (oder beim Würfeln <b>Das spielen wir!</b>). Wertung wählen, Mitspieler antippen (Gäste gehen auch), los.</li>
     <li>Wertungen: <b>Nur Gewinner</b> · <b>Punkte – meiste gewinnt</b> · <b>Punkte – wenigste gewinnt</b> · <b>Bis zur Grenze</b> (z. B. Skyjo: bis 100, dann gewinnen die wenigsten Punkte) · <b>Platzierung</b> (1., 2., 3. …). Die Wertung lässt sich je Spiel merken.</li>
-    <li><b>Eigene Spielblöcke</b> für <b>Kniffel</b> (der ganze Zettel mit Bonus), <b>Wizard</b> (Ansagen und Stiche), <b>Dixit</b> (Erzähler und Tipps – die App rechnet die Punkte, für beliebig viele Spieler), <b>Phase 10</b> (Phasen abhaken, Minuspunkte), <b>Qwixx</b> (Kreuze je Farbe auswerten), <b>Ganz schön clever</b>, <b>Clever 4ever</b>, <b>Clever hoch drei</b> und <b>Doppelt so clever</b> (Original-Blöcke, siehe unten). Die App erkennt diese Spiele am Namen – der Block steht dann vorne bei „Wie wird gewertet?“.</li>
+    <li><b>Eigene Spielblöcke</b> für <b>Kniffel</b> (der ganze Zettel mit Bonus), <b>Wizard</b> (Ansagen und Stiche), <b>Dixit</b> (Erzähler und Tipps – die App rechnet die Punkte, für beliebig viele Spieler), <b>Phase 10</b> (Phasen abhaken, Minuspunkte), <b>Qwixx</b> (Kreuze je Farbe auswerten), <b>Ausverkauft</b> (prüft, ob du richtig einkreist), <b>Ganz schön clever</b>, <b>Clever 4ever</b>, <b>Clever hoch drei</b> und <b>Doppelt so clever</b> (Original-Blöcke, siehe unten). Die App erkennt diese Spiele am Namen – der Block steht dann vorne bei „Wie wird gewertet?“.</li>
     <li><b>Ganz schön clever</b> gibt es als <b>Original-Block zum Antippen</b>: Kreuze in Gelb und Blau antippen, in Grün, Orange und Lila die Zahl wählen. Die App prüft die Regeln (z. B. Lila: „Die Zahl muss höher sein“, Grün: Mindestwert) und sagt, was nicht passt. Erreichte Boni stehen oben unter <b>Bonus einlösen</b>, bis sie eingetragen sind. Neuwürfe und +1 zählt die App mit, Runden-Boni gibt es mit <b>Runde … beginnen</b>, <b>↶ Rückgängig</b> nimmt den letzten Eintrag zurück.</li>
     <li><b>Clever 4ever</b> gibt es ebenso als <b>Original-Block</b>: In Gelb die Zeile frei wählen (oben steigend, Mitte zählt minus, unten plus), in Blau das Feld aus blauem Würfel (Zeile) und weißem (Spalte) antippen, in Grau einen ganzen Teilbereich (rot umrandet anfangen, danach angrenzend – die Zahl muss mindestens so groß sein wie die Felder), in Grün das obere oder untere Dreieck, in Rosa das nächste Feld (eine 3 bringt gleich noch eine 3). <b>?-Boni</b> (Wunschzahl) stehen oben, bis sie eingetragen sind – antippen, dann in der Farbe mit einer beliebigen Zahl eintragen; das schwarze ? fragt erst nach der Farbe. Nachwürfeln, Zusatzwürfel und Silber polieren mit <b>Nutzen</b> einsetzen.</li>
     <li><b>Clever hoch drei</b> und <b>Doppelt so clever</b> funktionieren genauso: Felder antippen, bei Zahlen die Zahl wählen – die App prüft die Regeln (z. B. Blau ab der 7: links je 1 weniger, rechts je 1 mehr; bei Doppelt so clever Blau absteigend). Bei Clever hoch drei steht in Rosa „halb mit Bonus“ oder „mal Stern“ zur Wahl, die <b>Zahlen-Joker</b> tippst du einzeln an. Bei Doppelt so clever wird Gelb beim ersten Antippen eingekreist, beim zweiten angekreuzt.</li>
     <li><b>Qwixx</b> gibt es auch als <b>Original-Block</b>: Felder antippen – von links nach rechts, das letzte Feld erst ab 5 Kreuzen (das Schloss kommt von selbst). <b>Fehlwurf</b> unten antippen. Hat jemand eine Reihe geschlossen, steht das oben bei allen; ankreuzen geht dann nur noch im selben Wurf (die App fragt nach). Bei 2 geschlossenen Reihen oder 4 Fehlwürfen heißt es <b>Spielende</b>. Die Varianten <b>Big Points</b>, <b>Bonus</b> (Blatt A oder B), <b>gemixxt</b> (Farben oder Zahlen) und <b>Connected</b> (Kette) haben eigene Blöcke – Bonusfelder, Ketten und Symbole trägt die App selbst nach.</li>
     <li><b>Azul</b> hat zwei Blöcke wie das Tableau: <b>Seite A</b> (farbige Wand) und <b>Seite B</b> (graue Wand). Am Rundenende die Fliesen antippen, die an die Wand kommen – die Reihenfolge ist egal, die App wertet von oben nach unten. Auf Seite B wählst du nach dem Antippen die Farbe (jede nur einmal pro Reihe und Spalte). Darunter die <b>Bodenreihe</b> (letztes belegtes Feld antippen), dann <b>Runde fertig</b>. Ist eine waagrechte Reihe voll, heißt es <b>Spielende</b>; die Endwertung und bei Gleichstand „mehr volle Reihen“ rechnet die App.</li>
+    <li><b>Ausverkauft – richtig einkreisen:</b> Ihr spielt ganz normal am Tisch, und wer mag, führt sein Theater in der App mit. Zuerst Theaterseite und die vier Wertungskarten antippen (A zuerst). In jeder Runde: <b>1.</b> Fähigkeit oder Siegpunkte wählen, <b>2.</b> den Kreis auf dem Ticket antippen, <b>3.</b> die Form im Theater schieben, bis sie <b>grün</b> ist. Bei Rot steht darunter, was nicht passt. Erst dann auf dem Papier einkreisen und auf „Runde fertig“ tippen.</li>
+    <li><b>Ausverkauft – die Nachbarn:</b> Führt dein Nachbar sein Blatt auch in der App, kennt sie seine Kreise schon. Spielt er nur auf Papier, fragt sie vor deinem Zug, welchen Kreis er ausgemalt hat. Ab drei Spielern stellst du am Anfang die Sitzordnung ein. Beim Zusatz-Platz zählt für die Farbe nur die Form selbst, nicht der zusätzliche Platz. Am Ende trägst du für alle, die nur auf Papier gespielt haben, die Gesamtpunkte ein.</li>
     <li><b>Jeder auf seinem Handy:</b> Wer die Partie startet, wählt das so aus. Die anderen bekommen in ihrer App oben „spielst du mit?“ und tippen auf <b>Mitspielen</b>. Jeder sieht die Punkte der anderen und kann deren Blätter ansehen (👁). Am Ende tippt einer auf <b>Spielende</b> und speichert das Ergebnis. Oder <b>Alle auf diesem Gerät</b>: oben zwischen den Spielern umschalten.</li>
     <li>Eingeben geht per Auswahlfenster: bei <b>Qwixx</b> die Karte eines Spielers antippen und je Farbe einmal die Zahl der Kreuze wählen („Weiter“ führt zum nächsten Spieler). Bei <b>Wizard</b> die Zahl antippen – danach öffnet sich automatisch der nächste Spieler.</li>
     <li><b>Dixit:</b> Jede Runde den Erzähler antippen (★, wechselt danach von selbst weiter) und bei jedem anderen, auf wessen Karte er getippt hat. Die App rechnet nach den Regeln: Haben alle oder niemand die Karte des Erzählers erraten, bekommt er 0 und alle anderen 2 Punkte – sonst bekommen der Erzähler und alle Richtigen 3. Dazu gibt es 1 Bonuspunkt für jeden Tipp auf die eigene Karte. Schluss ist bei 30 Punkten – bei großen Runden lässt sich das Ziel ändern. Vor dem Start „Womit wird gespielt?“ antippen – Grundspiel und Erweiterungen, mehrere möglich, auch nur Erweiterungen. Das steht dann bei der Partie.</li>
@@ -9033,6 +9533,11 @@ function NUR_ADMIN(t){ return { t, admin:true }; }
 function neuSichtbar(n){ return typeof n === 'string' || !n.admin || E.admin; }
 function neuText(n){ return typeof n === 'string' ? n : n.t; }
 const VERSIONEN = [
+  { v:'v2.29', datum:'29.12.2026', neu:[
+    'Neu: Ausverkauft-Block – die App kennt das aktuelle Ticket und zeigt grün oder rot, ob du deine Form so einkreisen darfst, und warum nicht',
+    'Ausverkauft: beide Theater (A und B), alle 14 Wertungskarten, Mehrheiten und Siegpunkte werden am Ende ausgerechnet – auch solo gegen den Konkurrenten',
+    'Behoben: Spielen mehrere auf dem eigenen Handy (z. B. Qwixx, Azul), kamen die Einträge der anderen manchmal erst verspätet auf den Bildschirm'
+  ]},
   { v:'v2.28', datum:'29.12.2026', neu:[
     '📺 Spielbrett jetzt auch für Cabo, Skyjo, Flip 7 und Phase 10 – mit eigenen Figurfarben für jeden Mitspieler',
     'Cabo: Wer genau 100 erreicht, springt auf dem Brett sichtbar zurück auf 50; Skyjo: bei Minuspunkten geht die Figur rückwärts'
