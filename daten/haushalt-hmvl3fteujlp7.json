@@ -2888,8 +2888,47 @@
  ],
  "live": {
   "gmvlch98lgubm": {
-   "aus": true,
-   "stand": 1798457097182
+   "sid": "smvmpi5egc06c",
+   "shid": "hmvl3fteujlp7",
+   "name": "Dixit",
+   "w": {
+    "art": "dixit"
+   },
+   "mit": [
+    {
+     "pid": "pmvl9layukjpl",
+     "name": "Birgit",
+     "farbe": "#D93636"
+    },
+    {
+     "pid": "pmvl9l3p8z309",
+     "name": "Christian",
+     "farbe": "#2F6FDE"
+    },
+    {
+     "pid": "pmvlefhlltfpt",
+     "name": "Petra",
+     "farbe": "#8E97A3"
+    },
+    {
+     "pid": "pmvlefhlltxh1",
+     "name": "Rolf",
+     "farbe": "#2E9E4F"
+    }
+   ],
+   "runden": [],
+   "plaetze": [],
+   "gewinner": [],
+   "ende": false,
+   "datum": "2026-12-29",
+   "start": 1798532274612,
+   "kreis": "kmvl9jqd69inu",
+   "blatt": {},
+   "erw": [
+    "revelations"
+   ],
+   "hid": "hmvl3fteujlp7",
+   "stand": 1798532274614
   },
   "gmvlch98lgubm-1798382939002": {
    "sid": "smvma0zpe7ly8",
