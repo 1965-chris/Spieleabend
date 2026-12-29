@@ -396,6 +396,14 @@ a.knopf{text-decoration:none}
 .brett-weg svg{position:absolute;inset:0;display:block;font-family:var(--rund)}
 .brett-figuren{position:absolute;inset:0}
 .brett-figur{position:absolute;left:0;top:0;transition:transform var(--dauer,.34s) linear,width .3s,height .3s;filter:drop-shadow(0 3px 3px rgba(5,8,30,.55))}
+.brett-huepf{position:absolute;inset:0;transform-origin:50% 92%}
+.brett-figur .krone{animation:krone-auf .5s cubic-bezier(.3,1.5,.6,1) both}
+.brett-figur.jubelt .brett-huepf{animation:brett-jubel 1.5s ease-in-out infinite}
+@keyframes krone-auf{from{transform:translateY(-9px);opacity:0}}
+@keyframes brett-jubel{0%,50%,100%{transform:scale(1.25)}8%,58%{transform:scale(1.36,1.12)}25%{transform:translateY(var(--hop,-26%)) rotate(-9deg) scale(1.25)}75%{transform:translateY(var(--hop,-26%)) rotate(9deg) scale(1.25)}}
+.brett-konfetti{position:absolute;inset:0;z-index:400;pointer-events:none;overflow:hidden}
+.brett-konfetti i{position:absolute;top:-24px;height:13px;border-radius:2px;opacity:0;animation:brett-konfetti 3s linear both}
+@keyframes brett-konfetti{0%{opacity:1;transform:none}85%{opacity:1}100%{opacity:0;top:102%;transform:translateX(var(--w)) rotate(var(--d))}}
 .brett-figur svg{width:100%;height:100%;display:block;overflow:visible}
 .brett-figur b{position:absolute;left:0;right:0;top:41%;text-align:center;line-height:1;color:#fff;font-family:var(--rund);text-shadow:0 0 2px #10143a,0 0 3px #10143a,0 1px 2px #10143a}
 .brett-spur{position:absolute;border-radius:99px;opacity:.9;transition:width var(--dauer,.34s) linear;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.45)}
@@ -413,7 +421,7 @@ a.knopf{text-decoration:none}
 @media (max-aspect-ratio:1/1){ .brett{grid-template:auto minmax(0,1fr) auto / minmax(0,1fr);grid-template-areas:"kopf" "feld" "rang"}
   .brett-rang{display:grid;grid-template-columns:repeat(auto-fit,minmax(165px,1fr));gap:0 20px;max-height:38vh;padding-top:8px} .brett-kopf{flex-wrap:wrap} .brett-text{flex-basis:55%} }
 @media (max-width:520px){ .brett-wach{order:9;flex-basis:100%;margin-top:-8px} }
-@media (prefers-reduced-motion: reduce){ .brett-figur,.brett-spur{transition:none} }
+@media (prefers-reduced-motion: reduce){ .brett-figur,.brett-spur{transition:none} .brett-figur .krone,.brett-figur.jubelt .brett-huepf{animation:none} .brett-figur.jubelt .brett-huepf{transform:scale(1.25)} }
 .sp-zeile{display:flex;align-items:center;gap:8px;padding:7px 0;border-bottom:1px solid var(--linie)}
 .sp-zeile .pb-name,.sp-zeile .eingabe{flex:1 1 auto;min-width:0}
 .sp-zeile.aus .pb-name{color:var(--leise);text-decoration:line-through}
@@ -1373,7 +1381,7 @@ details summary{cursor:pointer;color:var(--filz);font-weight:600;font-size:14.5p
    Daten:  daten/haushalt-<id>.json  (eine Datei pro Haushalt)
    Fotos:  bilder/<spiel>-<zeit>.jpg (eine Datei pro Foto)
    ===================================================================== */
-const VERSION = 'v2.30';
+const VERSION = 'v2.31';
 /* Erhöht sich, wenn neue Angaben dazukommen (2 = Mitspieler). Dann holt jedes Gerät einmal alle Dateien neu,
    damit nichts fehlt, was eine ältere App-Version beim Laden weggelassen hat. */
 const DATENSTAND = 2;
@@ -8353,7 +8361,7 @@ document.addEventListener('visibilitychange', wachHalten);
 /* ---------- Spielbrett für Tablet und PC (Dixit, Cabo, Skyjo, Flip 7, Phase 10) ----------
    Zeigt den Block groß als Weg mit Figuren. Der Block läuft auf diesem Gerät oder wird live geteilt – dann schaut das Brett regelmäßig nach.
    Es folgt dem Block auch, wenn ihn ein anderes Gerät weiterführt, und zeigt nach dem Speichern den Endstand. Eigene Zeichnung, nicht das Brett aus der Schachtel. */
-const BRETT = { el:null, key:'', x:null, vorbei:false, pos:new Map(), plan:new Map(), stand:'', runden:0, masse:'', takt:null, lauf:null };
+const BRETT = { el:null, key:'', x:null, vorbei:false, pos:new Map(), plan:new Map(), stand:'', runden:0, masse:'', takt:null, lauf:null, krone:new Set(), jubel:new Set(), konfetti:false, ziel:null };
 function brettGeht(w){ return !!w && (w.art === 'dixit' || w.art === 'phase10' || (w.art === 'grenze' && !!(w.cabo || w.skyjo || w.flip7))); }
 function brettQuelle(){
   const eigen = blockOffene().find(x => blockKey(x) === BRETT.key); if (eigen) return { x:eigen, vorbei:false };
@@ -8371,15 +8379,17 @@ function brettStand(x){
     const nm = pid => esc((B.mit.find(p => p.pid === pid) || {}).name || '?'), alle = f => Object.fromEntries(B.mit.map(p => [p.pid, f(p.pid)]));
     const sieger = B.ende && B.runden.length ? blockErgebnis().gewinner : [], siegText = pkt => `<b>🏆 ${sieger.map(nm).join(' und ')}</b> ${sieger.length > 1 ? 'gewinnen' : 'gewinnt'} ${pkt}`;
     const nachWert = (v, tief) => B.mit.map(p => p.pid).sort((a, b) => tief ? v[a] - v[b] : v[b] - v[a]);
+    // Krone: am Ende die Sieger, sonst alle, die vorn liegen – aber niemand, solange alle gleichauf sind
+    const fuehrt = (rang, wert) => { if (sieger.length) return sieger; const l = rang.filter(pid => wert(pid) === wert(rang[0])); return !B.runden.length || (l.length === rang.length && rang.length > 1) ? [] : l; };
     if (art === 'dixit'){
       const sum = dixitSummen(), ziel = dixitStand().ziel || DIXIT_ZIEL, erz = B.ende ? null : dixitErzaehler();
-      return { typ:'weg', von:0, bis:ziel, ort:alle(pid => Math.min(ziel, sum[pid])), ueber:{}, wert:sum, rang:nachWert(sum), sieger, erz:erz && erz.pid,
+      return { typ:'weg', von:0, bis:ziel, ort:alle(pid => Math.min(ziel, sum[pid])), ueber:{}, wert:sum, rang:nachWert(sum), sieger, vorn:fuehrt(nachWert(sum), pid => sum[pid]), erz:erz && erz.pid,
         plus:alle(pid => letzte && letzte.p && letzte.p[pid] ? `+${letzte.p[pid]}` : ''), text:sieger.length ? siegText(`mit ${sum[sieger[0]]} Punkten`) : erz ? `${nr} · erzählt: <b>★ ${esc(erz.name)}</b>` : '',
         feld:i => i === 0 ? { t:'Start', f:'start' } : i === ziel ? { t:`★ ${i}`, f:'ziel' } : { t:i, f:i % 5 ? '' : 'fuenf' } };
     }
     if (art === 'phase10'){
       const st = alle(phase10Stand);
-      return { typ:'weg', von:1, bis:11, ort:alle(pid => st[pid].geschafft + 1), ueber:{}, wert:alle(pid => st[pid].geschafft >= 10 ? 'fertig' : `Ph. ${st[pid].geschafft + 1}`), unter:alle(pid => `${st[pid].punkte} Punkte`), rang:phase10Rang(), sieger,
+      return { typ:'weg', von:1, bis:11, ort:alle(pid => st[pid].geschafft + 1), ueber:{}, wert:alle(pid => st[pid].geschafft >= 10 ? 'fertig' : `Ph. ${st[pid].geschafft + 1}`), unter:alle(pid => `${st[pid].punkte} Punkte`), rang:phase10Rang(), sieger, vorn:fuehrt(phase10Rang(), pid => `${st[pid].geschafft}|${st[pid].punkte}`),
         plus:alle(pid => letzte && letzte[pid] ? (letzte[pid].ok ? '✓' : '') : ''),
         text:sieger.length ? siegText(st[sieger[0]].geschafft >= 10 ? `– Phase 10 geschafft, ${st[sieger[0]].punkte} Punkte` : `– ${st[sieger[0]].geschafft} Phasen, ${st[sieger[0]].punkte} Punkte`) : `${nr} · wer zuerst Phase 10 schafft`,
         feld:i => i === 11 ? { t:'★ Ziel', f:'ziel' } : { t:i, f:i % 2 ? '' : 'fuenf', u:PHASEN[i - 1] } };
@@ -8387,7 +8397,7 @@ function brettStand(x){
     const sum = blockSummen(), g = B.w.grenze, tief = B.w.sieger === 'tief';
     const marke = pid => letzte ? caboZelle(letzte, pid).replace(/<small class="pb-roh"[^>]*>[^<]*<\/small>/, '') + ((letzte._halb || []).includes(pid) ? '<small class="pb-halb">½</small>' : '') : '';
     const plus = alle(pid => letzte && pid in letzte ? `${marke(pid)} ${letzte[pid] < 0 ? '−' + Math.abs(letzte[pid]) : '+' + letzte[pid]}` : '');
-    const basis = { ueber:{}, wert:alle(pid => String(sum[pid]).replace('-', '−')), rang:nachWert(sum, tief), sieger, plus };
+    const basis = { ueber:{}, wert:alle(pid => String(sum[pid]).replace('-', '−')), rang:nachWert(sum, tief), sieger, vorn:fuehrt(nachWert(sum, tief), pid => sum[pid]), plus };
     if (B.w.flip7){
       const sieben = letzte && letzte._f7 && Object.keys(letzte._f7).find(pid => (letzte._f7[pid].z || []).length === 7);
       return { ...basis, typ:'bahn', von:0, bis:g, ort:sum, text:sieger.length ? siegText(`mit ${sum[sieger[0]]} Punkten`) : `${nr} · ${sieben ? `🎉 Flip 7 von <b>${nm(sieben)}</b>` : `wer zuerst ${g} hat`}` };
@@ -8450,13 +8460,34 @@ function brettKuerzel(mit){
     aus.set(p.pid, k); }
   return aus;
 }
+const KRONE = '<path class="krone" d="M7.7 2.7 6.700-2.900l3 2L12-4.300l2.300 3.400 3-2-1 5.600c-2.500.9-6.100.9-8.600 0z" fill="#ffd23f" stroke="#7a4b00" stroke-width=".7" stroke-linejoin="round"/>';
+const MEEPLE_JUBEL = 'M9 9.600 5.200 3.600c-.6-1-2.400-.9-2.900.2-.3.7-.1 1.300.2 1.900l5.400 8.700-2.500 6.100c-.4 1 .3 2.100 1.400 2.100h2.600L12 17.800l2.600 4.800h2.600c1.100 0 1.800-1.100 1.400-2.100l-2.500-6.100 5.400-8.700c.3-.6.5-1.200.2-1.900-.5-1.100-2.300-1.200-2.900-.2L15 9.600z';
+/* Sind alle Figuren angekommen, wandert die Krone weiter – und am Ende wird gejubelt */
+function brettAngekommen(x, weg, st){
+  if (!BRETT.el || !BRETT.ziel) return;
+  const gleich = (a, b) => a.size === b.length && b.every(k => a.has(k)), { vorn, sieger } = BRETT.ziel;
+  if (!gleich(BRETT.krone, vorn) || !gleich(BRETT.jubel, sieger)){ BRETT.krone = new Set(vorn); BRETT.jubel = new Set(sieger); brettFiguren(x, weg, st); }
+  if (!sieger.length) BRETT.konfetti = false;
+  else if (!BRETT.konfetti){ BRETT.konfetti = true; brettKonfetti(x.mit.map(p => p.farbe)); }
+}
+function brettKonfetti(farben){
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const el = document.createElement('div'), f = ['#ffd23f', '#fff', ...farben], z = Math.random; el.className = 'brett-konfetti'; el.setAttribute('aria-hidden', 'true');
+  el.innerHTML = Array.from({ length:70 }, (_, i) => `<i style="left:${(z() * 100).toFixed(1)}%;background:${esc(f[i % f.length])};width:${(6 + z() * 7).toFixed(0)}px;animation-delay:${(z() * 2.2).toFixed(2)}s;animation-duration:${(2.6 + z() * 2.2).toFixed(2)}s;--w:${(z() * 160 - 80).toFixed(0)}px;--d:${(z() * 1400 - 700).toFixed(0)}deg"></i>`).join('');
+  $('.brett-feld', BRETT.el).appendChild(el); setTimeout(() => el.remove(), 7500);
+}
 function brettFigur(p, gr, x, y, tiefe, kurz){
   const el = $('.brett-figuren', BRETT.el);
   let b = $$('.brett-figur', el).find(q => q.dataset.pid === p.pid);
   if (!b){ b = document.createElement('div'); b.className = 'brett-figur'; b.dataset.pid = p.pid; el.appendChild(b); }
-  b.style.width = b.style.height = `${gr}px`; b.style.zIndex = tiefe;
+  b.style.width = b.style.height = `${gr}px`; b.style.zIndex = BRETT.jubel.has(p.pid) ? 200 + tiefe : tiefe;
+  if (BRETT.jubel.has(p.pid)){                                                // Jubeln braucht Platz nach oben und zur Seite
+    const breit = BRETT.el.querySelector('.brett-feld').clientWidth, hop = Math.max(.08, Math.min(.26, (y - 4) / gr - 1.26));
+    b.style.setProperty('--hop', `${(-hop * 100).toFixed(0)}%`); y = Math.max(y, (1.26 + hop) * gr + 4); x = Math.max(gr * .72, Math.min(breit - gr * .72, x));
+  }
   b.style.transform = `translate(${(x - gr / 2).toFixed(1)}px, ${(y - gr * .8).toFixed(1)}px)`;
-  const html = `<svg viewBox="0 0 24 24" aria-hidden="true" fill="${esc(p.farbe || '#8A93A0')}" stroke="#fff" stroke-width="1.1" stroke-linejoin="round" paint-order="stroke"><circle cx="12" cy="5.3" r="3.5"/><path d="${MEEPLE}"/></svg><b style="font-size:${Math.max(9, gr * .24).toFixed(0)}px">${esc(kurz)}</b>`;
+  const jubelt = BRETT.jubel.has(p.pid); b.classList.toggle('jubelt', jubelt); b.classList.toggle('fuehrt', BRETT.krone.has(p.pid));
+  const html = `<span class="brett-huepf"><svg viewBox="0 0 24 24" aria-hidden="true" fill="${esc(p.farbe || '#8A93A0')}" stroke="#fff" stroke-width="1.1" stroke-linejoin="round" paint-order="stroke"><circle cx="12" cy="5.3" r="3.5"/><path d="${jubelt ? MEEPLE_JUBEL : MEEPLE}"/>${BRETT.krone.has(p.pid) ? KRONE : ''}</svg><b style="font-size:${Math.max(9, gr * .24).toFixed(0)}px">${esc(kurz)}</b></span>`;
   if (b.dataset.bild !== html){ b.dataset.bild = html; b.innerHTML = html; }
 }
 function brettFiguren(x, weg, st){
@@ -8490,11 +8521,12 @@ function brettZeichnen(springen){
   const st = brettStand(x), kurz = brettKuerzel(x.mit), sieg = st.sieger.length > 0;
   $('.brett-text', el).innerHTML = sieg ? st.text : x.ende || q.vorbei ? 'Das Spiel ist vorbei' : st.text;
   $('.brett-rang', el).innerHTML = st.rang.map(pid => { const p = x.mit.find(y => y.pid === pid);
-    return `<li class="${sieg && st.sieger.includes(pid) ? 'sieger' : ''}">${figur(p.farbe || '#8A93A0', 26)}<span class="n">${esc(p.name)}${kurz.get(pid).length > 1 ? ` <small>${esc(kurz.get(pid))}</small>` : ''}${!sieg && st.erz === pid ? ' ★' : ''}${st.unter ? `<small class="u">${st.unter[pid]}</small>` : ''}</span>${st.plus[pid] ? `<small class="p">${st.plus[pid]}</small>` : ''}<b>${st.wert[pid]}</b></li>`; }).join('');
+    return `<li class="${sieg && st.sieger.includes(pid) ? 'sieger' : ''}">${figur(p.farbe || '#8A93A0', 26).replace('</svg>', `${st.vorn.includes(pid) ? KRONE : ''}</svg>`)}<span class="n">${esc(p.name)}${kurz.get(pid).length > 1 ? ` <small>${esc(kurz.get(pid))}</small>` : ''}${!sieg && st.erz === pid ? ' ★' : ''}${st.unter ? `<small class="u">${st.unter[pid]}</small>` : ''}</span>${st.plus[pid] ? `<small class="p">${st.plus[pid]}</small>` : ''}<b>${st.wert[pid]}</b></li>`; }).join('');
   $('.brett-rang', el).dataset.viele = x.mit.length > 8 ? '1' : '';
   const feld = $('.brett-feld', el), W = Math.round(feld.clientWidth), H = Math.round(feld.clientHeight); if (W < 50 || H < 50) return;
   const weg = brettWeg(st, W, H), masse = [W, H, st.typ, st.von, st.bis, weg.bahn ? x.mit.length : ''].join('x'), neuesBrett = masse !== BRETT.masse;
   if (neuesBrett){ BRETT.masse = masse; $('.brett-weg', el).innerHTML = brettKulisse(W, H, weg, st, x.mit); }
+  BRETT.ziel = { vorn:st.vorn, sieger:st.sieger };
   // Figuren laufen Feld für Feld zu ihrem neuen Stand; große Sprünge gehen schneller. Läuft schon alles zum selben Ziel, nicht neu anfangen.
   const ruhig = springen || matchMedia('(prefers-reduced-motion: reduce)').matches, stand = JSON.stringify([x.runden.length, st.ort]);
   if (stand === BRETT.stand && BRETT.lauf && !springen && !neuesBrett){ return; }
@@ -8503,7 +8535,9 @@ function brettZeichnen(springen){
   const tempo = ms => $('.brett-figuren', el).style.setProperty('--dauer', `${ms}ms`), start = pid => BRETT.pos.get(pid) ?? Math.max(st.von, 0);
   if (ruhig || weg.bahn){
     tempo(ruhig ? 0 : 1600); for (const p of x.mit) BRETT.pos.set(p.pid, st.ort[p.pid]);
-    brettFiguren(x, weg, st); return;
+    brettFiguren(x, weg, st);
+    if (ruhig) brettAngekommen(x, weg, st); else BRETT.lauf = setTimeout(() => { BRETT.lauf = null; brettAngekommen(x, weg, st); }, 1650);
+    return;
   }
   BRETT.plan = new Map(x.mit.map(p => [p.pid, neueRunde && st.ueber[p.pid] !== undefined ? [st.ueber[p.pid], st.ort[p.pid]] : [st.ort[p.pid]]]));
   const weit = Math.max(1, ...x.mit.map(p => Math.abs(BRETT.plan.get(p.pid)[0] - start(p.pid)))), dauer = Math.round(Math.max(75, Math.min(380, 3800 / weit)));
@@ -8515,12 +8549,14 @@ function brettZeichnen(springen){
     if (offen){ BRETT.lauf = setTimeout(schritt, dauer); return; }
     BRETT.lauf = null;
     const zurueck = x.mit.filter(p => BRETT.plan.get(p.pid).length > 1);   // kurz auf der 100 stehen, dann in einem Satz zurück
-    if (zurueck.length) BRETT.lauf = setTimeout(() => { BRETT.lauf = null; if (!BRETT.el) return; for (const p of zurueck) BRETT.pos.set(p.pid, st.ort[p.pid]); BRETT.plan = new Map(x.mit.map(p => [p.pid, [st.ort[p.pid]]])); tempo(1000); brettFiguren(x, weg, st); }, 1300);
+    if (zurueck.length) BRETT.lauf = setTimeout(() => { BRETT.lauf = null; if (!BRETT.el) return; for (const p of zurueck) BRETT.pos.set(p.pid, st.ort[p.pid]); BRETT.plan = new Map(x.mit.map(p => [p.pid, [st.ort[p.pid]]])); tempo(1000); brettFiguren(x, weg, st);
+      BRETT.lauf = setTimeout(() => { BRETT.lauf = null; brettAngekommen(x, weg, st); }, 1050); }, 1300);
+    else BRETT.lauf = setTimeout(() => { BRETT.lauf = null; brettAngekommen(x, weg, st); }, dauer);
   };
   schritt();
 }
 function brettZeigen(key){
-  brettZu(); BRETT.key = key; BRETT.x = null; BRETT.pos = new Map(); BRETT.masse = ''; BRETT.stand = ''; BRETT.runden = 0;
+  brettZu(); BRETT.key = key; BRETT.x = null; BRETT.pos = new Map(); BRETT.masse = ''; BRETT.stand = ''; BRETT.runden = 0; BRETT.krone = new Set(); BRETT.jubel = new Set(); BRETT.konfetti = false; BRETT.ziel = null;
   if (!key || !brettQuelle().x){ toast('Das Spiel ist inzwischen vorbei.', 'fehler'); return; }
   const el = document.createElement('div'); el.className = 'brett'; el.setAttribute('role', 'dialog'); el.setAttribute('aria-label', 'Spielbrett');
   el.innerHTML = `<div class="brett-kopf"><p class="brett-text"></p><span class="brett-wach"></span>
@@ -8544,7 +8580,9 @@ function brettZu(){
   BRETT.el.remove(); BRETT.el = null;
 }
 let brettGroesse = null;
-addEventListener('resize', () => { if (!BRETT.el) return; clearTimeout(brettGroesse); brettGroesse = setTimeout(() => brettZeichnen(true), 120); });
+addEventListener('resize', () => { if (!BRETT.el) return; clearTimeout(brettGroesse); brettGroesse = setTimeout(() => {
+  const f = BRETT.el && $('.brett-feld', BRETT.el); if (f && !BRETT.masse.startsWith(`${Math.round(f.clientWidth)}x${Math.round(f.clientHeight)}x`)) brettZeichnen(true);   // nur wenn sich die Größe wirklich geändert hat
+}, 120); });
 addEventListener('keydown', e => { if (e.key === 'Escape' && BRETT.el && !document.fullscreenElement) brettZu(); });
 
 const BLOECKE = {
@@ -9403,7 +9441,7 @@ const HILFE = [
     <li><b>Falscher Name erwischt?</b> Ganz unten im Blatt auf <b>Spieler wechseln</b> tippen und auswählen, wer auf diesem Gerät spielt. Die bisherigen Einträge kannst du dabei mitnehmen. Es gehen auch mehrere, zum Beispiel wenn du für jemanden ohne Handy mitschreibst.</li>
     <li>Eingeben geht per Auswahlfenster: bei <b>Qwixx</b> die Karte eines Spielers antippen und je Farbe einmal die Zahl der Kreuze wählen („Weiter“ führt zum nächsten Spieler). Bei <b>Wizard</b> die Zahl antippen – danach öffnet sich automatisch der nächste Spieler.</li>
     <li><b>Dixit:</b> Jede Runde den Erzähler antippen (★, wechselt danach von selbst weiter) und bei jedem anderen, auf wessen Karte er getippt hat. Die App rechnet nach den Regeln: Haben alle oder niemand die Karte des Erzählers erraten, bekommt er 0 und alle anderen 2 Punkte – sonst bekommen der Erzähler und alle Richtigen 3. Dazu gibt es 1 Bonuspunkt für jeden Tipp auf die eigene Karte. Schluss ist bei 30 Punkten – bei großen Runden lässt sich das Ziel ändern. Vor dem Start „Womit wird gespielt?“ antippen – Grundspiel und Erweiterungen, mehrere möglich, auch nur Erweiterungen. Das steht dann bei der Partie.</li>
-    <li><b>📺 Spielbrett für Dixit, Cabo, Skyjo, Flip 7 und Phase 10:</b> Damit alle am Tisch sehen, wo sie stehen – auch wer die App nicht hat. Beim Start wählst du jedem eine Figurfarbe (später über „✏️ Spieler ändern“) und lässt <b>Live teilen</b> an. Auf dem Tablet oder PC dann oben bei „📡 … läuft bei …“ auf <b>Ansehen</b> und <b>📺 Spielbrett zeigen</b>. Nach jeder gespeicherten Runde laufen die Figuren weiter, meist innerhalb von 10 bis 20 Sekunden. Bei Cabo und Skyjo führt der Weg bis 100 – wer hinten bleibt, gewinnt; genau 100 bei Cabo springt zurück auf 50. Flip 7 ist ein Wettrennen bis 200, bei Phase 10 stehen die Figuren auf ihrer aktuellen Phase. Solange das Brett offen ist, hält die App den Bildschirm wach – auf iPhone und iPad ab iOS/iPadOS 18.4. Geht er trotzdem aus: am iPad unter Einstellungen → Anzeige & Helligkeit → Automatische Sperre auf „Nie“ stellen.</li>
+    <li><b>📺 Spielbrett für Dixit, Cabo, Skyjo, Flip 7 und Phase 10:</b> Damit alle am Tisch sehen, wo sie stehen – auch wer die App nicht hat. Beim Start wählst du jedem eine Figurfarbe (später über „✏️ Spieler ändern“) und lässt <b>Live teilen</b> an. Auf dem Tablet oder PC dann oben bei „📡 … läuft bei …“ auf <b>Ansehen</b> und <b>📺 Spielbrett zeigen</b>. Nach jeder gespeicherten Runde laufen die Figuren weiter, meist innerhalb von 10 bis 20 Sekunden. Bei Cabo und Skyjo führt der Weg bis 100 – wer hinten bleibt, gewinnt; genau 100 bei Cabo springt zurück auf 50. Flip 7 ist ein Wettrennen bis 200, bei Phase 10 stehen die Figuren auf ihrer aktuellen Phase. Wer gerade vorn liegt, trägt eine 👑, bei Gleichstand mehrere. Am Ende jubelt die Siegerfigur. Solange das Brett offen ist, hält die App den Bildschirm wach – auf iPhone und iPad ab iOS/iPadOS 18.4. Geht er trotzdem aus: am iPad unter Einstellungen → Anzeige & Helligkeit → Automatische Sperre auf „Nie“ stellen.</li>
     <li>Bekannte Spiele bekommen beim Eintragen gleich die übliche Wertung, z. B. 6 nimmt! bis 66 (wenigste gewinnt), UNO bis 500, Skyjo bis 100.</li>
     <li>Bei Punkten trägst du Runde für Runde ein, die App zählt zusammen und markiert, wer vorne liegt 👑. Bei „Bis zur Grenze“ erkennt sie das Spielende selbst. <b>Letzte Runde ändern</b> korrigiert Tippfehler.</li>
     <li>Der Punkteblock bleibt auf dem Gerät erhalten, auch wenn die App zwischendurch zu ist – oben steht dann <b>Punkteblock läuft … Weiter</b>.</li>
@@ -9582,6 +9620,10 @@ function NUR_ADMIN(t){ return { t, admin:true }; }
 function neuSichtbar(n){ return typeof n === 'string' || !n.admin || E.admin; }
 function neuText(n){ return typeof n === 'string' ? n : n.t; }
 const VERSIONEN = [
+  { v:'v2.31', datum:'29.12.2026', neu:[
+    '📺 Spielbrett: Wer führt, trägt eine 👑 – bei Gleichstand alle, die vorn liegen',
+    '📺 Spielbrett: Am Ende reißt die Siegerfigur die Arme hoch und jubelt im Konfetti'
+  ]},
   { v:'v2.30', datum:'29.12.2026', neu:[
     'Ausverkauft, Qwixx, Azul und Co.: Beim Start fragt die App deutlich „Wer spielt auf diesem Gerät?“ – vorher war einfach der Erste aus eurem Haushalt eingestellt',
     'Neu im laufenden Spiel: „Spieler wechseln“ – wer spielt auf diesem Gerät? Bisherige Einträge lassen sich dabei auf den richtigen Spieler übertragen, und ein Handy kann auch mehrere Blätter führen'
