@@ -2751,9 +2751,9 @@
    "id": "gmvlcjlfyw1x1",
    "art": "iPad",
    "app": true,
-   "version": "v2.28",
+   "version": "v2.30",
    "erst": 1792875164293,
-   "zuletzt": 1798533949167,
+   "zuletzt": 1798542885498,
    "name": "iPad Christian",
    "nameStand": 1792875867192,
    "push": {
@@ -2781,11 +2781,23 @@
      "h": "hmvl3fteujlp7",
      "n": "Dixit",
      "z": 1798456865529
+    },
+    {
+     "s": "smy0dly5peizv",
+     "h": "hmvl3fteujlp7",
+     "n": "Ausverkauft",
+     "z": 1798534272561
+    },
+    {
+     "s": "smvmo8ih7nf7b",
+     "h": "hmvl3fteujlp7",
+     "n": "Phase 10",
+     "z": 1798542884171
     }
    ],
    "update": {
-    "v": "v2.27",
-    "z": 1798533949167
+    "v": "v2.28",
+    "z": 1798542885498
    },
    "personen": [
     "pmvl9l3p8z309"
