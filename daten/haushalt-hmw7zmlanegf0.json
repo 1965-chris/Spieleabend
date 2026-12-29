@@ -8,6 +8,11 @@
  "spiele": [],
  "spieler": [
   {
+   "id": "pmy8ia9emmnvm",
+   "name": "Claudia",
+   "stand": 1798536650782
+  },
+  {
    "id": "pmy8i9zwao2vk",
    "name": "Hans-Jörg",
    "stand": 1798536638458
