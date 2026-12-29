@@ -386,7 +386,7 @@ a.knopf{text-decoration:none}
 .farb-wahl button{display:flex;flex-direction:column;align-items:center;gap:2px;padding:9px 2px 6px;border-radius:12px;border:1.5px solid var(--linie);background:var(--karte);color:var(--tinte);font-size:13px;font-weight:650;min-width:0}
 .farb-wahl button[aria-pressed="true"]{border-color:var(--filz);background:var(--filz-hell)}
 .farb-wahl small{color:var(--leise);font-weight:500;min-height:1.3em;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.brett{position:fixed;inset:0;z-index:70;background:#161943;color:#fff;display:grid;grid-template:auto minmax(0,1fr) / minmax(0,1fr) minmax(210px,25%);grid-template-areas:"kopf kopf" "feld rang";
+.brett{position:fixed;inset:0;z-index:70;background:#161943;color:#fff;display:grid;grid-template:auto minmax(0,1fr) / minmax(0,1fr) minmax(220px,27%);grid-template-areas:"kopf kopf" "feld rang";
   padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);-webkit-user-select:none;user-select:none}
 .brett-kopf{grid-area:kopf;display:flex;align-items:center;gap:12px;padding:8px 14px}
 .brett-text{flex:1;margin:0;font-size:clamp(17px,2.3vw,28px);line-height:1.2}
@@ -395,22 +395,25 @@ a.knopf{text-decoration:none}
 .brett-feld{grid-area:feld;position:relative;overflow:hidden;min-height:0}
 .brett-weg svg{position:absolute;inset:0;display:block;font-family:var(--rund)}
 .brett-figuren{position:absolute;inset:0}
-.brett-figur{position:absolute;left:0;top:0;transition:transform .34s ease-in-out,width .34s,height .34s;filter:drop-shadow(0 3px 3px rgba(5,8,30,.55))}
+.brett-figur{position:absolute;left:0;top:0;transition:transform var(--dauer,.34s) linear,width .3s,height .3s;filter:drop-shadow(0 3px 3px rgba(5,8,30,.55))}
 .brett-figur svg{width:100%;height:100%;display:block;overflow:visible}
 .brett-figur b{position:absolute;left:0;right:0;top:41%;text-align:center;line-height:1;color:#fff;font-family:var(--rund);text-shadow:0 0 2px #10143a,0 0 3px #10143a,0 1px 2px #10143a}
+.brett-spur{position:absolute;border-radius:99px;opacity:.9;transition:width var(--dauer,.34s) linear;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.45)}
 .brett-rang{grid-area:rang;list-style:none;margin:0;padding:6px 16px 10px;overflow-y:auto;display:flex;flex-direction:column;justify-content:safe center;gap:2px}
-.brett-rang li{display:flex;align-items:center;gap:9px;padding:clamp(5px,1.1vh,11px) 0;border-bottom:1px solid #343a7c;font-size:clamp(17px,2vw,25px)}
+.brett-rang li{display:flex;align-items:center;gap:7px;padding:clamp(5px,1.1vh,11px) 0;border-bottom:1px solid #343a7c;font-size:clamp(17px,2vw,25px)}
 .brett-rang[data-viele="1"] li{font-size:17px;padding:4px 0}
 .brett-rang .figur{flex:none;stroke:#fff;stroke-width:1.2;overflow:visible}
 .brett-rang .n{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .brett-rang .n small{font-size:.7em;color:#c9cbf0}
-.brett-rang .p{color:#8fe0c0;font-weight:700;font-size:.72em}
-.brett-rang li>b{font-variant-numeric:tabular-nums;font-size:1.25em}
+.brett-rang .n small.u{display:block;font-size:.62em;line-height:1.1}
+.brett-rang .p small{font-size:.85em}
+.brett-rang .p{white-space:nowrap;color:#8fe0c0;font-weight:700;font-size:.72em}
+.brett-rang li>b{font-variant-numeric:tabular-nums;font-size:1.2em}
 .brett-rang li.sieger{color:#ffdf7a}
 @media (max-aspect-ratio:1/1){ .brett{grid-template:auto minmax(0,1fr) auto / minmax(0,1fr);grid-template-areas:"kopf" "feld" "rang"}
   .brett-rang{display:grid;grid-template-columns:repeat(auto-fit,minmax(165px,1fr));gap:0 20px;max-height:38vh;padding-top:8px} .brett-kopf{flex-wrap:wrap} .brett-text{flex-basis:55%} }
 @media (max-width:520px){ .brett-wach{order:9;flex-basis:100%;margin-top:-8px} }
-@media (prefers-reduced-motion: reduce){ .brett-figur{transition:none} }
+@media (prefers-reduced-motion: reduce){ .brett-figur,.brett-spur{transition:none} }
 .sp-zeile{display:flex;align-items:center;gap:8px;padding:7px 0;border-bottom:1px solid var(--linie)}
 .sp-zeile .pb-name,.sp-zeile .eingabe{flex:1 1 auto;min-width:0}
 .sp-zeile.aus .pb-name{color:var(--leise);text-decoration:line-through}
@@ -1288,7 +1291,7 @@ details summary{cursor:pointer;color:var(--filz);font-weight:600;font-size:14.5p
    Daten:  daten/haushalt-<id>.json  (eine Datei pro Haushalt)
    Fotos:  bilder/<spiel>-<zeit>.jpg (eine Datei pro Foto)
    ===================================================================== */
-const VERSION = 'v2.27';
+const VERSION = 'v2.28';
 /* Erhöht sich, wenn neue Angaben dazukommen (2 = Mitspieler). Dann holt jedes Gerät einmal alle Dateien neu,
    damit nichts fehlt, was eine ältere App-Version beim Laden weggelassen hat. */
 const DATENSTAND = 2;
@@ -5109,7 +5112,7 @@ function gaesteNamenPruefen(paare){
 function blockMindestens(){ const sx = spezialVon(B.w); return sx ? sx.min : B.w.art === 'gewinner' ? 1 : 2; }
 function spielerSheet(fertig){
   let liste = [...B.mit], weg = (B.raus || []).filter(x => x.n === B.runden.length).map(x => x.p);
-  const namen = new Map(), gast = p => p.pid.startsWith('gast:'), bunt = B.w.art === 'dixit';
+  const namen = new Map(), gast = p => p.pid.startsWith('gast:'), bunt = brettGeht(B.w);
   let farben = bunt ? figurFarben(liste, new Map(liste.map(p => [p.pid, p.farbe]))) : null;
   const s = sheet(`<form novalidate><div class="sheet-kopf"><h2>Spieler ändern</h2><button class="knopf-rund" type="button" data-zu aria-label="Schließen">${ic('x')}</button></div>
     <div data-sp-liste></div>
@@ -5620,12 +5623,13 @@ async function punkteblockStart(sp, { nurEintragenAnbieten = false, variante = '
   // Live teilen: vorgewählt, sobald Spieler aus mehreren Haushalten dabei sind (bis man selbst umschaltet); nicht bei „Ganz schön clever“ & Co.
   const liveBox = $('[data-live-teilen]', s); let liveSelbst = false;
   liveBox.addEventListener('change', () => { liveSelbst = true; });
+  const formBrett = () => brettGeht({ art:gewaehlteChips($('[data-gruppe="pb-art"]', s))[0] || '', ...Object.fromEntries(['cabo', 'skyjo', 'flip7'].map(k => { const x = $(`input[name="${k}"]`, s); return [k, !!(x && x.checked)]; })) });
   const liveVorschlag = () => {
     const art = gewaehlteChips($('[data-gruppe="pb-art"]', s))[0] || '';
     $('[data-live-feld]', s).hidden = art === 'gsc' || !!CF[art];
     if (liveSelbst) return;
     const hids = new Set($$('[data-gruppe="pb-mit"] .chip[aria-pressed="true"]', s).map(c => spielerHaushalt(c.dataset.wert)).filter(Boolean));
-    liveBox.checked = hids.size > 1 || art === 'dixit';      // Dixit: damit das Spielbrett auf Tablet oder PC den Stand bekommt
+    liveBox.checked = hids.size > 1 || formBrett();      // damit das Spielbrett auf Tablet oder PC den Stand bekommt
   };
   liveVorschlag();
   s.addEventListener('wahl', () => setTimeout(liveVorschlag, 0));
@@ -5634,7 +5638,7 @@ async function punkteblockStart(sp, { nurEintragenAnbieten = false, variante = '
   const farbenSetzen = mit => { const n = figurFarben(mit, farben); farben.clear(); for (const [k, v] of n) farben.set(k, v); };   // dieselbe Map behalten – die Farbwahl arbeitet damit
   const mitListe = () => $$('[data-gruppe="pb-mit"] .chip[aria-pressed="true"]', s).map(c => ({ pid:c.dataset.wert, name:c.dataset.name, farbe:c.dataset.farbe }));
   const farbenZeigen = () => {
-    const box = $('[data-farben]', s), mit = mitListe(), an = (gewaehlteChips($('[data-gruppe="pb-art"]', s))[0] || '') === 'dixit' && mit.length > 0;
+    const box = $('[data-farben]', s), mit = mitListe(), an = formBrett() && mit.length > 0;
     box.hidden = !an; if (!an) return;
     farbenSetzen(mit);
     const html = `<span class="feld-titel">Farben der Figuren (fürs 📺 Spielbrett)</span><div class="figur-liste">${mit.map(p => `<span>${figurKnopf(p, farben.get(p.pid))}${esc(p.name)}</span>`).join('')}</div>`;
@@ -5695,7 +5699,7 @@ async function punkteblockStart(sp, { nurEintragenAnbieten = false, variante = '
     const regeln = Object.fromEntries(['cabo', 'skyjo', 'flip7'].filter(k => $(`input[name="${k}"]`, f)).map(k => [k, an(k)]));
     const w = wertungNorm({ art, grenze:feldVon(f, 'grenze').value, sieger:regeln.flip7 ? 'hoch' : regeln.cabo || regeln.skyjo ? 'tief' : gewaehlteChips($('[data-gruppe="pb-sieger"]', s))[0], halb:an('halb'), ...regeln });
     const mit = $$('[data-gruppe="pb-mit"] .chip[aria-pressed="true"]', s).map(c => ({ pid:c.dataset.wert, name:c.dataset.name, farbe:c.dataset.farbe }));
-    if (art === 'dixit'){ farbenSetzen(mit); for (const p of mit) p.farbe = farben.get(p.pid); }
+    if (brettGeht(w)){ farbenSetzen(mit); for (const p of mit) p.farbe = farben.get(p.pid); }
     const sx = spezialVon(w), min = sx ? sx.min : art === 'gewinner' ? 1 : 2, max = sx && sx.max ? sx.max : 99;
     if (mit.length < min){ toast(min === 1 ? 'Bitte antippen, wer mitspielt.' : `Bitte mindestens ${min === 2 ? 'zwei' : min === 3 ? 'drei' : min} Mitspieler antippen.`, 'fehler'); return; }
     if (mit.length > max){ toast(`${sx.t}: höchstens ${max} Mitspieler.`, 'fehler'); return; }
@@ -5712,7 +5716,7 @@ async function punkteblockStart(sp, { nurEintragenAnbieten = false, variante = '
     if (B) toast(`„${B.name}“ bleibt offen – auf der Startseite geht es weiter`);
     blockParken();
     B = { sid:sp.id, shid:sp.ausgeliehenVon || sp.hid, name:spielName, w, mit, runden:[], plaetze:[], gewinner:[], ende:false, datum:heute(), start:Date.now(), kreis:kreisWahl || '', blatt:{}, ...(erw.length ? { erw } : {}), ...($('[data-live-teilen]', s).checked ? { live:true } : {}) };
-    if (art === 'dixit') figurFarbenMerken(mit);
+    if (brettGeht(w)) figurFarbenMerken(mit);
     blockSpeichern(); s.schliessen(); setTimeout(punkteblockZeigen, 240);
   });
 }
@@ -5787,7 +5791,7 @@ function punkteblockZeigen(){
     <p class="text-leise" style="margin-top:-6px">${esc(wertungText(B.w))}${erwText(B.name, B.erw) ? ` · mit ${esc(erwText(B.name, B.erw))}` : ''}</p>
     ${blockKartenHtml(B)}
     <p class="text-klein" style="margin:-4px 0 10px" data-live-zeile>${B.live ? '📡 <b>Live geteilt</b> – die anderen sehen mit' : 'Nicht live geteilt'} · <button class="knopf-link" type="button" data-live-um>${B.live ? 'ausschalten' : 'live teilen'}</button></p>
-    <p class="text-klein" style="margin:-6px 0 10px"><button class="knopf-link" type="button" data-spieler-um>✏️ Spieler ändern</button>${B.w.art === 'dixit' ? ' · <button class="knopf-link" type="button" data-brett-auf>📺 Spielbrett</button>' : ''}</p>
+    <p class="text-klein" style="margin:-6px 0 10px"><button class="knopf-link" type="button" data-spieler-um>✏️ Spieler ändern</button>${brettGeht(B.w) ? ' · <button class="knopf-link" type="button" data-brett-auf>📺 Spielbrett</button>' : ''}</p>
     <div data-pb-inhalt></div>
     <button class="knopf gefahr breit" type="button" data-pb-weg style="margin-top:18px">${ic('muell')}Punkteblock verwerfen</button>
     <p class="block-hinweis">Schließen geht jederzeit – der Punkteblock bleibt auf diesem Gerät erhalten, auch wenn du zwischendurch ein anderes Spiel anfängst.</p>`, { klasse:'gross', beimSchliessen:blockHinweisZeigen });
@@ -7800,45 +7804,97 @@ async function wachHalten(){
 function wachAus(){ WACH.soll = false; WACH.melden = null; const l = WACH.lock; WACH.lock = null; if (l) l.release().catch(() => {}); }
 document.addEventListener('visibilitychange', wachHalten);
 
-/* ---------- Spielbrett für Tablet und PC (Dixit) ----------
+/* ---------- Spielbrett für Tablet und PC (Dixit, Cabo, Skyjo, Flip 7, Phase 10) ----------
    Zeigt den Block groß als Weg mit Figuren. Der Block läuft auf diesem Gerät oder wird live geteilt – dann schaut das Brett regelmäßig nach.
    Es folgt dem Block auch, wenn ihn ein anderes Gerät weiterführt, und zeigt nach dem Speichern den Endstand. Eigene Zeichnung, nicht das Brett aus der Schachtel. */
-const BRETT = { el:null, key:'', x:null, vorbei:false, pos:new Map(), masse:'', takt:null, lauf:null };
+const BRETT = { el:null, key:'', x:null, vorbei:false, pos:new Map(), plan:new Map(), stand:'', runden:0, masse:'', takt:null, lauf:null };
+function brettGeht(w){ return !!w && (w.art === 'dixit' || w.art === 'phase10' || (w.art === 'grenze' && !!(w.cabo || w.skyjo || w.flip7))); }
 function brettQuelle(){
   const eigen = blockOffene().find(x => blockKey(x) === BRETT.key); if (eigen) return { x:eigen, vorbei:false };
   const f = blockFuehrt(BRETT.key); if (f && f.x) return { x:f.x, vorbei:false };
   for (const h of Object.values(D.haushalte)) for (const p of h.partien || []) if (p.block && blockKey(p.block) === BRETT.key) return { x:{ ...p.block, ende:true }, vorbei:true };
   return { x:BRETT.x, vorbei:true };
 }
+/* Alles, was das Brett zu einem Block wissen muss.
+   typ: 'weg' (Felder von–bis) oder 'bahn' (Wettrennen, jeder auf seiner Bahn); ort: wohin die Figuren gehören; ueber: Zwischenziel (Cabo: erst auf 100, dann zurück) */
 function brettStand(x){
   const merk = B;
-  try{ B = JSON.parse(JSON.stringify(x)); return { sum:dixitSummen(), ziel:dixitStand().ziel || DIXIT_ZIEL, erz:B.ende ? null : dixitErzaehler(), sieger:B.ende ? hoechsteGewinnen(dixitSummen()).gewinner : [] }; }
-  finally{ B = merk; }
+  try{
+    B = JSON.parse(JSON.stringify(x));
+    const art = B.w.art, letzte = B.runden[B.runden.length - 1] || null, nr = `<b>Runde ${B.runden.length + 1}</b>`;
+    const nm = pid => esc((B.mit.find(p => p.pid === pid) || {}).name || '?'), alle = f => Object.fromEntries(B.mit.map(p => [p.pid, f(p.pid)]));
+    const sieger = B.ende && B.runden.length ? blockErgebnis().gewinner : [], siegText = pkt => `<b>🏆 ${sieger.map(nm).join(' und ')}</b> ${sieger.length > 1 ? 'gewinnen' : 'gewinnt'} ${pkt}`;
+    const nachWert = (v, tief) => B.mit.map(p => p.pid).sort((a, b) => tief ? v[a] - v[b] : v[b] - v[a]);
+    if (art === 'dixit'){
+      const sum = dixitSummen(), ziel = dixitStand().ziel || DIXIT_ZIEL, erz = B.ende ? null : dixitErzaehler();
+      return { typ:'weg', von:0, bis:ziel, ort:alle(pid => Math.min(ziel, sum[pid])), ueber:{}, wert:sum, rang:nachWert(sum), sieger, erz:erz && erz.pid,
+        plus:alle(pid => letzte && letzte.p && letzte.p[pid] ? `+${letzte.p[pid]}` : ''), text:sieger.length ? siegText(`mit ${sum[sieger[0]]} Punkten`) : erz ? `${nr} · erzählt: <b>★ ${esc(erz.name)}</b>` : '',
+        feld:i => i === 0 ? { t:'Start', f:'start' } : i === ziel ? { t:`★ ${i}`, f:'ziel' } : { t:i, f:i % 5 ? '' : 'fuenf' } };
+    }
+    if (art === 'phase10'){
+      const st = alle(phase10Stand);
+      return { typ:'weg', von:1, bis:11, ort:alle(pid => st[pid].geschafft + 1), ueber:{}, wert:alle(pid => st[pid].geschafft >= 10 ? 'fertig' : `Ph. ${st[pid].geschafft + 1}`), unter:alle(pid => `${st[pid].punkte} Punkte`), rang:phase10Rang(), sieger,
+        plus:alle(pid => letzte && letzte[pid] ? (letzte[pid].ok ? '✓' : '') : ''),
+        text:sieger.length ? siegText(st[sieger[0]].geschafft >= 10 ? `– Phase 10 geschafft, ${st[sieger[0]].punkte} Punkte` : `– ${st[sieger[0]].geschafft} Phasen, ${st[sieger[0]].punkte} Punkte`) : `${nr} · wer zuerst Phase 10 schafft`,
+        feld:i => i === 11 ? { t:'★ Ziel', f:'ziel' } : { t:i, f:i % 2 ? '' : 'fuenf', u:PHASEN[i - 1] } };
+    }
+    const sum = blockSummen(), g = B.w.grenze, tief = B.w.sieger === 'tief';
+    const marke = pid => letzte ? caboZelle(letzte, pid).replace(/<small class="pb-roh"[^>]*>[^<]*<\/small>/, '') + ((letzte._halb || []).includes(pid) ? '<small class="pb-halb">½</small>' : '') : '';
+    const plus = alle(pid => letzte && pid in letzte ? `${marke(pid)} ${letzte[pid] < 0 ? '−' + Math.abs(letzte[pid]) : '+' + letzte[pid]}` : '');
+    const basis = { ueber:{}, wert:alle(pid => String(sum[pid]).replace('-', '−')), rang:nachWert(sum, tief), sieger, plus };
+    if (B.w.flip7){
+      const sieben = letzte && letzte._f7 && Object.keys(letzte._f7).find(pid => (letzte._f7[pid].z || []).length === 7);
+      return { ...basis, typ:'bahn', von:0, bis:g, ort:sum, text:sieger.length ? siegText(`mit ${sum[sieger[0]]} Punkten`) : `${nr} · ${sieben ? `🎉 Flip 7 von <b>${nm(sieben)}</b>` : `wer zuerst ${g} hat`}` };
+    }
+    // Cabo und Skyjo: Weg bis zur Grenze – wer am weitesten hinten bleibt, gewinnt. Bei Skyjo gibt es bei Bedarf Felder unter 0.
+    const von = Math.min(0, Math.floor(Math.min(0, ...Object.values(sum)) / 5) * 5), bis = B.w.halb ? g + 1 : g, halb = (letzte && letzte._halb) || [];
+    let neu = `die wenigsten Punkte gewinnen`;
+    if (letzte && letzte._kami) neu = `💥 Kamikaze von <b>${nm(letzte._kami)}</b>`;
+    else if (letzte && letzte._cabo) neu = `Cabo gesagt: <b>${nm(letzte._cabo)}</b>`;
+    else if (letzte && letzte._ende) neu = `beendet: <b>${nm(letzte._ende)}</b>`;
+    if (halb.length) neu = `🎯 <b>${halb.map(nm).join(' und ')}</b> genau ${g} – zurück auf ${g / 2}`;
+    return { ...basis, typ:'weg', von, bis, ort:alle(pid => Math.max(von, Math.min(bis, Math.round(sum[pid])))), ueber:Object.fromEntries(halb.map(pid => [pid, g])),
+      text:sieger.length ? siegText(`mit ${sum[sieger[0]]} Punkten`) : `${nr} · ${neu}`,
+      feld:i => i === 0 ? { t:von < 0 ? '0' : 'Start', f:'start' } : i === bis ? { t:'Ende', f:'aus' } : x.w.halb && i === g ? { t:i, f:'ziel' } : { t:String(i).replace('-', '−'), f:i < 0 ? 'minus' : i >= g * .9 ? 'rot2' : i >= g * .75 ? 'rot1' : i % 5 ? '' : 'fuenf' } };
+  } finally { B = merk; }
 }
-/* Der Weg: Felder 0 bis Ziel in Schlangenlinien von unten nach oben, so groß wie der Platz erlaubt */
-function brettWeg(ziel, W, H){
-  const n = ziel + 1, oben = 34, unten = 30, seite = 14;
+/* Der Weg in Schlangenlinien von unten nach oben, so groß wie der Platz erlaubt */
+function brettWeg(st, W, H){
+  if (st.typ === 'bahn'){
+    const n = st.rang.length, oben = 40, unten = 14, h = (H - oben - unten) / n, gr = Math.min(h * .8, 96, W * .16), x0 = gr * .62 + 6, x1 = W - gr * .62 - 6, max = st.bis * 1.1;
+    return { bahn:true, gr, h, oben, x0, x:v => x0 + Math.max(0, Math.min(v, max)) / max * (x1 - x0), y:i => oben + (i + .5) * h };
+  }
+  const n = st.bis - st.von + 1, oben = 34, unten = 30, seite = 14;
   let best = null;
-  for (let c = 4; c <= Math.min(n, 16); c++){ const z = Math.ceil(n / c), cw = (W - 2 * seite) / c, ch = (H - oben - unten) / z, g = Math.min(cw, ch * 1.02); if (!best || g > best.g) best = { c, z, cw, ch, g }; }
+  for (let c = 4; c <= Math.min(n, 20); c++){ const z = Math.ceil(n / c), cw = (W - 2 * seite) / c, ch = (H - oben - unten) / z, g = Math.min(cw, ch * 1.02); if (!best || g > best.g) best = { c, z, cw, ch, g }; }
   const { c, cw, ch, g } = best;
   const pkt = Array.from({ length:n }, (_, i) => { const z = Math.floor(i / c), k = i % c, sp = z % 2 ? c - 1 - k : k;
     return { x:seite + (sp + .5) * cw, y:H - unten - (z + .5) * ch + Math.sin(sp * 1.35 + z * 1.9) * ch * .09 }; });
-  return { pkt, r:Math.max(11, g * .3), cw };
+  return { pkt, r:Math.max(8, Math.min(58, g * (n > 70 ? .34 : .3))), cw };
 }
-function brettKulisse(W, H, weg, ziel){
+const FELD_FARBEN = { '':'#f6ecd2', fuenf:'#ffdf9a', start:'#8fe0c0', ziel:'#f4c84a', minus:'#bfe3f5', rot1:'#f7b48c', rot2:'#ee7f6b', aus:'#c93a4a' };
+function brettKulisse(W, H, weg, st, mit){
   let z = 7; const zufall = () => (z = (z * 16807) % 2147483647) / 2147483647;
   const sterne = Array.from({ length:46 }, () => `<circle cx="${(zufall() * W).toFixed(0)}" cy="${(zufall() * H * .6).toFixed(0)}" r="${(zufall() * 1.6 + .5).toFixed(1)}" fill="#fff" opacity="${(zufall() * .5 + .2).toFixed(2)}"/>`).join('');
   const huegel = (h, a, f) => { let d = `M0 ${H}`; for (let i = 0; i <= 12; i++) d += ` L${(W * i / 12).toFixed(0)} ${(H - h - Math.sin(i * .9 + a) * h * .22).toFixed(0)}`; return `<path d="${d} L${W} ${H}Z" fill="${f}"/>`; };
-  const { pkt, r } = weg, linie = pkt.map((p, i) => { if (!i) return `M${p.x} ${p.y}`; const q = pkt[i - 1], a = pkt[i - 2] || q, b = pkt[i + 1] || p;
-    return `C${(q.x + (p.x - a.x) / 6).toFixed(1)} ${(q.y + (p.y - a.y) / 6).toFixed(1)} ${(p.x - (b.x - q.x) / 6).toFixed(1)} ${(p.y - (b.y - q.y) / 6).toFixed(1)} ${p.x.toFixed(1)} ${p.y.toFixed(1)}`; }).join(' ');
-  const stein = (p, i) => { const start = i === 0, ende = i === ziel, zehn = i % 5 === 0, gr = start || ende ? r * 1.18 : r;
-    return `<ellipse cx="${p.x}" cy="${p.y + gr * .16}" rx="${gr}" ry="${gr * .86}" fill="#0b1030" opacity=".45"/><ellipse cx="${p.x}" cy="${p.y}" rx="${gr}" ry="${gr * .84}" fill="${ende ? '#f4c84a' : start ? '#8fe0c0' : zehn ? '#ffdf9a' : '#f6ecd2'}" stroke="${ende ? '#fff3c4' : '#c9b88c'}" stroke-width="2"/>
-      <text x="${p.x}" y="${p.y + gr * .3}" text-anchor="middle" font-size="${(gr * (start || ende ? .56 : .82)).toFixed(1)}" font-weight="800" fill="#3a3157">${start ? 'Start' : ende ? `★ ${i}` : i}</text>`; };
+  let inhalt = '';
+  if (weg.bahn){
+    const m = st.bis / 4, x = weg.x(st.bis), k = 9;
+    inhalt = [0, 1, 2, 3, 4].map(i => `<line x1="${weg.x(m * i)}" x2="${weg.x(m * i)}" y1="${weg.oben - 6}" y2="${H - 10}" stroke="#fff" stroke-opacity=".22" stroke-width="2" stroke-dasharray="3 7"/><text x="${weg.x(m * i)}" y="${weg.oben - 14}" text-anchor="middle" font-size="17" font-weight="800" fill="${i === 4 ? '#ffdf7a' : '#e4e0ff'}">${i === 4 ? `★ ${m * i}` : m * i}</text>`).join('')
+      + mit.map((p, i) => { const y = weg.y(i) + weg.h * .26, b = Math.max(8, Math.min(20, weg.h * .2)); return `<rect x="${weg.x0 - 8}" y="${y - b / 2}" width="${W - 2 * (weg.x0 - 8)}" height="${b}" rx="${b / 2}" fill="#0b1030" opacity=".45"/>`; }).join('')
+      + Array.from({ length:Math.ceil((H - weg.oben) / k) }, (_, i) => `<rect x="${x - k + (i % 2 ? k : 0)}" y="${weg.oben - 6 + i * k}" width="${k}" height="${k}" fill="#fff" opacity=".85"/><rect x="${x - k + (i % 2 ? 0 : k)}" y="${weg.oben - 6 + i * k}" width="${k}" height="${k}" fill="#20224f" opacity=".85"/>`).join('');
+  } else {
+    const { pkt, r } = weg, linie = pkt.map((p, i) => { if (!i) return `M${p.x} ${p.y}`; const q = pkt[i - 1], a = pkt[i - 2] || q, b = pkt[i + 1] || p;
+      return `C${(q.x + (p.x - a.x) / 6).toFixed(1)} ${(q.y + (p.y - a.y) / 6).toFixed(1)} ${(p.x - (b.x - q.x) / 6).toFixed(1)} ${(p.y - (b.y - q.y) / 6).toFixed(1)} ${p.x.toFixed(1)} ${p.y.toFixed(1)}`; }).join(' ');
+    const stein = (p, i) => { const f = st.feld(i + st.von), wort = /[a-zA-Z★]/.test(f.t), gr = wort ? r * 1.18 : r, us = Math.min(17, weg.cw / 13.5);
+      return `<ellipse cx="${p.x}" cy="${p.y + gr * .16}" rx="${gr}" ry="${gr * .86}" fill="#0b1030" opacity=".45"/><ellipse cx="${p.x}" cy="${p.y}" rx="${gr}" ry="${gr * .84}" fill="${FELD_FARBEN[f.f]}" stroke="${f.f === 'ziel' ? '#fff3c4' : f.f === 'aus' ? '#ffb9b0' : '#c9b88c'}" stroke-width="2"/>
+        <text x="${p.x}" y="${p.y + gr * .3}" text-anchor="middle" font-size="${(gr * (wort ? .56 : String(f.t).length > 2 ? .68 : .82)).toFixed(1)}" font-weight="800" fill="${f.f === 'aus' ? '#fff' : '#3a3157'}">${f.t}</text>
+        ${f.u && us >= 9 ? `<text x="${p.x}" y="${p.y + gr + us * 1.15}" text-anchor="middle" font-size="${us.toFixed(1)}" font-weight="650" fill="#fff" stroke="#241f56" stroke-width="3" paint-order="stroke">${esc(f.u)}</text>` : ''}`; };
+    inhalt = `<path d="${linie}" fill="none" stroke="#0b1030" stroke-opacity=".35" stroke-width="${(r * .8).toFixed(1)}" stroke-linecap="round" stroke-linejoin="round"/><path d="${linie}" fill="none" stroke="#c7b4ea" stroke-opacity=".55" stroke-width="${(r * .56).toFixed(1)}" stroke-linecap="round" stroke-linejoin="round"/>${pkt.map(stein).join('')}`;
+  }
   return `<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" aria-hidden="true"><defs><linearGradient id="brett-h" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1b1f5c"/><stop offset=".55" stop-color="#5a3f8f"/><stop offset="1" stop-color="#d9786c"/></linearGradient></defs>
-    <rect width="${W}" height="${H}" fill="url(#brett-h)"/>${sterne}<path transform="translate(${W * .87} ${H * .12}) scale(${(Math.min(W, H) * .075).toFixed(1)})" d="M.3 -.95A1 1 0 1 0 .95 .45A.85 .85 0 1 1 .3 -.95Z" fill="#fff4cf" opacity=".85"/>
-    ${huegel(H * .34, .4, '#4b3a86')}${huegel(H * .22, 2.1, '#3a3274')}${huegel(H * .1, 4, '#2b2960')}
-    <path d="${linie}" fill="none" stroke="#0b1030" stroke-opacity=".35" stroke-width="${(r * .8).toFixed(1)}" stroke-linecap="round" stroke-linejoin="round"/><path d="${linie}" fill="none" stroke="#c7b4ea" stroke-opacity=".55" stroke-width="${(r * .56).toFixed(1)}" stroke-linecap="round" stroke-linejoin="round"/>
-    ${pkt.map(stein).join('')}</svg>`;
+    <rect width="${W}" height="${H}" fill="url(#brett-h)"/>${sterne}<path transform="translate(${W * .87} ${H * .12}) scale(${(Math.min(W, H) * .075).toFixed(1)})" d="M.3 -.95A1 1 0 1 0 .95 .45A.85 .85 0 1 1 .3 -.95Z" fill="#fff4cf" opacity="${weg.bahn || weg.r < 34 ? .22 : .85}"/>
+    ${huegel(H * .34, .4, '#4b3a86')}${huegel(H * .22, 2.1, '#3a3274')}${huegel(H * .1, 4, '#2b2960')}${inhalt}</svg>`;
 }
 /* Kürzel auf der Figur: so kurz wie möglich, aber für jeden anders */
 function brettKuerzel(mit){
@@ -7848,20 +7904,35 @@ function brettKuerzel(mit){
     aus.set(p.pid, k); }
   return aus;
 }
-function brettFiguren(x, weg, ziel){
-  const el = $('.brett-figuren', BRETT.el), kurz = brettKuerzel(x.mit), felder = new Map();
-  for (const p of x.mit){ const f = Math.min(ziel, Math.max(0, BRETT.pos.get(p.pid) || 0)); if (!felder.has(f)) felder.set(f, []); felder.get(f).push(p); }
-  for (const alt of $$('.brett-figur', el)) if (!x.mit.some(p => p.pid === alt.dataset.pid)) alt.remove();
+function brettFigur(p, gr, x, y, tiefe, kurz){
+  const el = $('.brett-figuren', BRETT.el);
+  let b = $$('.brett-figur', el).find(q => q.dataset.pid === p.pid);
+  if (!b){ b = document.createElement('div'); b.className = 'brett-figur'; b.dataset.pid = p.pid; el.appendChild(b); }
+  b.style.width = b.style.height = `${gr}px`; b.style.zIndex = tiefe;
+  b.style.transform = `translate(${(x - gr / 2).toFixed(1)}px, ${(y - gr * .8).toFixed(1)}px)`;
+  const html = `<svg viewBox="0 0 24 24" aria-hidden="true" fill="${esc(p.farbe || '#8A93A0')}" stroke="#fff" stroke-width="1.1" stroke-linejoin="round" paint-order="stroke"><circle cx="12" cy="5.3" r="3.5"/><path d="${MEEPLE}"/></svg><b style="font-size:${Math.max(9, gr * .24).toFixed(0)}px">${esc(kurz)}</b>`;
+  if (b.dataset.bild !== html){ b.dataset.bild = html; b.innerHTML = html; }
+}
+function brettFiguren(x, weg, st){
+  const el = $('.brett-figuren', BRETT.el), kurz = brettKuerzel(x.mit);
+  for (const alt of $$('.brett-figur,.brett-spur', el)) if (!x.mit.some(p => p.pid === alt.dataset.pid) || (alt.classList.contains('brett-spur') && !weg.bahn)) alt.remove();
+  if (weg.bahn){
+    x.mit.forEach((p, i) => {
+      const v = BRETT.pos.get(p.pid) || 0, y = weg.y(i) + weg.h * .26, b = Math.max(8, Math.min(20, weg.h * .2));
+      let sp = $$('.brett-spur', el).find(q => q.dataset.pid === p.pid);
+      if (!sp){ sp = document.createElement('div'); sp.className = 'brett-spur'; sp.dataset.pid = p.pid; el.appendChild(sp); }
+      Object.assign(sp.style, { left:`${weg.x0 - 8}px`, top:`${y - b / 2}px`, height:`${b}px`, width:`${weg.x(v) - weg.x0 + 8}px`, background:p.farbe });
+      brettFigur(p, weg.gr, weg.x(v), y, 10 + i, kurz.get(p.pid));
+    });
+    return;
+  }
+  const felder = new Map();
+  for (const p of x.mit){ const f = Math.min(st.bis, Math.max(st.von, BRETT.pos.get(p.pid) ?? st.von)) - st.von; if (!felder.has(f)) felder.set(f, []); felder.get(f).push(p); }
   for (const [f, leute] of felder){
-    const k = leute.length, q = weg.pkt[f], je = k <= 3 ? k : Math.ceil(k / 2), gr = Math.min(weg.r * (k === 1 ? 2.6 : k <= 3 ? 2.2 : 1.8), weg.cw * 1.12 / (1 + (je - 1) * .62));
+    const k = leute.length, q = weg.pkt[f], je = k <= 3 ? k : Math.ceil(k / 2), gr = Math.min(weg.r * (k === 1 ? 2.6 : k <= 3 ? 2.2 : 1.8), weg.cw * (weg.r < 34 ? 1.5 : 1.12) / (1 + (je - 1) * .62));
     leute.forEach((p, i) => {
-      let b = $$('.brett-figur', el).find(y => y.dataset.pid === p.pid);
-      if (!b){ b = document.createElement('div'); b.className = 'brett-figur'; b.dataset.pid = p.pid; el.appendChild(b); }
       const zeile = Math.floor(i / je), inZeile = zeile ? k - je : je, dx = ((i % je) - (inZeile - 1) / 2) * gr * .62, dy = k > 3 ? (zeile ? gr * .18 : -gr * .42) : 0;
-      b.style.width = b.style.height = `${gr}px`; b.style.zIndex = 10 + f + zeile;
-      b.style.transform = `translate(${(q.x + dx - gr / 2).toFixed(1)}px, ${(q.y + dy - gr * .8).toFixed(1)}px)`;
-      const html = `<svg viewBox="0 0 24 24" aria-hidden="true" fill="${esc(p.farbe || '#8A93A0')}" stroke="#fff" stroke-width="1.1" stroke-linejoin="round" paint-order="stroke"><circle cx="12" cy="5.3" r="3.5"/><path d="${MEEPLE}"/></svg><b style="font-size:${Math.max(9, gr * .24).toFixed(0)}px">${esc(kurz.get(p.pid))}</b>`;
-      if (b.dataset.bild !== html){ b.dataset.bild = html; b.innerHTML = html; }
+      brettFigur(p, gr, q.x + dx, q.y + dy, 10 + f + zeile, kurz.get(p.pid));
     });
   }
 }
@@ -7870,27 +7941,40 @@ function brettZeichnen(springen){
   const q = brettQuelle(); if (!q.x) return;
   const x = BRETT.x = JSON.parse(JSON.stringify(q.x)); BRETT.vorbei = q.vorbei;
   const fa = figurFarben(x.mit, new Map(x.mit.map(p => [p.pid, p.farbe]))); for (const p of x.mit) p.farbe = fa.get(p.pid);   // ältere Blöcke: ganze Haushalte in einer Farbe
-  const st = brettStand(x), letzte = (x.runden || [])[x.runden.length - 1], plus = (letzte && letzte.p) || {}, kurz = brettKuerzel(x.mit), sieg = st.sieger.length > 0 && x.runden.length > 0;
-  const name = pid => (x.mit.find(p => p.pid === pid) || {}).name || '?';
-  $('.brett-text', el).innerHTML = sieg ? `<b>🏆 ${esc(st.sieger.map(name).join(' und '))}</b> ${st.sieger.length > 1 ? 'gewinnen' : 'gewinnt'} mit ${st.sum[st.sieger[0]]} Punkten`
-    : x.ende || q.vorbei ? 'Das Spiel ist vorbei' : `<b>Runde ${x.runden.length + 1}</b> · erzählt: <b>★ ${esc(st.erz.name)}</b>`;
-  const rang = [...x.mit].sort((a, b) => st.sum[b.pid] - st.sum[a.pid]);
-  $('.brett-rang', el).innerHTML = rang.map(p => `<li class="${sieg && st.sieger.includes(p.pid) ? 'sieger' : ''}">${figur(p.farbe || '#8A93A0', 26)}<span class="n">${esc(p.name)}${kurz.get(p.pid).length > 1 ? ` <small>${esc(kurz.get(p.pid))}</small>` : ''}${st.erz && !sieg && st.erz.pid === p.pid ? ' ★' : ''}</span>${plus[p.pid] ? `<small class="p">+${plus[p.pid]}</small>` : ''}<b>${st.sum[p.pid]}</b></li>`).join('');
+  const st = brettStand(x), kurz = brettKuerzel(x.mit), sieg = st.sieger.length > 0;
+  $('.brett-text', el).innerHTML = sieg ? st.text : x.ende || q.vorbei ? 'Das Spiel ist vorbei' : st.text;
+  $('.brett-rang', el).innerHTML = st.rang.map(pid => { const p = x.mit.find(y => y.pid === pid);
+    return `<li class="${sieg && st.sieger.includes(pid) ? 'sieger' : ''}">${figur(p.farbe || '#8A93A0', 26)}<span class="n">${esc(p.name)}${kurz.get(pid).length > 1 ? ` <small>${esc(kurz.get(pid))}</small>` : ''}${!sieg && st.erz === pid ? ' ★' : ''}${st.unter ? `<small class="u">${st.unter[pid]}</small>` : ''}</span>${st.plus[pid] ? `<small class="p">${st.plus[pid]}</small>` : ''}<b>${st.wert[pid]}</b></li>`; }).join('');
   $('.brett-rang', el).dataset.viele = x.mit.length > 8 ? '1' : '';
   const feld = $('.brett-feld', el), W = Math.round(feld.clientWidth), H = Math.round(feld.clientHeight); if (W < 50 || H < 50) return;
-  const weg = brettWeg(st.ziel, W, H), masse = [W, H, st.ziel].join('x');
-  if (masse !== BRETT.masse){ BRETT.masse = masse; $('.brett-weg', el).innerHTML = brettKulisse(W, H, weg, st.ziel); }
-  // Figuren laufen Feld für Feld zu ihrem neuen Stand
-  const ruhig = springen || matchMedia('(prefers-reduced-motion: reduce)').matches;
-  clearInterval(BRETT.lauf); BRETT.lauf = null;
-  const weiter = () => { let offen = false;
-    for (const p of x.mit){ const soll = Math.min(st.ziel, st.sum[p.pid]), ist = BRETT.pos.get(p.pid) ?? 0; if (ist === soll){ BRETT.pos.set(p.pid, ist); continue; }
-      const neu = ruhig ? soll : ist + Math.sign(soll - ist); BRETT.pos.set(p.pid, neu); if (neu !== soll) offen = true; }
-    brettFiguren(x, weg, st.ziel); return offen; };
-  if (weiter()) BRETT.lauf = setInterval(() => { if (!BRETT.el || !weiter()){ clearInterval(BRETT.lauf); BRETT.lauf = null; } }, 380);
+  const weg = brettWeg(st, W, H), masse = [W, H, st.typ, st.von, st.bis, weg.bahn ? x.mit.length : ''].join('x'), neuesBrett = masse !== BRETT.masse;
+  if (neuesBrett){ BRETT.masse = masse; $('.brett-weg', el).innerHTML = brettKulisse(W, H, weg, st, x.mit); }
+  // Figuren laufen Feld für Feld zu ihrem neuen Stand; große Sprünge gehen schneller. Läuft schon alles zum selben Ziel, nicht neu anfangen.
+  const ruhig = springen || matchMedia('(prefers-reduced-motion: reduce)').matches, stand = JSON.stringify([x.runden.length, st.ort]);
+  if (stand === BRETT.stand && BRETT.lauf && !springen && !neuesBrett){ return; }
+  const neueRunde = x.runden.length > BRETT.runden; BRETT.stand = stand; BRETT.runden = x.runden.length;
+  clearTimeout(BRETT.lauf); BRETT.lauf = null;
+  const tempo = ms => $('.brett-figuren', el).style.setProperty('--dauer', `${ms}ms`), start = pid => BRETT.pos.get(pid) ?? Math.max(st.von, 0);
+  if (ruhig || weg.bahn){
+    tempo(ruhig ? 0 : 1600); for (const p of x.mit) BRETT.pos.set(p.pid, st.ort[p.pid]);
+    brettFiguren(x, weg, st); return;
+  }
+  BRETT.plan = new Map(x.mit.map(p => [p.pid, neueRunde && st.ueber[p.pid] !== undefined ? [st.ueber[p.pid], st.ort[p.pid]] : [st.ort[p.pid]]]));
+  const weit = Math.max(1, ...x.mit.map(p => Math.abs(BRETT.plan.get(p.pid)[0] - start(p.pid)))), dauer = Math.round(Math.max(75, Math.min(380, 3800 / weit)));
+  const schritt = () => {
+    if (!BRETT.el) return;
+    let offen = false;
+    for (const p of x.mit){ const soll = BRETT.plan.get(p.pid)[0], ist = start(p.pid), neu = ist + Math.sign(soll - ist); BRETT.pos.set(p.pid, neu); if (neu !== soll) offen = true; }
+    tempo(dauer); brettFiguren(x, weg, st);
+    if (offen){ BRETT.lauf = setTimeout(schritt, dauer); return; }
+    BRETT.lauf = null;
+    const zurueck = x.mit.filter(p => BRETT.plan.get(p.pid).length > 1);   // kurz auf der 100 stehen, dann in einem Satz zurück
+    if (zurueck.length) BRETT.lauf = setTimeout(() => { BRETT.lauf = null; if (!BRETT.el) return; for (const p of zurueck) BRETT.pos.set(p.pid, st.ort[p.pid]); BRETT.plan = new Map(x.mit.map(p => [p.pid, [st.ort[p.pid]]])); tempo(1000); brettFiguren(x, weg, st); }, 1300);
+  };
+  schritt();
 }
 function brettZeigen(key){
-  brettZu(); BRETT.key = key; BRETT.x = null; BRETT.pos = new Map(); BRETT.masse = '';
+  brettZu(); BRETT.key = key; BRETT.x = null; BRETT.pos = new Map(); BRETT.masse = ''; BRETT.stand = ''; BRETT.runden = 0;
   if (!key || !brettQuelle().x){ toast('Das Spiel ist inzwischen vorbei.', 'fehler'); return; }
   const el = document.createElement('div'); el.className = 'brett'; el.setAttribute('role', 'dialog'); el.setAttribute('aria-label', 'Spielbrett');
   el.innerHTML = `<div class="brett-kopf"><p class="brett-text"></p><span class="brett-wach"></span>
@@ -7909,7 +7993,7 @@ function brettZeigen(key){
 }
 function brettZu(){
   if (!BRETT.el) return;
-  clearInterval(BRETT.takt); clearInterval(BRETT.lauf); BRETT.lauf = null; wachAus();
+  clearInterval(BRETT.takt); clearTimeout(BRETT.lauf); BRETT.lauf = null; wachAus();
   if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
   BRETT.el.remove(); BRETT.el = null;
 }
@@ -8770,7 +8854,7 @@ const HILFE = [
     <li><b>Jeder auf seinem Handy:</b> Wer die Partie startet, wählt das so aus. Die anderen bekommen in ihrer App oben „spielst du mit?“ und tippen auf <b>Mitspielen</b>. Jeder sieht die Punkte der anderen und kann deren Blätter ansehen (👁). Am Ende tippt einer auf <b>Spielende</b> und speichert das Ergebnis. Oder <b>Alle auf diesem Gerät</b>: oben zwischen den Spielern umschalten.</li>
     <li>Eingeben geht per Auswahlfenster: bei <b>Qwixx</b> die Karte eines Spielers antippen und je Farbe einmal die Zahl der Kreuze wählen („Weiter“ führt zum nächsten Spieler). Bei <b>Wizard</b> die Zahl antippen – danach öffnet sich automatisch der nächste Spieler.</li>
     <li><b>Dixit:</b> Jede Runde den Erzähler antippen (★, wechselt danach von selbst weiter) und bei jedem anderen, auf wessen Karte er getippt hat. Die App rechnet nach den Regeln: Haben alle oder niemand die Karte des Erzählers erraten, bekommt er 0 und alle anderen 2 Punkte – sonst bekommen der Erzähler und alle Richtigen 3. Dazu gibt es 1 Bonuspunkt für jeden Tipp auf die eigene Karte. Schluss ist bei 30 Punkten – bei großen Runden lässt sich das Ziel ändern. Vor dem Start „Womit wird gespielt?“ antippen – Grundspiel und Erweiterungen, mehrere möglich, auch nur Erweiterungen. Das steht dann bei der Partie.</li>
-    <li><b>📺 Spielbrett für Dixit:</b> Damit alle am Tisch sehen, wo sie stehen – auch wer die App nicht hat. Beim Start wählst du jedem eine Figurfarbe (später über „✏️ Spieler ändern“) und lässt <b>Live teilen</b> an. Auf dem Tablet oder PC dann oben bei „📡 Dixit läuft bei …“ auf <b>Ansehen</b> und <b>📺 Spielbrett zeigen</b>. Nach jeder gespeicherten Runde laufen die Figuren weiter, meist innerhalb von 10 bis 20 Sekunden. Solange das Brett offen ist, hält die App den Bildschirm wach – auf iPhone und iPad ab iOS/iPadOS 18.4. Geht er trotzdem aus: am iPad unter Einstellungen → Anzeige & Helligkeit → Automatische Sperre auf „Nie“ stellen.</li>
+    <li><b>📺 Spielbrett für Dixit, Cabo, Skyjo, Flip 7 und Phase 10:</b> Damit alle am Tisch sehen, wo sie stehen – auch wer die App nicht hat. Beim Start wählst du jedem eine Figurfarbe (später über „✏️ Spieler ändern“) und lässt <b>Live teilen</b> an. Auf dem Tablet oder PC dann oben bei „📡 … läuft bei …“ auf <b>Ansehen</b> und <b>📺 Spielbrett zeigen</b>. Nach jeder gespeicherten Runde laufen die Figuren weiter, meist innerhalb von 10 bis 20 Sekunden. Bei Cabo und Skyjo führt der Weg bis 100 – wer hinten bleibt, gewinnt; genau 100 bei Cabo springt zurück auf 50. Flip 7 ist ein Wettrennen bis 200, bei Phase 10 stehen die Figuren auf ihrer aktuellen Phase. Solange das Brett offen ist, hält die App den Bildschirm wach – auf iPhone und iPad ab iOS/iPadOS 18.4. Geht er trotzdem aus: am iPad unter Einstellungen → Anzeige & Helligkeit → Automatische Sperre auf „Nie“ stellen.</li>
     <li>Bekannte Spiele bekommen beim Eintragen gleich die übliche Wertung, z. B. 6 nimmt! bis 66 (wenigste gewinnt), UNO bis 500, Skyjo bis 100.</li>
     <li>Bei Punkten trägst du Runde für Runde ein, die App zählt zusammen und markiert, wer vorne liegt 👑. Bei „Bis zur Grenze“ erkennt sie das Spielende selbst. <b>Letzte Runde ändern</b> korrigiert Tippfehler.</li>
     <li>Der Punkteblock bleibt auf dem Gerät erhalten, auch wenn die App zwischendurch zu ist – oben steht dann <b>Punkteblock läuft … Weiter</b>.</li>
@@ -8949,6 +9033,10 @@ function NUR_ADMIN(t){ return { t, admin:true }; }
 function neuSichtbar(n){ return typeof n === 'string' || !n.admin || E.admin; }
 function neuText(n){ return typeof n === 'string' ? n : n.t; }
 const VERSIONEN = [
+  { v:'v2.28', datum:'29.12.2026', neu:[
+    '📺 Spielbrett jetzt auch für Cabo, Skyjo, Flip 7 und Phase 10 – mit eigenen Figurfarben für jeden Mitspieler',
+    'Cabo: Wer genau 100 erreicht, springt auf dem Brett sichtbar zurück auf 50; Skyjo: bei Minuspunkten geht die Figur rückwärts'
+  ]},
   { v:'v2.27', datum:'28.12.2026', neu:[
     'Mehrere Spielblöcke gleichzeitig: Fängst du ein neues Spiel an, bleibt der bisherige Block offen – auf der Startseite stehen alle offenen Blöcke mit „Weiter“'
   ]},
@@ -10453,8 +10541,8 @@ function zuschauInhalt(){
   finally{ B = merk; }
   return `<p class="text-leise" style="margin:-6px 0 10px">${esc(wertungText(x.w))}${erwText(x.name, x.erw) ? ` · mit ${esc(erwText(x.name, x.erw))}` : ''} · bei ${esc(h.name)}<br>
       <small>Stand ${esc(liveZeitText(x.stand))} – aktualisiert sich von selbst</small></p>
-    ${x.w.art === 'dixit' && blockKey(x) ? `<button class="knopf breit" type="button" data-brett-key="${esc(blockKey(x))}" style="margin:0 0 10px">📺 Spielbrett zeigen</button>` : ''}
-    ${blockDarfUebernehmen(x) ? `<button class="knopf ${x.w.art === 'dixit' ? 'rahmen ' : ''}breit" type="button" data-uebernehmen style="margin:0 0 12px">✏️ Hier weiterführen</button>` : ''}
+    ${brettGeht(x.w) && blockKey(x) ? `<button class="knopf breit" type="button" data-brett-key="${esc(blockKey(x))}" style="margin:0 0 10px">📺 Spielbrett zeigen</button>` : ''}
+    ${blockDarfUebernehmen(x) ? `<button class="knopf ${brettGeht(x.w) ? 'rahmen ' : ''}breit" type="button" data-uebernehmen style="margin:0 0 12px">✏️ Hier weiterführen</button>` : ''}
     <div class="zuschau">${html}</div>`;
 }
 function zuschauSheet(key){
