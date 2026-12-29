@@ -2888,55 +2888,8 @@
  ],
  "live": {
   "gmvlch98lgubm": {
-   "sid": "smvmo8ih7nf7b",
-   "shid": "hmvl3fteujlp7",
-   "name": "Phase 10",
-   "w": {
-    "art": "phase10"
-   },
-   "mit": [
-    {
-     "pid": "pmvl9layukjpl",
-     "name": "Birgit",
-     "farbe": "#D93636"
-    },
-    {
-     "pid": "pmvl9l3p8z309",
-     "name": "Christian",
-     "farbe": "#2F6FDE"
-    },
-    {
-     "pid": "pmvlefhlltxh1",
-     "name": "Rolf",
-     "farbe": "#2E9E4F"
-    }
-   ],
-   "runden": [
-    {
-     "pmvl9layukjpl": {
-      "ok": true,
-      "p": 0
-     },
-     "pmvl9l3p8z309": {
-      "ok": false,
-      "p": 60
-     },
-     "pmvlefhlltxh1": {
-      "ok": false,
-      "p": 50
-     }
-    }
-   ],
-   "plaetze": [],
-   "gewinner": [],
-   "ende": false,
-   "datum": "2026-12-29",
-   "start": 1798534076212,
-   "kreis": "kmvl9jqd69inu",
-   "blatt": {},
-   "p10": {},
-   "hid": "hmvl3fteujlp7",
-   "stand": 1798534436771
+   "aus": true,
+   "stand": 1798534440080
   },
   "gmvlch98lgubm-1798382939002": {
    "sid": "smvma0zpe7ly8",
