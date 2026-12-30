@@ -3027,18 +3027,27 @@
       "pmvl9l3p8z309": 5
      },
      "_cabo": "pmvl9l3p8z309"
+    },
+    {
+     "pmvl9layukjpl": 50,
+     "pmvl9l3p8z309": 0,
+     "_roh": {
+      "pmvl9layukjpl": 0,
+      "pmvl9l3p8z309": 50
+     },
+     "_cabo": "pmvl9l3p8z309",
+     "_kami": "pmvl9l3p8z309"
     }
    ],
    "plaetze": [],
    "gewinner": [],
-   "ende": false,
+   "ende": true,
    "datum": "2026-12-30",
    "start": 1798624987051,
    "kreis": "kmvl9jqd69inu",
    "blatt": {},
-   "caboWahl": "pmvl9l3p8z309",
    "hid": "hmvl3fteujlp7",
-   "stand": 1798627416182
+   "stand": 1798627423046
   },
   "gmvlch98lgubm-1798382939002": {
    "sid": "smvma0zpe7ly8",
