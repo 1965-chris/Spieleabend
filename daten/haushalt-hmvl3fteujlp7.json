@@ -2751,9 +2751,9 @@
    "id": "gmvlcjlfyw1x1",
    "art": "iPad",
    "app": true,
-   "version": "v2.30",
+   "version": "v2.31",
    "erst": 1792875164293,
-   "zuletzt": 1798542965070,
+   "zuletzt": 1798625268487,
    "name": "iPad Christian",
    "nameStand": 1792875867192,
    "push": {
@@ -2793,11 +2793,23 @@
      "h": "hmvl3fteujlp7",
      "n": "Phase 10",
      "z": 1798542884171
+    },
+    {
+     "s": "smy0dly5peizv",
+     "h": "hmvl3fteujlp7",
+     "n": "Ausverkauft",
+     "z": 1798543030362
+    },
+    {
+     "s": "smy0dndriw996",
+     "h": "hmvl3fteujlp7",
+     "n": "Cabo",
+     "z": 1798624996797
     }
    ],
    "update": {
-    "v": "v2.28",
-    "z": 1798542885498
+    "v": "v2.30",
+    "z": 1798625268487
    },
    "personen": [
     "pmvl9l3p8z309"
