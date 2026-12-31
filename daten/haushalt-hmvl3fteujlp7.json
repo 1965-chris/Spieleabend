@@ -3542,9 +3542,9 @@
    "id": "gmvlch98lgubm",
    "art": "iPhone",
    "app": true,
-   "version": "v2.38",
+   "version": "v2.39",
    "erst": 1792864131177,
-   "zuletzt": 1798757174858,
+   "zuletzt": 1798759567026,
    "name": "iPhone 16pro Max / Christian",
    "nameStand": 1792941230430,
    "push": {
@@ -3555,8 +3555,8 @@
     "stand": 1794762452606
    },
    "update": {
-    "v": "v2.37",
-    "z": 1798756343080
+    "v": "v2.38",
+    "z": 1798759567026
    },
    "personen": [
     "pmvl9l3p8z309"
