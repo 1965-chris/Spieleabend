@@ -1,6 +1,6 @@
 {
  "format": 1,
- "app": "v2.28",
+ "app": "v2.35",
  "pinHash": "bbadc6e05980bbd1cb3a18da8ab6f99dff455a73a70a03113383f701e842c00f",
  "pinSalz": "bf42f5c2140250f126bdf921",
  "pinStand": 1792777561392,
@@ -120,6 +120,10 @@
   "https://drive.google.com/file/d/1vKDjvt5rBJKiOI_C0unTsmP5IvjSqo5S/view?usp=drivesdk": {
    "an": true,
    "stand": 1794044144516
+  },
+  "https://drive.google.com/file/d/1e2AN0PyBtlsbtfK7shyfKVCugPa9eOHN/view?usp=drivesdk": {
+   "an": true,
+   "stand": 1798708844135
   }
  },
  "geloescht": {
