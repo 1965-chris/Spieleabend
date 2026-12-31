@@ -390,6 +390,10 @@ a.knopf{text-decoration:none}
   padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);-webkit-user-select:none;user-select:none}
 .brett-kopf{grid-area:kopf;display:flex;align-items:center;gap:12px;padding:8px 14px}
 .brett-text{flex:1;margin:0;font-size:clamp(17px,2.3vw,28px);line-height:1.2}
+.brett-logo:empty{display:none}.brett-logo svg{display:block;width:42px;height:46px;overflow:visible}
+.brett-rang li.brett-wappen{justify-content:center;border:0;padding:4px 0 14px}.brett-wappen svg{width:min(56%,170px);height:auto;overflow:visible;filter:drop-shadow(0 4px 8px rgba(5,8,30,.6))}
+@media (min-aspect-ratio:1/1) and (min-height:600px){ .brett-logo{display:none} }
+@media (max-aspect-ratio:1/1),(max-height:599px){ .brett-rang li.brett-wappen{display:none} }
 .brett-wach{font-size:13px;color:#c9cbf0;white-space:nowrap}
 .brett-knopf{flex:none;width:44px;height:44px;border-radius:50%;border:0;background:#2c3170;color:#fff;font-size:20px;display:grid;place-items:center}
 .brett-feld{grid-area:feld;position:relative;overflow:hidden;min-height:0}
@@ -401,6 +405,30 @@ a.knopf{text-decoration:none}
 .brett-figur.jubelt .brett-huepf{animation:brett-jubel 1.5s ease-in-out infinite}
 @keyframes krone-auf{from{transform:translateY(-9px);opacity:0}}
 @keyframes brett-jubel{0%,50%,100%{transform:scale(1.25)}8%,58%{transform:scale(1.36,1.12)}25%{transform:translateY(var(--hop,-26%)) rotate(-9deg) scale(1.25)}75%{transform:translateY(var(--hop,-26%)) rotate(9deg) scale(1.25)}}
+.brett-pokal{position:absolute;left:0;top:0}
+.brett-pokal svg{width:100%;height:100%;display:block;overflow:visible;transform-origin:50% 84%}
+.brett-pokal path{fill:#0c1136;fill-opacity:.5;stroke:#b9bdf2;stroke-opacity:.6;stroke-width:.6;stroke-dasharray:1.500 1.100;fill-rule:evenodd}
+.brett-pokal.an path{fill:#ffd23f;fill-opacity:1;stroke:#8a5a00;stroke-opacity:1;stroke-width:.7;stroke-dasharray:none}
+.brett-pokal.an svg{filter:drop-shadow(0 0 7px rgba(255,210,63,.6));animation:pokal-da .7s cubic-bezier(.3,1.6,.5,1) both}
+@keyframes pokal-da{from{transform:scale(.3) rotate(-25deg)}}
+.brett-rang .pk-reihe svg{width:.95em;height:.95em}.brett-rang .pk-reihe path{fill:#4a508f}.brett-rang .pk-reihe .an path{fill:#ffd23f}
+.pk-reihe{display:inline-flex;flex-wrap:wrap;justify-content:flex-end;gap:2px;max-width:190px}
+.pk-reihe svg{width:23px;height:23px}.pk-reihe path{fill:var(--linie);fill-rule:evenodd}.pk-reihe .an path{fill:#e2a200}
+.pk-stand{display:flex;align-items:center;gap:8px}.pk-stand b{min-width:1.2em;text-align:right;font-family:var(--rund);font-size:19px}
+.pb-zeile.pk-eingabe{grid-template-columns:minmax(0,1fr) 88px 44px;gap:8px}
+.pk-eingabe .knopf-rund{font-size:20px}.pk-eingabe .knopf-rund.an{background:var(--filz)}
+.pk-ritter{border-top:1px solid var(--linie);padding:4px 0 9px}.pk-ritter:first-of-type{border-top:0}.pk-ritter .pb-zeile{border:0;padding:4px 0}
+.pk-pferde{display:grid;grid-template-columns:24px repeat(6,1fr);gap:5px;align-items:center}
+.pk-pferde button{min-width:0;height:38px;padding:0;border:2.5px solid transparent;border-radius:10px;background:var(--pc);color:var(--ps);font:inherit;font-weight:800;font-size:14.5px;opacity:.62;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:2px}
+.pk-pferde button[aria-pressed="true"]{opacity:1;border-color:var(--tinte);box-shadow:0 0 0 2px var(--karte) inset}.pk-pferde button.weg{opacity:.16}
+.pk-pferde i{width:10px;height:14px;border-radius:2px;background:currentColor}
+.pk-mitpferd{margin:0 0 4px;font-size:14px;color:var(--leise)}.pk-mitpferd b{color:var(--tinte)}
+.rt-zeile{display:grid;grid-template-columns:104px minmax(0,1fr);align-items:center;gap:8px;padding:5px 0}.rt-zeile > span{font-weight:650}.rt-zeile small{display:block;font-weight:500;color:var(--leise);font-size:12px}
+.rt-zeile > div:not(.pk-ziel){display:grid;grid-template-columns:repeat(6,1fr);gap:5px}.rt-zeile .kn-knopf{min-height:44px;padding:0}
+.pk-runden small{color:var(--leise)}
+.pk-ziel{display:flex;align-items:center;gap:12px}.pk-ziel b{min-width:1.3em;text-align:right;font-family:var(--rund);font-size:30px;font-variant-numeric:tabular-nums}
+.pk-ziel svg{width:32px;height:32px;fill:#e2a200;fill-rule:evenodd;margin-right:4px}.pk-ziel .knopf-rund{font-size:24px;font-weight:700}
+.pk-runden{margin:6px 0 0;padding-left:26px;line-height:1.7}
 .brett-konfetti{position:absolute;inset:0;z-index:400;pointer-events:none;overflow:hidden}
 .brett-konfetti i{position:absolute;top:-24px;height:13px;border-radius:2px;opacity:0;animation:brett-konfetti 3s linear both}
 @keyframes brett-konfetti{0%{opacity:1;transform:none}85%{opacity:1}100%{opacity:0;top:102%;transform:translateX(var(--w)) rotate(var(--d))}}
@@ -420,8 +448,8 @@ a.knopf{text-decoration:none}
 .brett-rang li.sieger{color:#ffdf7a}
 @media (max-aspect-ratio:1/1){ .brett{grid-template:auto minmax(0,1fr) auto / minmax(0,1fr);grid-template-areas:"kopf" "feld" "rang"}
   .brett-rang{display:grid;grid-template-columns:repeat(auto-fit,minmax(165px,1fr));gap:0 20px;max-height:38vh;padding-top:8px} .brett-kopf{flex-wrap:wrap} .brett-text{flex-basis:55%} }
-@media (max-width:520px){ .brett-wach{order:9;flex-basis:100%;margin-top:-8px} }
-@media (prefers-reduced-motion: reduce){ .brett-figur,.brett-spur{transition:none} .brett-figur .krone,.brett-figur.jubelt .brett-huepf{animation:none} .brett-figur.jubelt .brett-huepf{transform:scale(1.25)} }
+@media (max-width:520px){ .brett-wach{order:9;flex-basis:100%;margin-top:-8px} .brett-logo svg{width:32px;height:35px} .brett-logo:not(:empty) + .brett-text{flex-basis:38%} }
+@media (prefers-reduced-motion: reduce){ .brett-figur,.brett-spur{transition:none} .brett-figur .krone,.brett-figur.jubelt .brett-huepf,.brett-pokal.an svg{animation:none} .brett-figur.jubelt .brett-huepf{transform:scale(1.25)} }
 .sp-zeile{display:flex;align-items:center;gap:8px;padding:7px 0;border-bottom:1px solid var(--linie)}
 .sp-zeile .pb-name,.sp-zeile .eingabe{flex:1 1 auto;min-width:0}
 .sp-zeile.aus .pb-name{color:var(--leise);text-decoration:line-through}
@@ -1381,7 +1409,7 @@ details summary{cursor:pointer;color:var(--filz);font-weight:600;font-size:14.5p
    Daten:  daten/haushalt-<id>.json  (eine Datei pro Haushalt)
    Fotos:  bilder/<spiel>-<zeit>.jpg (eine Datei pro Foto)
    ===================================================================== */
-const VERSION = 'v2.31';
+const VERSION = 'v2.34';
 /* Erhöht sich, wenn neue Angaben dazukommen (2 = Mitspieler). Dann holt jedes Gerät einmal alle Dateien neu,
    damit nichts fehlt, was eine ältere App-Version beim Laden weggelassen hat. */
 const DATENSTAND = 2;
@@ -1439,6 +1467,8 @@ const SPEZIAL = [
     passt:n => azPasst(n) },
   { k:'av', t:'Ausverkauft-Block', min:1, max:6, b:'Gespielt wird wie immer auf dem Tisch. Jeder führt sein Theater auf dem Handy mit: Die App zeigt das Tableau, das gerade dran ist, prüft Kreis und Form, bevor du einkreist, und wertet am Ende alles aus.',
     passt:n => n.startsWith('ausverkauft') },
+  { k:'pokal', t:'Lanzeloth-Block', min:2, max:6, b:'Nach jedem Turnier die Stärke der Ritter eintragen – der Sieger bekommt so viele Pokale, wie er Punkte vor dem Zweiten liegt. Wer zuerst genug Pokale hat, gewinnt.',
+    passt:n => n.startsWith('lanzelot') },
   { k:'qwixx', t:'Qwixx-Auswertung', min:1, b:'Am Ende je Farbe die Kreuze und die Fehlwürfe eintragen – die App rechnet die Punkte aus.',
     passt:n => n.includes('qwixx') },
   { k:'gsc', t:'Ganz-schön-clever-Block', min:1, max:4, b:'Der Original-Block zum Antippen: Kreuze und Zahlen eintragen, die App prüft die Regeln, zeigt offene Boni, zählt Neuwürfe, +1 und Füchse – und rechnet alles aus.',
@@ -5108,7 +5138,7 @@ function verlaufNorm(v){
 }
 function verlaufSchnappschuss(){
   if (!B || ['gewinner', 'platz'].includes(B.w.art)) return null;
-  const x = JSON.parse(JSON.stringify(B)); delete x.live; delete x.tid; delete x.caboWahl; delete x.f7; delete x.raus; delete x.ueb; delete x.uebWer; delete x.ab;
+  const x = JSON.parse(JSON.stringify(B)); delete x.live; delete x.tid; delete x.caboWahl; delete x.f7; delete x.pk; delete x.raus; delete x.ueb; delete x.uebWer; delete x.ab;
   return verlaufNorm(x);
 }
 function verlaufHtml(v){
@@ -5265,6 +5295,7 @@ function blockSpielerSetzen(liste, weg){
   if (erz) B.dx.tipps = dixitErzaehler().pid !== erz ? {} : Object.fromEntries(Object.entries(B.dx.tipps || {}).filter(([a, b]) => da.has(a) && da.has(b)));
   B.gewinner = (B.gewinner || []).filter(x => da.has(x)); B.plaetze = (B.plaetze || []).filter(x => da.has(x));
   if (caboWeg) delete B.caboWahl;
+  if (B.pk){ if (!da.has(B.pk.wer)) B.pk.wer = ''; for (const f of ['st', 'teile', 'pferd']) for (const pid of Object.keys(B.pk[f] || {})) if (!da.has(pid)) delete B.pk[f][pid]; B.pk.helm = (B.pk.helm || []).filter(x => da.has(x)); }
   if (B.f7) for (const pid of Object.keys(B.f7)) if (!da.has(pid)) delete B.f7[pid];
   if (B.w.art === 'kniffel') B.ende = liste.every(x => kniffelSummen(x.pid).gefuellt === KNIFFEL.length);
 }
@@ -5514,10 +5545,11 @@ function vorlageFuer(name){
   // auch „ae/oe/ue“ statt Umlaut erkennen (z. B. „Ganz schoen clever“)
   const n = nameSchluessel(name), n2 = n.replace(/ae/g, 'a').replace(/oe/g, 'o').replace(/ue/g, 'u');
   const passt = x => x.passt(n) || x.passt(n2);
-  const sp = SPEZIAL.find(passt); if (sp) return { art:sp.k };
+  const sp = SPEZIAL.find(passt); if (sp) return wertungNorm({ art:sp.k });
   const v = VORLAGEN.find(passt); return v ? wertungNorm({ grenze:100, sieger:'tief', ...v.w }) : null;
 }
 function wertungNorm(w){
+  if (w && w.art === 'pokal') return { art:'pokal', grenze:Math.max(1, Math.min(POKAL_MAX, Math.round(zahl(w.grenze)) || 8)) };
   if (w && typeof w === 'object' && SPEZIAL.some(x => x.k === w.art)) return { art:w.art };
   if (!w || typeof w !== 'object' || !WERTUNGEN.some(x => x.k === w.art)) return null;
   return { art:w.art, grenze:Math.max(1, Math.min(100000, zahl(w.grenze) || 100)), sieger:w.sieger === 'hoch' ? 'hoch' : 'tief',
@@ -5586,6 +5618,7 @@ function caboPunkte(roh, ansager){
 }
 function wertungText(w){
   if (!w || w.art === 'gewinner') return 'Nur Gewinner';
+  if (w.art === 'pokal') return `🏆 Wer zuerst ${pokalZahl(w.grenze)} hat, gewinnt`;
   if (spezialVon(w)) return spezialVon(w).t;
   if (w.art === 'grenze' && w.cabo) return `Cabo-Regeln: Kartensummen eintragen und den Cabo-Ansager markieren – kleinste Summe 0, Ansager ohne kleinste Summe +5, Kamikaze 50 für die anderen${w.halb ? `, genau ${w.grenze} → ${w.grenze / 2}` : ''}. Schluss über ${w.grenze}`;
   if (w.art === 'grenze' && w.skyjo) return `Skyjo-Regeln: Hat der, der die Runde beendet, nicht allein die kleinste Summe, zählen seine Pluspunkte doppelt. Schluss ab ${w.grenze}, die wenigsten Punkte gewinnen`;
@@ -5607,7 +5640,7 @@ function blockHinweisZeigen(){
   const el = $('#block-hinweis'); if (!el) return;
   const l = blockOffene(), merk = B;
   const zeile = (x, i) => { let runde = '';
-    try{ B = x; runde = ['hoch', 'tief', 'grenze', 'phase10', 'dixit'].includes(B.w.art) ? ` · Runde ${B.runden.length + 1}`
+    try{ B = x; runde = ['hoch', 'tief', 'grenze', 'phase10', 'dixit', 'pokal'].includes(B.w.art) ? ` · Runde ${B.runden.length + 1}`
       : B.w.art === 'wizard' ? ` · Runde ${Math.min(B.runden.length + 1, wizardRunden())} von ${wizardRunden()}` : ''; } finally { B = merk; }
     const alt = x.start && Date.now() - x.start > 12 * 3600e3 && new Date(x.start).toDateString() !== new Date().toDateString();
     return `<div class="hinweis pb-hinweis"><span>${ic('pokal')}${l.length > 1 ? 'Offen' : 'Punkteblock läuft'}: <b>${esc(x.name)}</b>${x.ende ? ' · beendet, noch nicht gespeichert' : runde}${alt ? ` · vom ${new Date(x.start).toLocaleDateString('de-DE', { day:'2-digit', month:'2-digit' })}` : ''}</span><button class="knopf" type="button" data-pb-weiter="${i}" style="min-height:38px;padding:0 14px;flex:none">Weiter</button></div>`; };
@@ -5678,6 +5711,9 @@ async function punkteblockStart(sp, { nurEintragenAnbieten = false, variante = '
         <div class="chips" data-gruppe="pb-mit" data-mehrfach="1">${g.leute.map(p => `<button type="button" class="chip anw-chip" style="--hf:${esc(g.h.farbe)}" data-wert="${esc(p.pid)}" data-name="${esc(p.name)}" data-farbe="${esc(g.h.farbe)}" aria-pressed="${anwesend.has(p.pid)}">${esc(p.name)}</button>`).join('')}</div></div>`).join('')}
       <div class="spieler-gruppe"><p class="spieler-hh">Gäste</p><div class="chips" data-gruppe="pb-mit" data-mehrfach="1" data-gaeste></div>
         <div class="eingabe-reihe" style="margin-top:6px"><input class="eingabe" data-gast placeholder="Name eines Gastes" maxlength="20" autocomplete="off" autocapitalize="words"><button class="knopf zweit" type="button" data-gast-plus>${ic('plus')}</button></div></div></div>
+    <div class="feld" data-pokal${w0.art === 'pokal' ? '' : ' hidden'}><span class="feld-titel">Wie viele Pokale zum Sieg?</span>
+      <div class="pk-ziel"><button type="button" class="knopf-rund" data-pk-stufe="-1" aria-label="Ein Pokal weniger">−</button><b data-pk-zahl aria-live="polite">8</b><svg viewBox="0 0 24 24" aria-hidden="true">${POKAL_BILD}</svg><button type="button" class="knopf-rund" data-pk-stufe="1" aria-label="Ein Pokal mehr">+</button></div>
+      <p class="block-hinweis" style="margin-top:6px">Laut Anleitung: zu zweit 11, zu dritt 10, zu viert 9, zu fünft 7, zu sechst 6. Spielt ihr anders, merkt sich die App eure Zahl.</p></div>
     <div class="feld gsc-wer" data-gsc-ich-feld${w0.art === 'gsc' || CF[w0.art] ? '' : ' hidden'}><span class="feld-titel">Wer spielt auf diesem Gerät?</span><div class="chips" data-gruppe="gsc-ich" data-mehrfach="0" data-pflicht="1" data-gsc-ich></div></div>
     <div class="feld" data-farben hidden></div>
     ${kreiseAktiv() ? '<div class="feld" data-sichtbar></div>' : ''}
@@ -5687,10 +5723,14 @@ async function punkteblockStart(sp, { nurEintragenAnbieten = false, variante = '
   const f = $('form', s);
   const artGewaehlt = art => {
     $('[data-art-text]', s).textContent = (arten.find(w => w.k === art) || {}).b || '';
-    $('[data-grenze]', s).hidden = art !== 'grenze';
+    $('[data-grenze]', s).hidden = art !== 'grenze'; $('[data-pokal]', s).hidden = art !== 'pokal';
     $('[data-gsc-opt]', s).hidden = art !== 'gsc' && !CF[art];
     $('[data-gsc-ich-feld]', s).hidden = $('[data-gsc-opt]', s).hidden || gewaehlteChips($('[data-gruppe="gsc-modus"]', s))[0] === 'eins';
   };
+  let pkSelbst = false;
+  const pkVorschlag = () => { const n = $$('[data-gruppe="pb-mit"] .chip[aria-pressed="true"]', s).length; if (!pkSelbst) $('[data-pk-zahl]', s).textContent = (E.lanzZiel || {})[n] || POKAL_ZIEL[n] || 10; };
+  $('[data-pokal]', s).addEventListener('click', e => { const b = e.target.closest('[data-pk-stufe]'), z = $('[data-pk-zahl]', s); if (b){ pkSelbst = true; z.textContent = Math.max(1, Math.min(POKAL_MAX, Number(z.textContent) + Number(b.dataset.pkStufe))); } });
+  s.addEventListener('wahl', pkVorschlag); setTimeout(pkVorschlag, 0); $('[data-gaeste]', s).addEventListener('click', () => setTimeout(pkVorschlag, 0));
   s.addEventListener('wahl', e => {
     if (e.target.dataset.gruppe === 'pb-art') artGewaehlt(e.detail[0]);
     if (e.target.dataset.gruppe === 'pb-variante'){
@@ -5793,7 +5833,7 @@ async function punkteblockStart(sp, { nurEintragenAnbieten = false, variante = '
     const art = gewaehlteChips($('[data-gruppe="pb-art"]', s))[0] || 'gewinner';
     const an = k => { const x = $(`input[name="${k}"]`, f); return !!(x && x.checked); };
     const regeln = Object.fromEntries(['cabo', 'skyjo', 'flip7'].filter(k => $(`input[name="${k}"]`, f)).map(k => [k, an(k)]));
-    const w = wertungNorm({ art, grenze:feldVon(f, 'grenze').value, sieger:regeln.flip7 ? 'hoch' : regeln.cabo || regeln.skyjo ? 'tief' : gewaehlteChips($('[data-gruppe="pb-sieger"]', s))[0], halb:an('halb'), ...regeln });
+    const w = wertungNorm({ art, grenze:art === 'pokal' ? $('[data-pk-zahl]', s).textContent : feldVon(f, 'grenze').value, sieger:regeln.flip7 ? 'hoch' : regeln.cabo || regeln.skyjo ? 'tief' : gewaehlteChips($('[data-gruppe="pb-sieger"]', s))[0], halb:an('halb'), ...regeln });
     const mit = $$('[data-gruppe="pb-mit"] .chip[aria-pressed="true"]', s).map(c => ({ pid:c.dataset.wert, name:c.dataset.name, farbe:c.dataset.farbe }));
     if (brettGeht(w)){ farbenSetzen(mit); for (const p of mit) p.farbe = farben.get(p.pid); }
     const sx = spezialVon(w), min = sx ? sx.min : art === 'gewinner' ? 1 : 2, max = sx && sx.max ? sx.max : 99;
@@ -5813,6 +5853,7 @@ async function punkteblockStart(sp, { nurEintragenAnbieten = false, variante = '
     if (B) toast(`„${B.name}“ bleibt offen – auf der Startseite geht es weiter`);
     blockParken();
     B = { sid:sp.id, shid:sp.ausgeliehenVon || sp.hid, name:spielName, w, mit, runden:[], plaetze:[], gewinner:[], ende:false, datum:heute(), start:Date.now(), kreis:kreisWahl || '', blatt:{}, ...(erw.length ? { erw } : {}), ...($('[data-live-teilen]', s).checked ? { live:true } : {}) };
+    if (art === 'pokal'){ E.lanzZiel = { ...(E.lanzZiel || {}), [mit.length]:w.grenze }; if (w.grenze === POKAL_ZIEL[mit.length]) delete E.lanzZiel[mit.length]; einstSpeichern(); }
     if (brettGeht(w)) figurFarbenMerken(mit);
     blockSpeichern(); s.schliessen(); setTimeout(punkteblockZeigen, 240);
   });
@@ -5905,6 +5946,7 @@ function punkteblockZeigen(){
     for (const x of $$('.pb-wert', el)) if (getippt.get(x.dataset.pid)) x.value = getippt.get(x.dataset.pid);   // angefangene Eingaben bleiben stehen
     toast('Gespeichert');
   }));
+  el.addEventListener('input', e => { if (B && BLOECKE[B.w.art] && BLOECKE[B.w.art].eingabe && e.target.matches('.pb-wert')) BLOECKE[B.w.art].eingabe(e.target, el); });
   el.addEventListener('input', e => {      // Flip 7: von Hand geändert → die angetippten Karten gelten nicht mehr
     const pid = e.target.dataset && e.target.dataset.pid; if (!pid || !B || !B.f7 || !B.f7[pid]) return;
     delete B.f7[pid]; blockSpeichern();
@@ -5914,7 +5956,7 @@ function punkteblockZeigen(){
     if (e.key !== 'Enter' || !e.target.matches('.pb-wert')) return;
     e.preventDefault();
     const felder = $$('.pb-wert', el), i = felder.indexOf(e.target);
-    if (i < felder.length - 1) felder[i + 1].focus(); else { const k = $('[data-pb="runde"], [data-pb="x-p10-runde"]', el); if (k) k.click(); }
+    if (i < felder.length - 1) felder[i + 1].focus(); else { const k = $('[data-pb="runde"], [data-pb="x-p10-runde"], [data-pb="x-pk-runde"]', el); if (k) k.click(); }
   });
   el.addEventListener('click', e => {
     const b = e.target.closest('[data-pb]'); if (!b || b.disabled || !B) return;
@@ -8361,8 +8403,8 @@ document.addEventListener('visibilitychange', wachHalten);
 /* ---------- Spielbrett für Tablet und PC (Dixit, Cabo, Skyjo, Flip 7, Phase 10) ----------
    Zeigt den Block groß als Weg mit Figuren. Der Block läuft auf diesem Gerät oder wird live geteilt – dann schaut das Brett regelmäßig nach.
    Es folgt dem Block auch, wenn ihn ein anderes Gerät weiterführt, und zeigt nach dem Speichern den Endstand. Eigene Zeichnung, nicht das Brett aus der Schachtel. */
-const BRETT = { el:null, key:'', x:null, vorbei:false, pos:new Map(), plan:new Map(), stand:'', runden:0, masse:'', takt:null, lauf:null, krone:new Set(), jubel:new Set(), konfetti:false, ziel:null };
-function brettGeht(w){ return !!w && (w.art === 'dixit' || w.art === 'phase10' || (w.art === 'grenze' && !!(w.cabo || w.skyjo || w.flip7))); }
+const BRETT = { el:null, key:'', x:null, vorbei:false, pos:new Map(), plan:new Map(), stand:'', runden:0, masse:'', takt:null, lauf:null, krone:new Set(), jubel:new Set(), konfetti:false, ziel:null, pokale:new Map() };
+function brettGeht(w){ return !!w && (w.art === 'dixit' || w.art === 'phase10' || w.art === 'pokal' || (w.art === 'grenze' && !!(w.cabo || w.skyjo || w.flip7))); }
 function brettQuelle(){
   const eigen = blockOffene().find(x => blockKey(x) === BRETT.key); if (eigen) return { x:eigen, vorbei:false };
   const f = blockFuehrt(BRETT.key); if (f && f.x) return { x:f.x, vorbei:false };
@@ -8394,6 +8436,11 @@ function brettStand(x){
         text:sieger.length ? siegText(st[sieger[0]].geschafft >= 10 ? `– Phase 10 geschafft, ${st[sieger[0]].punkte} Punkte` : `– ${st[sieger[0]].geschafft} Phasen, ${st[sieger[0]].punkte} Punkte`) : `${nr} · wer zuerst Phase 10 schafft`,
         feld:i => i === 11 ? { t:'★ Ziel', f:'ziel' } : { t:i, f:i % 2 ? '' : 'fuenf', u:PHASEN[i - 1] } };
     }
+    if (art === 'pokal'){
+      const n = blockSummen(), ziel = B.w.grenze, bekam = letzte ? B.mit.filter(p => letzte[p.pid] > 0).map(p => p.pid) : [];
+      return { typ:'bahn', pokal:true, von:0, bis:ziel, ort:alle(pid => Math.min(ziel, n[pid])), ueber:{}, wert:alle(pid => ziel <= 5 ? pokalReihe(n[pid], ziel) + (n[pid] > ziel ? ` <small>+${n[pid] - ziel}</small>` : '') : `${n[pid]}${n[pid] > ziel ? '' : `<small>/${ziel}</small>`} 🏆`), rang:nachWert(n), sieger, vorn:fuehrt(nachWert(n), pid => n[pid]), plus:alle(pid => letzte && letzte[pid] > 0 ? `+${letzte[pid]}` : ''),
+        text:sieger.length ? siegText(`mit ${pokalMit(n[sieger[0]])}`) : `<b>Turnier ${B.runden.length + 1}</b> · ${bekam.length ? bekam.length > 1 ? `🏆 ${bekam.map(pid => `<b>${nm(pid)}</b> +${letzte[pid]}`).join(' · ')}` : `<b>${nm(bekam[0])}</b> hat ${pokalZahl(letzte[bekam[0]])} geholt` : letzte ? 'zuletzt gab es keinen Pokal' : `wer zuerst ${pokalZahl(ziel)} hat`}` };
+    }
     const sum = blockSummen(), g = B.w.grenze, tief = B.w.sieger === 'tief';
     const marke = pid => letzte ? caboZelle(letzte, pid).replace(/<small class="pb-roh"[^>]*>[^<]*<\/small>/, '') + ((letzte._halb || []).includes(pid) ? '<small class="pb-halb">½</small>' : '') : '';
     const plus = alle(pid => letzte && pid in letzte ? `${marke(pid)} ${letzte[pid] < 0 ? '−' + Math.abs(letzte[pid]) : '+' + letzte[pid]}` : '');
@@ -8416,6 +8463,10 @@ function brettStand(x){
 }
 /* Der Weg in Schlangenlinien von unten nach oben, so groß wie der Platz erlaubt */
 function brettWeg(st, W, H){
+  if (st.pokal){                                                              // Regal: Figur steht zwischen dem letzten gewonnenen und dem nächsten Pokal
+    const n = st.rang.length, oben = 26, unten = 10, h = (H - oben - unten) / n, grob = Math.min(h * .74, 118, W * .19), schritt0 = (W - 1.4 * grob) / st.bis, gr = Math.max(Math.min(grob, 30), Math.min(grob, schritt0 * 1.5)), L = gr * .7, schritt = (W - 2 * L) / st.bis;
+    return { bahn:true, pokal:true, gr, h, oben, x:v => L + Math.max(0, Math.min(v, st.bis)) * schritt, y:i => oben + (i + .5) * h, brett:i => oben + (i + .86) * h, pg:Math.min(h * .62, 100, schritt * (st.bis > 8 ? 1 : .78)) };
+  }
   if (st.typ === 'bahn'){
     const n = st.rang.length, oben = 40, unten = 14, h = (H - oben - unten) / n, gr = Math.min(h * .8, 96, W * .16), x0 = gr * .62 + 6, x1 = W - gr * .62 - 6, max = st.bis * 1.1;
     return { bahn:true, gr, h, oben, x0, x:v => x0 + Math.max(0, Math.min(v, max)) / max * (x1 - x0), y:i => oben + (i + .5) * h };
@@ -8434,6 +8485,13 @@ function brettKulisse(W, H, weg, st, mit){
   const sterne = Array.from({ length:46 }, () => `<circle cx="${(zufall() * W).toFixed(0)}" cy="${(zufall() * H * .6).toFixed(0)}" r="${(zufall() * 1.6 + .5).toFixed(1)}" fill="#fff" opacity="${(zufall() * .5 + .2).toFixed(2)}"/>`).join('');
   const huegel = (h, a, f) => { let d = `M0 ${H}`; for (let i = 0; i <= 12; i++) d += ` L${(W * i / 12).toFixed(0)} ${(H - h - Math.sin(i * .9 + a) * h * .22).toFixed(0)}`; return `<path d="${d} L${W} ${H}Z" fill="${f}"/>`; };
   let inhalt = '';
+  if (weg.pokal){
+    const dick = Math.max(7, Math.min(16, weg.h * .11));
+    inhalt = [.18, .5, .82].map(a => `<path d="M${W * a - 16} 0h32L${W * a + W * .17} ${H}H${W * a - W * .17}Z" fill="url(#brett-licht)"/>`).join('')
+      + mit.map((p, i) => { const y = weg.brett(i); return `<rect x="6" y="${y + dick}" width="${W - 12}" height="${dick * .9}" fill="#0b0f2c" opacity=".35"/><rect x="4" y="${y}" width="${W - 8}" height="${dick}" rx="3" fill="#a9713f"/><rect x="4" y="${y}" width="${W - 8}" height="${(dick * .32).toFixed(1)}" rx="2" fill="#d59d63"/><rect x="4" y="${y + dick * .3}" width="${Math.max(10, W * .014)}" height="${dick * .7}" fill="${esc(p.farbe || '#8A93A0')}"/>`; }).join('');
+    return `<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" aria-hidden="true"><defs><linearGradient id="brett-wand" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a2e78"/><stop offset="1" stop-color="#4a2f63"/></linearGradient><linearGradient id="brett-licht" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe9a8" stop-opacity=".34"/><stop offset="1" stop-color="#ffe9a8" stop-opacity="0"/></linearGradient></defs>
+      <rect width="${W}" height="${H}" fill="url(#brett-wand)"/>${inhalt}</svg>`;
+  }
   if (weg.bahn){
     const m = st.bis / 4, x = weg.x(st.bis), k = 9;
     inhalt = [0, 1, 2, 3, 4].map(i => `<line x1="${weg.x(m * i)}" x2="${weg.x(m * i)}" y1="${weg.oben - 6}" y2="${H - 10}" stroke="#fff" stroke-opacity=".22" stroke-width="2" stroke-dasharray="3 7"/><text x="${weg.x(m * i)}" y="${weg.oben - 14}" text-anchor="middle" font-size="17" font-weight="800" fill="${i === 4 ? '#ffdf7a' : '#e4e0ff'}">${i === 4 ? `★ ${m * i}` : m * i}</text>`).join('')
@@ -8462,10 +8520,22 @@ function brettKuerzel(mit){
 }
 const KRONE = '<path class="krone" d="M7.7 2.7 6.700-2.900l3 2L12-4.300l2.300 3.400 3-2-1 5.600c-2.500.9-6.100.9-8.600 0z" fill="#ffd23f" stroke="#7a4b00" stroke-width=".7" stroke-linejoin="round"/>';
 const MEEPLE_JUBEL = 'M9 9.600 5.200 3.600c-.6-1-2.400-.9-2.900.2-.3.7-.1 1.300.2 1.900l5.400 8.700-2.500 6.100c-.4 1 .3 2.100 1.400 2.100h2.600L12 17.800l2.600 4.800h2.600c1.100 0 1.800-1.100 1.400-2.100l-2.500-6.100 5.400-8.700c.3-.6.5-1.200.2-1.900-.5-1.100-2.300-1.200-2.900-.2L15 9.600z';
+/* Pokale im Regal: goldene sind gewonnen, die anderen warten noch */
+function brettPokale(x, weg, st){
+  const el = $('.brett-figuren', BRETT.el), da = new Map($$('.brett-pokal', el).map(q => [q.dataset.k, q]));
+  if (weg.pokal) x.mit.forEach((p, i) => { for (let n = 1; n <= st.bis; n++){
+    const k = `${p.pid}|${n}`; let q = da.get(k); da.delete(k);
+    if (!q){ q = document.createElement('div'); q.className = 'brett-pokal'; q.dataset.k = k; q.innerHTML = `<svg viewBox="0 0 24 24" aria-hidden="true">${POKAL_BILD}</svg>`; el.appendChild(q); }
+    q.style.width = q.style.height = `${weg.pg}px`; q.style.transform = `translate(${(weg.x(n - .5) - weg.pg / 2).toFixed(1)}px, ${(weg.brett(i) - weg.pg * .845).toFixed(1)}px)`;
+    q.classList.toggle('an', n <= (BRETT.pokale.get(p.pid) || 0));
+  } });
+  da.forEach(q => q.remove());
+}
 /* Sind alle Figuren angekommen, wandert die Krone weiter – und am Ende wird gejubelt */
 function brettAngekommen(x, weg, st){
   if (!BRETT.el || !BRETT.ziel) return;
   const gleich = (a, b) => a.size === b.length && b.every(k => a.has(k)), { vorn, sieger } = BRETT.ziel;
+  if (weg.pokal){ BRETT.pokale = new Map(x.mit.map(p => [p.pid, st.ort[p.pid]])); brettPokale(x, weg, st); }
   if (!gleich(BRETT.krone, vorn) || !gleich(BRETT.jubel, sieger)){ BRETT.krone = new Set(vorn); BRETT.jubel = new Set(sieger); brettFiguren(x, weg, st); }
   if (!sieger.length) BRETT.konfetti = false;
   else if (!BRETT.konfetti){ BRETT.konfetti = true; brettKonfetti(x.mit.map(p => p.farbe)); }
@@ -8492,7 +8562,9 @@ function brettFigur(p, gr, x, y, tiefe, kurz){
 }
 function brettFiguren(x, weg, st){
   const el = $('.brett-figuren', BRETT.el), kurz = brettKuerzel(x.mit);
-  for (const alt of $$('.brett-figur,.brett-spur', el)) if (!x.mit.some(p => p.pid === alt.dataset.pid) || (alt.classList.contains('brett-spur') && !weg.bahn)) alt.remove();
+  for (const alt of $$('.brett-figur,.brett-spur', el)) if (!x.mit.some(p => p.pid === alt.dataset.pid) || (alt.classList.contains('brett-spur') && (!weg.bahn || weg.pokal))) alt.remove();
+  brettPokale(x, weg, st);
+  if (weg.pokal){ x.mit.forEach((p, i) => brettFigur(p, weg.gr, weg.x(BRETT.pos.get(p.pid) || 0), weg.brett(i) - weg.gr * .145, 10 + i, kurz.get(p.pid))); return; }
   if (weg.bahn){
     x.mit.forEach((p, i) => {
       const v = BRETT.pos.get(p.pid) || 0, y = weg.y(i) + weg.h * .26, b = Math.max(8, Math.min(20, weg.h * .2));
@@ -8519,12 +8591,13 @@ function brettZeichnen(springen){
   const x = BRETT.x = JSON.parse(JSON.stringify(q.x)); BRETT.vorbei = q.vorbei;
   const fa = figurFarben(x.mit, new Map(x.mit.map(p => [p.pid, p.farbe]))); for (const p of x.mit) p.farbe = fa.get(p.pid);   // ältere Blöcke: ganze Haushalte in einer Farbe
   const st = brettStand(x), kurz = brettKuerzel(x.mit), sieg = st.sieger.length > 0;
+  const logo = $('.brett-logo', el); if (!!logo.innerHTML !== !!st.pokal) logo.innerHTML = st.pokal ? RITTER_LOGO : '';
   $('.brett-text', el).innerHTML = sieg ? st.text : x.ende || q.vorbei ? 'Das Spiel ist vorbei' : st.text;
-  $('.brett-rang', el).innerHTML = st.rang.map(pid => { const p = x.mit.find(y => y.pid === pid);
+  $('.brett-rang', el).innerHTML = (st.pokal ? `<li class="brett-wappen" aria-hidden="true">${RITTER_LOGO}</li>` : '') + st.rang.map(pid => { const p = x.mit.find(y => y.pid === pid);
     return `<li class="${sieg && st.sieger.includes(pid) ? 'sieger' : ''}">${figur(p.farbe || '#8A93A0', 26).replace('</svg>', `${st.vorn.includes(pid) ? KRONE : ''}</svg>`)}<span class="n">${esc(p.name)}${kurz.get(pid).length > 1 ? ` <small>${esc(kurz.get(pid))}</small>` : ''}${!sieg && st.erz === pid ? ' ★' : ''}${st.unter ? `<small class="u">${st.unter[pid]}</small>` : ''}</span>${st.plus[pid] ? `<small class="p">${st.plus[pid]}</small>` : ''}<b>${st.wert[pid]}</b></li>`; }).join('');
   $('.brett-rang', el).dataset.viele = x.mit.length > 8 ? '1' : '';
   const feld = $('.brett-feld', el), W = Math.round(feld.clientWidth), H = Math.round(feld.clientHeight); if (W < 50 || H < 50) return;
-  const weg = brettWeg(st, W, H), masse = [W, H, st.typ, st.von, st.bis, weg.bahn ? x.mit.length : ''].join('x'), neuesBrett = masse !== BRETT.masse;
+  const weg = brettWeg(st, W, H), masse = [W, H, st.typ, st.von, st.bis, weg.bahn ? x.mit.length : '', weg.pokal ? x.mit.map(p => p.farbe).join('') : ''].join('x'), neuesBrett = masse !== BRETT.masse;
   if (neuesBrett){ BRETT.masse = masse; $('.brett-weg', el).innerHTML = brettKulisse(W, H, weg, st, x.mit); }
   BRETT.ziel = { vorn:st.vorn, sieger:st.sieger };
   // Figuren laufen Feld für Feld zu ihrem neuen Stand; große Sprünge gehen schneller. Läuft schon alles zum selben Ziel, nicht neu anfangen.
@@ -8534,9 +8607,9 @@ function brettZeichnen(springen){
   clearTimeout(BRETT.lauf); BRETT.lauf = null;
   const tempo = ms => $('.brett-figuren', el).style.setProperty('--dauer', `${ms}ms`), start = pid => BRETT.pos.get(pid) ?? Math.max(st.von, 0);
   if (ruhig || weg.bahn){
-    tempo(ruhig ? 0 : 1600); for (const p of x.mit) BRETT.pos.set(p.pid, st.ort[p.pid]);
+    tempo(ruhig ? 0 : weg.pokal ? 900 : 1600); for (const p of x.mit) BRETT.pos.set(p.pid, st.ort[p.pid]);
     brettFiguren(x, weg, st);
-    if (ruhig) brettAngekommen(x, weg, st); else BRETT.lauf = setTimeout(() => { BRETT.lauf = null; brettAngekommen(x, weg, st); }, 1650);
+    if (ruhig) brettAngekommen(x, weg, st); else BRETT.lauf = setTimeout(() => { BRETT.lauf = null; brettAngekommen(x, weg, st); }, weg.pokal ? 950 : 1650);
     return;
   }
   BRETT.plan = new Map(x.mit.map(p => [p.pid, neueRunde && st.ueber[p.pid] !== undefined ? [st.ueber[p.pid], st.ort[p.pid]] : [st.ort[p.pid]]]));
@@ -8556,10 +8629,10 @@ function brettZeichnen(springen){
   schritt();
 }
 function brettZeigen(key){
-  brettZu(); BRETT.key = key; BRETT.x = null; BRETT.pos = new Map(); BRETT.masse = ''; BRETT.stand = ''; BRETT.runden = 0; BRETT.krone = new Set(); BRETT.jubel = new Set(); BRETT.konfetti = false; BRETT.ziel = null;
+  brettZu(); BRETT.key = key; BRETT.x = null; BRETT.pos = new Map(); BRETT.masse = ''; BRETT.stand = ''; BRETT.runden = 0; BRETT.krone = new Set(); BRETT.jubel = new Set(); BRETT.konfetti = false; BRETT.ziel = null; BRETT.pokale = new Map();
   if (!key || !brettQuelle().x){ toast('Das Spiel ist inzwischen vorbei.', 'fehler'); return; }
   const el = document.createElement('div'); el.className = 'brett'; el.setAttribute('role', 'dialog'); el.setAttribute('aria-label', 'Spielbrett');
-  el.innerHTML = `<div class="brett-kopf"><p class="brett-text"></p><span class="brett-wach"></span>
+  el.innerHTML = `<div class="brett-kopf"><span class="brett-logo"></span><p class="brett-text"></p><span class="brett-wach"></span>
       ${document.fullscreenEnabled ? '<button type="button" class="brett-knopf" data-brett="voll" aria-label="Ganzer Bildschirm">⛶</button>' : ''}<button type="button" class="brett-knopf" data-brett="zu" aria-label="Spielbrett schließen">${ic('x')}</button></div>
     <div class="brett-feld"><div class="brett-weg"></div><div class="brett-figuren"></div></div><ol class="brett-rang"></ol>`;
   document.body.appendChild(el); BRETT.el = el;
@@ -8585,7 +8658,149 @@ addEventListener('resize', () => { if (!BRETT.el) return; clearTimeout(brettGroe
 }, 120); });
 addEventListener('keydown', e => { if (e.key === 'Escape' && BRETT.el && !document.fullscreenElement) brettZu(); });
 
+/* Lanzeloth: Der stärkste Ritter bekommt so viele Pokale, wie er Punkte vor dem Zweiten liegt – wer zuerst die gewählte Zahl hat, gewinnt */
+const POKAL_MAX = 20, POKAL_ZIEL = { 2:11, 3:10, 4:9, 5:7, 6:6 };
+const RITTER = [['helm', 'Helm'], ['brust', 'Brustpanzer'], ['lanze', 'Lanze'], ['schild', 'Schild'], ['stiefel', 'Stiefel']];
+/* Die sechs Pferdekarten: jede gibt es einmal */
+const PFERDE = [['rosa', '−1', -1, '#ee8fbf', '#3a1028'], ['schwarz', '−1', -1, '#2b2d33', '#fff'], ['gelb', '+1', 1, '#f2cf2e', '#3a2f00'], ['gruen', '+1', 1, '#3f9a57', '#fff'], ['blau', '+🏆', 0, '#3b8fc4', '#fff'], ['rot', '+🂠', 0, '#d2382f', '#fff']]
+  .map(([k, t, p, c, s]) => ({ k, t, p, c, s, name:{ rosa:'Rosa', schwarz:'Schwarz', gelb:'Gelb', gruen:'Grün', blau:'Blau', rot:'Rot' }[k] }));
+const pferdWert = k => (PFERDE.find(x => x.k === k) || { p:0 }).p;
+/* Eigenes Wappen für das Brett */
+const RITTER_LOGO = `<svg viewBox="0 0 120 130" aria-hidden="true"><g stroke-linecap="round"><path d="M9 121 108 9M111 121 12 9" stroke="#3b2410" stroke-width="9"/><path d="M9 121 108 9M111 121 12 9" stroke="#f4e6c8" stroke-width="6"/><path d="M9 121 108 9M111 121 12 9" stroke="#d2382f" stroke-width="6" stroke-dasharray="7 13" stroke-linecap="butt"/></g>
+  <path d="M27 56h66v27c0 23-16 35-33 44C43 118 27 106 27 83z" fill="#2f6fde" stroke="#fff" stroke-width="4" stroke-linejoin="round"/><path d="M60 58h31v25c0 1.500-.1 3-.3 4.500H60zM29.300 87.500H60v37C45 116 31 106 29.300 87.500z" fill="#ffd23f"/>
+  <path d="M61 14C62 2 80-3 97 6c-8 0-10 3-9 6 8-1 14 4 15 12-6-4-10-3-12 0 3 3 3 8 1 12-6-10-17-18-31-22z" fill="#d2382f" stroke="#7d1512" stroke-width="2" stroke-linejoin="round"/>
+  <path d="M38 62V36c0-15 10-24 22-24s22 9 22 24v26L60 73z" fill="#c9d0dc" stroke="#2a3040" stroke-width="3.500" stroke-linejoin="round"/><path d="M60 13v58" stroke="#8a94a8" stroke-width="3"/><path d="M43 35h14v6H43zM63 35h14v6H63z" fill="#161943"/><path d="M47 49v8M53 51v9M67 51v9M73 49v8" stroke="#2a3040" stroke-width="2.600" stroke-linecap="round"/></svg>`;
+const POKAL_BILD = '<path d="M6.500 3.500h11v1.600h3.300c.2 3.700-1.300 6-4.200 6.500-.8 1.600-2 2.600-3.400 3v2.600h2.300c.9 0 1.500.6 1.500 1.500v1.600H7v-1.600c0-.9.6-1.500 1.500-1.500h2.300v-2.600c-1.400-.4-2.600-1.400-3.400-3C4.500 11.100 3 8.800 3.200 5.100h3.300zM5.100 6.800c.2 1.500.8 2.500 1.700 3-.2-.9-.3-1.900-.3-3zm13.800 0h-1.400c0 1.100-.1 2.100-.3 3 .9-.5 1.500-1.500 1.700-3z"/>';
+function pokalZahl(n){ return `${n} ${n === 1 ? 'Pokal' : 'Pokale'}`; }
+function pokalMit(n){ return `${n} ${n === 1 ? 'Pokal' : 'Pokalen'}`; }
+function pokalReihe(n, ziel){ return `<span class="pk-reihe" role="img" aria-label="${n} von ${pokalMit(ziel)}">${Array.from({ length:ziel }, (_, i) => `<svg viewBox="0 0 24 24" class="${i < n ? 'an' : ''}">${POKAL_BILD}</svg>`).join('')}</span>`; }
+/* Angefangenes Turnier: st = Punkte auf dem Tisch, pferd = Pferdekarte je Spieler, teile = angetippte Rüstung, helm = wer bei Gleichstand
+   den besten Helm hat, extra = +/− von Hand, wer + n = Pokale von Hand gewählt */
+function pokalRunde(){ const k = B.pk && !Array.isArray(B.pk) ? B.pk : (B.pk = { st:{}, extra:0, hand:false, wer:'', n:1 }); k.teile = k.teile || {}; k.helm = k.helm || []; k.pferd = k.pferd || {}; return k; }
+/* Wer bekommt wie viele? { fehlt } | { wers, n, vor } | bei Gleichstand { gleich, auto, wers, n } – dazu blau (Besitzer des blauen Pferds) und je (Pokale pro Spieler) */
+function pokalErgebnis(k){
+  const e = pokalSieger(k), blau = k.hand ? '' : Object.keys(k.pferd).find(pid => k.pferd[pid] === 'blau') || '';
+  e.blau = blau; e.je = {}; if (e.fehlt) return e;
+  for (const p of B.mit) e.je[p.pid] = (e.wers.includes(p.pid) ? e.n : 0) + (p.pid === blau ? 1 : 0);
+  return e;
+}
+function pokalSieger(k){
+  if (k.hand) return k.wer ? { wers:[k.wer], n:Math.max(1, k.n) } : { fehlt:true };
+  if (B.mit.some(p => !Number.isInteger(k.st[p.pid]))) return { fehlt:true };
+  const ohne = B.mit.filter(p => !k.pferd[p.pid]).map(p => p.pid); if (ohne.length) return { fehlt:true, ohne };
+  const l = B.mit.map(p => [p.pid, k.st[p.pid] + pferdWert(k.pferd[p.pid])]).sort((a, b) => b[1] - a[1]), vor = l[0][1] - l[1][1];
+  if (vor) return { wers:[l[0][0]], vor, basis:vor, n:Math.max(0, vor + k.extra), stand:l };
+  // Gleichstand: der bessere Helm bekommt einen Pokal, bei gleichem Helm jeder von ihnen
+  const gleich = l.filter(([, v]) => v === l[0][1]).map(([pid]) => pid), auto = gleich.every(pid => k.teile[pid]), best = auto ? Math.max(...gleich.map(pid => k.teile[pid].helm)) : 0;
+  const wers = auto ? gleich.filter(pid => k.teile[pid].helm === best) : k.helm.filter(pid => gleich.includes(pid));
+  return { gleich, auto, wers, basis:1, fehlt:!wers.length, n:wers.length === 1 ? Math.max(0, 1 + k.extra) : 1, stand:l };
+}
+function pokalNamen(l){ return l.map(pid => (B.mit.find(p => p.pid === pid) || {}).name || '?').join(' und '); }
+function pokalVorschauHtml(){
+  const k = pokalRunde(), e = pokalErgebnis(k), nm = l => esc(pokalNamen(l));
+  if (!e.stand) return `<p class="block-hinweis" style="margin:0">${e.ohne ? `Noch das Pferd antippen bei: <b>${nm(e.ohne)}</b>` : 'Punkte eintragen, die auf dem Tisch liegen, und das Pferd antippen – den Rest rechnet die App.'}</p>`;
+  const stand = `<p class="pk-mitpferd">Mit Pferd: ${e.stand.map(([pid, v]) => `${nm([pid])} <b>${v}</b>`).join(' · ')}</p>`;
+  const blau = e.blau ? `<p class="wz-summe" style="margin:8px 0 0">Blaues Pferd: <b>${nm([e.blau])}</b> bekommt 1 🏆 extra</p>` : '';
+  if (e.gleich){
+    const wahl = e.auto ? '' : `<p class="termin-abschnitt" style="margin-top:4px">Wer hat den besseren Helm?</p>
+      <div class="chips">${e.gleich.map(pid => `<button type="button" class="chip" data-pb="x-pk-helm" data-pid="${esc(pid)}" aria-pressed="${e.wers.includes(pid)}">${nm([pid])}</button>`).join('')}</div><p class="block-hinweis" style="margin:4px 0 8px">Gleicher Helm? Dann alle davon antippen – jeder bekommt einen Pokal.</p>`;
+    return `${stand}<p class="wz-summe" style="margin:0 0 6px">Gleichstand: ${nm(e.gleich)}</p>${wahl}${!e.wers.length ? '' : e.wers.length > 1 ? `<p class="wz-summe" style="margin:0"><b>${nm(e.wers)}</b> haben den gleichen Helm: je 1 🏆</p>` : `<p class="wz-summe" style="margin:0 0 6px"><b>${nm(e.wers)}</b> hat den besseren Helm und bekommt:</p>${pokalStufe(e.n)}`}${blau}`;
+  }
+  return `${stand}<p class="wz-summe" style="margin:0 0 6px"><b>${nm(e.wers)}</b> liegt ${e.vor} vorn und bekommt:</p>${pokalStufe(e.n)}${blau}`;
+}
+/* Rüstung antippen statt zusammenzählen */
+function ritterSheet(pid, zeichnen){
+  const name = pokalNamen([pid]), w = { ...(pokalRunde().teile[pid] || {}) };
+  const reihe = ([k, t]) => `<div class="rt-zeile"><span>${t}</span><div>${[0, 1, 2, 3, 4, 5].map(n => `<button type="button" class="kn-knopf" data-rt="${k}|${n}" aria-label="${t} ${n}"><b>${n}</b></button>`).join('')}</div></div>`;
+  const s = sheet(`<div class="sheet-kopf"><h2>Ritter von ${esc(name)}</h2><button class="knopf-rund" type="button" data-zu aria-label="Schließen">${ic('x')}</button></div>
+    ${RITTER.map(reihe).join('')}${pokalRunde().pferd[pid] === 'rot' ? '<p class="block-hinweis">Rotes Pferd: erst die Extrakarte ziehen. Wird ein Teil getauscht, den neuen Wert antippen.</p>' : ''}
+    <button class="knopf breit" type="button" data-rt-ok style="margin-top:14px"></button>`, { beimSchliessen:zeichnen });
+  const summe = () => RITTER.reduce((a, [k]) => a + (w[k] || 0), 0), voll = () => RITTER.every(([k]) => Number.isInteger(w[k]));
+  const zeigen = () => {
+    $$('.kn-knopf', s).forEach(b => { const [k, n] = b.dataset.rt.split('|'); b.setAttribute('aria-pressed', String(w[k] === Number(n))); });
+    const ok = $('[data-rt-ok]', s); ok.disabled = !voll(); ok.textContent = voll() ? `${summe()} Punkte übernehmen` : 'Alle fünf Teile antippen';
+  };
+  zeigen();
+  s.addEventListener('click', e => {
+    const b = e.target.closest('[data-rt]');
+    if (b){ const [k, n] = b.dataset.rt.split('|'); w[k] = Number(n); zeigen(); return; }
+    if (e.target.closest('[data-rt-ok]') && voll() && B){ const k = pokalRunde(); k.teile[pid] = w; k.st[pid] = summe(); k.extra = 0; k.helm = []; blockSpeichern(); s.schliessen(); }
+  });
+}
+function pokalStufe(n){ return `<div class="pk-ziel"><button type="button" class="knopf-rund" data-pb="x-pk-minus" aria-label="Ein Pokal weniger">−</button><b>${n}</b><svg viewBox="0 0 24 24" aria-hidden="true">${POKAL_BILD}</svg><button type="button" class="knopf-rund" data-pb="x-pk-plus" aria-label="Ein Pokal mehr">+</button></div>`; }
+function pokalZielPruefen(){ B.ende = Object.values(blockSummen()).some(v => v >= B.w.grenze); }
+function pokalZielSheet(zeichnen){
+  const s = sheet(`<div class="sheet-kopf"><h2>Wie viele Pokale zum Sieg?</h2><button class="knopf-rund" type="button" data-zu aria-label="Schließen">${ic('x')}</button></div>
+    <div class="zahl-wahl">${Array.from({ length:POKAL_MAX }, (_, i) => i + 1).map(n => `<button type="button" class="kn-knopf" data-wert="${n}" aria-pressed="${B.w.grenze === n}"><b>${n}</b></button>`).join('')}</div>`, { beimSchliessen:zeichnen });
+  s.addEventListener('click', e => { const b = e.target.closest('[data-wert]'); if (!b || !B) return; B.w = { ...B.w, grenze:Number(b.dataset.wert) }; pokalZielPruefen(); blockSpeichern(); s.schliessen(); });
+}
+
 const BLOECKE = {
+  pokal:{
+    html(){
+      const sum = blockSummen(), ziel = B.w.grenze, r = B.runden.length + 1, best = Math.max(...Object.values(sum)), name = pid => (B.mit.find(p => p.pid === pid) || {}).name || '?', k = B.ende ? null : pokalRunde();
+      const eingabe = !k ? '' : k.hand ? `<p class="termin-abschnitt" style="margin-top:6px">Wer hat das Turnier gewonnen?</p>
+        <div class="chips">${B.mit.map(p => `<button type="button" class="chip" data-pb="x-pk-wer" data-pid="${esc(p.pid)}" aria-pressed="${k.wer === p.pid}">${k.wer === p.pid ? '🏆 ' : ''}${esc(p.name)}</button>`).join('')}</div>
+        <p class="termin-abschnitt" style="margin-top:12px">Wie viele Pokale?</p>${pokalStufe(k.n)}`
+        : `<p class="termin-abschnitt" style="margin-top:6px">Punkte auf dem Tisch und Pferd</p>
+        ${B.mit.map(p => `<div class="pk-ritter"><div class="pb-zeile pk-eingabe"><span class="pb-name">${figur(p.farbe || '#8A93A0', 15)}<span>${esc(p.name)}</span></span><input class="eingabe pb-wert" type="number" inputmode="numeric" min="0" max="60" data-pid="${esc(p.pid)}" value="${Number.isInteger(k.st[p.pid]) ? k.st[p.pid] : ''}" placeholder="Punkte" aria-label="Punkte von ${esc(p.name)}"><button type="button" class="knopf-rund${k.teile[p.pid] ? ' an' : ''}" data-pb="x-pk-ritter" data-pid="${esc(p.pid)}" aria-label="Rüstung von ${esc(p.name)} antippen">🛡</button></div>
+          <div class="pk-pferde" role="group" aria-label="Pferd von ${esc(p.name)}"><span aria-hidden="true">🐴</span>${PFERDE.map(f => { const wer = B.mit.find(q => k.pferd[q.pid] === f.k); return `<button type="button" class="${wer && wer.pid !== p.pid ? 'weg' : ''}" style="--pc:${f.c};--ps:${f.s}" data-pb="x-pk-pferd" data-pid="${esc(p.pid)}" data-pferd="${f.k}" aria-pressed="${!!wer && wer.pid === p.pid}" aria-label="${f.name}, ${f.k === 'blau' ? 'ein Pokal extra' : f.k === 'rot' ? 'eine Karte extra' : f.t}">${f.k === 'rot' ? '+<i></i>' : f.t}</button>`; }).join('')}</div></div>`).join('')}
+        <div data-pk-vorschau style="margin-top:10px">${pokalVorschauHtml()}</div>`;
+      const jetzt = B.ende ? '' : `<div class="wz-runde"><p class="wz-kopf"><b>Turnier ${r}</b> · wer zuerst ${pokalZahl(ziel)} hat · <button class="knopf-link" type="button" data-pb="x-pk-ziel">ändern</button></p>
+        ${eingabe}
+        <button class="knopf breit" type="button" data-pb="x-pk-runde" style="margin-top:12px"${pokalErgebnis(k).fehlt ? ' disabled' : ''}>Turnier ${r} speichern</button>
+        <p class="text-klein" style="margin:8px 0 0;text-align:center"><button class="knopf-link" type="button" data-pb="x-pk-hand">${k.hand ? 'Ritterstärken eintragen' : 'Pokale selbst wählen'}</button></p></div>`;
+      const zeile = x => { const wer = B.mit.filter(p => x[p.pid] > 0), mod = pid => { const v = pferdWert((x._pf || {})[pid]); return v ? (v > 0 ? '+1' : '−1') : ''; }, st = x._st ? ` <small>(${B.mit.filter(p => p.pid in x._st).map(p => `${esc(p.name)} ${x._st[p.pid]}${mod(p.pid)}`).join(' · ')}${x._helm ? ' · Helm entschied' : ''}${x._blau ? ` · blaues Pferd: ${esc(name(x._blau))}` : ''})</small>` : ''; return `<li>${wer.length ? `${wer.map(p => `${esc(p.name)} +${x[p.pid]}`).join(', ')} 🏆` : 'Kein Pokal'}${st}</li>`; };
+      return `${jetzt}
+        <p class="termin-abschnitt" style="margin-top:14px">Pokale</p>
+        <div class="pb-liste">${B.mit.map(p => `<div class="pb-zeile kurz${best && sum[p.pid] === best ? ' fuehrt' : ''}"><span class="pb-name">${figur(p.farbe || '#8A93A0', 15)}<span>${esc(p.name)}</span>${best && sum[p.pid] === best ? ' 👑' : ''}</span><span class="pk-stand">${pokalReihe(sum[p.pid], ziel)}<b>${sum[p.pid]}</b></span></div>`).join('')}</div>
+        ${B.ende ? blockEndeHtml(`mit ${pokalMit(best)}`) : ''}
+        ${B.runden.length && !B.ende ? '<div class="knopfreihe" style="margin-top:8px"><button class="knopf rahmen" type="button" data-pb="x-pk-korr">Letztes Turnier ändern</button><button class="knopf zweit" type="button" data-pb="beenden">Spiel beenden</button></div>' : ''}
+        ${B.runden.length ? `<div style="margin-top:14px">${klapp('pb-runden', `Turniere (${B.runden.length})`, `<ol class="pk-runden">${B.runden.map(zeile).join('')}</ol>`, { klasse:'leicht' })}</div>` : ''}`;
+    },
+    /* Beim Tippen nur die Vorschau erneuern, damit Feld und Tastatur bleiben */
+    eingabe(feld, el){
+      const k = pokalRunde(), t = feld.value.trim(), n = Number(t);
+      if (t !== '' && Number.isInteger(n) && n >= 0 && n <= 60) k.st[feld.dataset.pid] = n; else delete k.st[feld.dataset.pid];
+      delete k.teile[feld.dataset.pid]; $(`[data-pb="x-pk-ritter"][data-pid="${CSS.escape(feld.dataset.pid)}"]`, el).classList.remove('an');
+      k.extra = 0; k.helm = []; blockSpeichern();
+      $('[data-pk-vorschau]', el).innerHTML = pokalVorschauHtml(); $('[data-pb="x-pk-runde"]', el).disabled = !!pokalErgebnis(k).fehlt;
+    },
+    klick(b, zeichnen){
+      const was = b.dataset.pb;
+      if (was === 'x-pk-ziel'){ pokalZielSheet(zeichnen); return; }
+      if (was === 'x-pk-ritter'){ ritterSheet(b.dataset.pid, zeichnen); return; }
+      if (was === 'x-pk-korr'){
+        const x = B.runden.pop(); if (!x) return;
+        const wer = (x._wers || [])[0] || (B.mit.find(p => x[p.pid] > 0) || {}).pid || '', st = Object.fromEntries(B.mit.filter(p => x._st && Number.isInteger(x._st[p.pid])).map(p => [p.pid, x._st[p.pid]]));
+        B.pk = { st, extra:0, hand:!x._st, wer, n:wer ? Math.max(1, x[wer]) : 1, helm:x._helm || [], pferd:Object.fromEntries(Object.entries(x._pf || {}).filter(([pid]) => B.mit.some(p => p.pid === pid))) }; B.ende = false;
+        if (x._st){ const e = pokalErgebnis(pokalRunde()); if (e.wers && e.wers.length === 1 && e.wers[0] === wer) B.pk.extra = x[wer] - (x._blau === wer ? 1 : 0) - e.basis; }
+      } else {
+        const k = pokalRunde(), e = pokalErgebnis(k);
+        if (was === 'x-pk-wer') k.wer = k.wer === b.dataset.pid ? '' : b.dataset.pid;
+        if (was === 'x-pk-hand') k.hand = !k.hand;
+        if (was === 'x-pk-pferd'){
+          const pid = b.dataset.pid, f = b.dataset.pferd, hatte = k.pferd[pid] === f;
+          for (const q of Object.keys(k.pferd)) if (k.pferd[q] === f) delete k.pferd[q];      // jedes Pferd gibt es nur einmal
+          if (!hatte) k.pferd[pid] = f; else delete k.pferd[pid];
+          k.extra = 0; k.helm = [];
+        }
+        if (was === 'x-pk-helm'){ k.helm = k.helm.includes(b.dataset.pid) ? k.helm.filter(x => x !== b.dataset.pid) : [...k.helm, b.dataset.pid]; k.extra = 0; }
+        if (was === 'x-pk-plus' || was === 'x-pk-minus'){
+          const d = was === 'x-pk-plus' ? 1 : -1;
+          if (k.hand) k.n = Math.max(1, Math.min(30, k.n + d)); else if (e.wers && e.wers.length === 1) k.extra = Math.max(-e.basis, Math.min(10, k.extra + d));
+        }
+        if (was === 'x-pk-runde'){
+          if (e.fehlt) return;
+          B.runden.push({ ...e.je, _wers:e.wers, ...(k.hand ? {} : { _st:{ ...k.st }, _pf:{ ...k.pferd } }), ...(e.gleich ? { _helm:e.wers } : {}), ...(e.blau ? { _blau:e.blau } : {}) });
+          B.pk = null; pokalZielPruefen();
+          const hat = B.mit.filter(p => e.je[p.pid] > 0); toast(hat.length ? `🏆 ${hat.map(p => `${p.name} +${e.je[p.pid]}`).join(' · ')}` : 'Kein Pokal in diesem Turnier');
+        }
+      }
+      blockSpeichern(); zeichnen();
+    },
+    ergebnis(){ return hoechsteGewinnen(blockSummen()); }
+  },
   dixit:{
     html(){
       const d = dixitStand(), sum = dixitSummen(), r = B.runden.length + 1, erz = dixitErzaehler();
@@ -8931,9 +9146,9 @@ function partieErgebnisText(p){
   const namen = ids => ids.map(spielerName).join(', ');
   if (p.plaetze && Object.keys(p.plaetze).length) return Object.entries(p.plaetze).sort((a, b) => a[1] - b[1]).map(([pid, n]) => `${n}. ${esc(spielerName(pid))}${n === 1 ? ' 🏆' : ''}`).join(' · ');
   if (p.punkte && Object.keys(p.punkte).length){
-    const wenig = wenigGewinnt(p.wertung);
+    const wenig = wenigGewinnt(p.wertung), pk = !!p.wertung && p.wertung.art === 'pokal';
     return Object.entries(p.punkte).sort((a, b) => wenig ? a[1] - b[1] : b[1] - a[1])
-      .map(([pid, n]) => `${p.gewinner.includes(pid) ? '🏆 ' : ''}${esc(spielerName(pid))} ${n}`).join(' · ');
+      .map(([pid, n]) => `${p.gewinner.includes(pid) ? (pk ? '👑 ' : '🏆 ') : ''}${esc(spielerName(pid))} ${n}${pk ? ' 🏆' : ''}`).join(' · ');
   }
   return p.gewinner.length ? '🏆 ' + esc(namen(p.gewinner)) : 'ohne Gewinner';
 }
@@ -9429,7 +9644,7 @@ const HILFE = [
   { id:'gespielt', titel:'Gespielt und Rückblick', seite:'runde', fkt:'gespielt', text:`
     <ul><li><b>Punkteblock</b>: Spiel antippen → <b>Punkteblock starten</b> (oder beim Würfeln <b>Das spielen wir!</b>). Wertung wählen, Mitspieler antippen (Gäste gehen auch), los.</li>
     <li>Wertungen: <b>Nur Gewinner</b> · <b>Punkte – meiste gewinnt</b> · <b>Punkte – wenigste gewinnt</b> · <b>Bis zur Grenze</b> (z. B. Skyjo: bis 100, dann gewinnen die wenigsten Punkte) · <b>Platzierung</b> (1., 2., 3. …). Die Wertung lässt sich je Spiel merken.</li>
-    <li><b>Eigene Spielblöcke</b> für <b>Kniffel</b> (der ganze Zettel mit Bonus), <b>Wizard</b> (Ansagen und Stiche), <b>Dixit</b> (Erzähler und Tipps – die App rechnet die Punkte, für beliebig viele Spieler), <b>Phase 10</b> (Phasen abhaken, Minuspunkte), <b>Qwixx</b> (Kreuze je Farbe auswerten), <b>Ausverkauft</b> (prüft, ob du richtig einkreist), <b>Ganz schön clever</b>, <b>Clever 4ever</b>, <b>Clever hoch drei</b> und <b>Doppelt so clever</b> (Original-Blöcke, siehe unten). Die App erkennt diese Spiele am Namen – der Block steht dann vorne bei „Wie wird gewertet?“.</li>
+    <li><b>Eigene Spielblöcke</b> für <b>Kniffel</b> (der ganze Zettel mit Bonus), <b>Wizard</b> (Ansagen und Stiche), <b>Dixit</b> (Erzähler und Tipps – die App rechnet die Punkte, für beliebig viele Spieler), <b>Phase 10</b> (Phasen abhaken, Minuspunkte), <b>Qwixx</b> (Kreuze je Farbe auswerten), <b>Ausverkauft</b> (prüft, ob du richtig einkreist), <b>Lanzeloth</b> (Pokale nach Vorsprung), <b>Ganz schön clever</b>, <b>Clever 4ever</b>, <b>Clever hoch drei</b> und <b>Doppelt so clever</b> (Original-Blöcke, siehe unten). Die App erkennt diese Spiele am Namen – der Block steht dann vorne bei „Wie wird gewertet?“.</li>
     <li><b>Ganz schön clever</b> gibt es als <b>Original-Block zum Antippen</b>: Kreuze in Gelb und Blau antippen, in Grün, Orange und Lila die Zahl wählen. Die App prüft die Regeln (z. B. Lila: „Die Zahl muss höher sein“, Grün: Mindestwert) und sagt, was nicht passt. Erreichte Boni stehen oben unter <b>Bonus einlösen</b>, bis sie eingetragen sind. Neuwürfe und +1 zählt die App mit, Runden-Boni gibt es mit <b>Runde … beginnen</b>, <b>↶ Rückgängig</b> nimmt den letzten Eintrag zurück.</li>
     <li><b>Clever 4ever</b> gibt es ebenso als <b>Original-Block</b>: In Gelb die Zeile frei wählen (oben steigend, Mitte zählt minus, unten plus), in Blau das Feld aus blauem Würfel (Zeile) und weißem (Spalte) antippen, in Grau einen ganzen Teilbereich (rot umrandet anfangen, danach angrenzend – die Zahl muss mindestens so groß sein wie die Felder), in Grün das obere oder untere Dreieck, in Rosa das nächste Feld (eine 3 bringt gleich noch eine 3). <b>?-Boni</b> (Wunschzahl) stehen oben, bis sie eingetragen sind – antippen, dann in der Farbe mit einer beliebigen Zahl eintragen; das schwarze ? fragt erst nach der Farbe. Nachwürfeln, Zusatzwürfel und Silber polieren mit <b>Nutzen</b> einsetzen.</li>
     <li><b>Clever hoch drei</b> und <b>Doppelt so clever</b> funktionieren genauso: Felder antippen, bei Zahlen die Zahl wählen – die App prüft die Regeln (z. B. Blau ab der 7: links je 1 weniger, rechts je 1 mehr; bei Doppelt so clever Blau absteigend). Bei Clever hoch drei steht in Rosa „halb mit Bonus“ oder „mal Stern“ zur Wahl, die <b>Zahlen-Joker</b> tippst du einzeln an. Bei Doppelt so clever wird Gelb beim ersten Antippen eingekreist, beim zweiten angekreuzt.</li>
@@ -9441,7 +9656,9 @@ const HILFE = [
     <li><b>Falscher Name erwischt?</b> Ganz unten im Blatt auf <b>Spieler wechseln</b> tippen und auswählen, wer auf diesem Gerät spielt. Die bisherigen Einträge kannst du dabei mitnehmen. Es gehen auch mehrere, zum Beispiel wenn du für jemanden ohne Handy mitschreibst.</li>
     <li>Eingeben geht per Auswahlfenster: bei <b>Qwixx</b> die Karte eines Spielers antippen und je Farbe einmal die Zahl der Kreuze wählen („Weiter“ führt zum nächsten Spieler). Bei <b>Wizard</b> die Zahl antippen – danach öffnet sich automatisch der nächste Spieler.</li>
     <li><b>Dixit:</b> Jede Runde den Erzähler antippen (★, wechselt danach von selbst weiter) und bei jedem anderen, auf wessen Karte er getippt hat. Die App rechnet nach den Regeln: Haben alle oder niemand die Karte des Erzählers erraten, bekommt er 0 und alle anderen 2 Punkte – sonst bekommen der Erzähler und alle Richtigen 3. Dazu gibt es 1 Bonuspunkt für jeden Tipp auf die eigene Karte. Schluss ist bei 30 Punkten – bei großen Runden lässt sich das Ziel ändern. Vor dem Start „Womit wird gespielt?“ antippen – Grundspiel und Erweiterungen, mehrere möglich, auch nur Erweiterungen. Das steht dann bei der Partie.</li>
-    <li><b>📺 Spielbrett für Dixit, Cabo, Skyjo, Flip 7 und Phase 10:</b> Damit alle am Tisch sehen, wo sie stehen – auch wer die App nicht hat. Beim Start wählst du jedem eine Figurfarbe (später über „✏️ Spieler ändern“) und lässt <b>Live teilen</b> an. Auf dem Tablet oder PC dann oben bei „📡 … läuft bei …“ auf <b>Ansehen</b> und <b>📺 Spielbrett zeigen</b>. Nach jeder gespeicherten Runde laufen die Figuren weiter, meist innerhalb von 10 bis 20 Sekunden. Bei Cabo und Skyjo führt der Weg bis 100 – wer hinten bleibt, gewinnt; genau 100 bei Cabo springt zurück auf 50. Flip 7 ist ein Wettrennen bis 200, bei Phase 10 stehen die Figuren auf ihrer aktuellen Phase. Wer gerade vorn liegt, trägt eine 👑, bei Gleichstand mehrere. Am Ende jubelt die Siegerfigur. Solange das Brett offen ist, hält die App den Bildschirm wach – auf iPhone und iPad ab iOS/iPadOS 18.4. Geht er trotzdem aus: am iPad unter Einstellungen → Anzeige & Helligkeit → Automatische Sperre auf „Nie“ stellen.</li>
+    <li><b>🏆 Lanzeloth:</b> Die Zahl der Pokale zum Sieg stellt sich nach der Anleitung ein (zu zweit 11, zu dritt 10, zu viert 9, zu fünft 7, zu sechst 6) und lässt sich beim Start ändern. Nach jedem Turnier bei jedem nur die <b>Punkte auf dem Tisch</b> eintragen und sein <b>Pferd</b> antippen – −1 und +1 rechnet die App ein. Keine Lust zu zählen? Auf 🛡 tippen und die Werte der fünf Rüstungsteile wählen. Der Sieger bekommt so viele Pokale, wie er vor dem Zweiten liegt. Bei <b>Gleichstand</b> gewinnt der bessere Helm einen Pokal, bei gleichem Helm bekommt jeder einen.</li>
+    <li><b>Lanzeloth – blaues und rotes Pferd:</b> Wer das blaue Pferd hat, bekommt in jedem Fall einen Pokal extra, auch wenn er nicht gewinnt. Mit dem roten Pferd erst die Extrakarte ziehen und entscheiden, ob ein Teil getauscht wird – dann die Punkte eintragen.</li>
+    <li><b>📺 Spielbrett für Dixit, Cabo, Skyjo, Flip 7, Phase 10 und Lanzeloth:</b> Damit alle am Tisch sehen, wo sie stehen – auch wer die App nicht hat. Beim Start wählst du jedem eine Figurfarbe (später über „✏️ Spieler ändern“) und lässt <b>Live teilen</b> an. Auf dem Tablet oder PC dann oben bei „📡 … läuft bei …“ auf <b>Ansehen</b> und <b>📺 Spielbrett zeigen</b>. Nach jeder gespeicherten Runde laufen die Figuren weiter, meist innerhalb von 10 bis 20 Sekunden. Bei Cabo und Skyjo führt der Weg bis 100 – wer hinten bleibt, gewinnt; genau 100 bei Cabo springt zurück auf 50. Flip 7 ist ein Wettrennen bis 200, bei Phase 10 stehen die Figuren auf ihrer aktuellen Phase. Bei Lanzeloth füllt jeder sein Regal mit goldenen Pokalen. Wer gerade vorn liegt, trägt eine 👑, bei Gleichstand mehrere. Am Ende jubelt die Siegerfigur. Solange das Brett offen ist, hält die App den Bildschirm wach – auf iPhone und iPad ab iOS/iPadOS 18.4. Geht er trotzdem aus: am iPad unter Einstellungen → Anzeige & Helligkeit → Automatische Sperre auf „Nie“ stellen.</li>
     <li>Bekannte Spiele bekommen beim Eintragen gleich die übliche Wertung, z. B. 6 nimmt! bis 66 (wenigste gewinnt), UNO bis 500, Skyjo bis 100.</li>
     <li>Bei Punkten trägst du Runde für Runde ein, die App zählt zusammen und markiert, wer vorne liegt 👑. Bei „Bis zur Grenze“ erkennt sie das Spielende selbst. <b>Letzte Runde ändern</b> korrigiert Tippfehler.</li>
     <li>Der Punkteblock bleibt auf dem Gerät erhalten, auch wenn die App zwischendurch zu ist – oben steht dann <b>Punkteblock läuft … Weiter</b>.</li>
@@ -9620,6 +9837,16 @@ function NUR_ADMIN(t){ return { t, admin:true }; }
 function neuSichtbar(n){ return typeof n === 'string' || !n.admin || E.admin; }
 function neuText(n){ return typeof n === 'string' ? n : n.t; }
 const VERSIONEN = [
+  { v:'v2.34', datum:'31.12.2026', neu:[
+    'Lanzeloth nach Anleitung: Pokale zum Sieg passend zur Spielerzahl (11, 10, 9, 7 oder 6), bei Gleichstand gewinnt der bessere Helm einen Pokal – bei gleichem Helm bekommt jeder einen',
+    'Lanzeloth: Nur die Punkte eintragen, die auf dem Tisch liegen, und das Pferd antippen – −1, +1 und den Extra-Pokal rechnet die App ein',
+    'Lanzeloth: Wer nicht selbst zusammenzählen will, tippt auf 🛡 und wählt die Werte der fünf Rüstungsteile',
+    '📺 Lanzeloth-Spielbrett mit eigenem Ritterwappen'
+  ]},
+  { v:'v2.33', datum:'31.12.2026', neu:[
+    'Neu: Lanzeloth-Block – Stärke der Ritter eintragen, die App gibt dem Sieger so viele 🏆, wie er vor dem Zweiten liegt. Beim Start stellst du ein, wie viele Pokale zum Sieg nötig sind',
+    '📺 Dazu ein eigenes Spielbrett: ein Pokalregal, in dem jeder seine Pokale sammelt'
+  ]},
   { v:'v2.31', datum:'29.12.2026', neu:[
     '📺 Spielbrett: Wer führt, trägt eine 👑 – bei Gleichstand alle, die vorn liegen',
     '📺 Spielbrett: Am Ende reißt die Siegerfigur die Arme hoch und jubelt im Konfetti'
@@ -11115,7 +11342,7 @@ function liveFremde(){
 function liveRundeText(x){
   const n = (x.runden || []).length;
   if (x.ende) return 'Spielende';
-  if (['hoch', 'tief', 'grenze', 'phase10', 'dixit', 'wizard'].includes(x.w.art)) return `Runde ${n + 1}`;
+  if (['hoch', 'tief', 'grenze', 'phase10', 'dixit', 'wizard', 'pokal'].includes(x.w.art)) return `Runde ${n + 1}`;
   return '';
 }
 function zuschauHinweisZeigen(){
