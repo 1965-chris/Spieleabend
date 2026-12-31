@@ -1,6 +1,6 @@
 {
  "format": 1,
- "app": "v2.38",
+ "app": "v2.39",
  "id": "hmvl3fteujlp7",
  "name": "Familie Mättig Baumberg",
  "farbe": "#2F6FDE",
@@ -3624,9 +3624,9 @@
    "id": "gmvlcjlfyw1x1",
    "art": "iPad",
    "app": true,
-   "version": "v2.38",
+   "version": "v2.39",
    "erst": 1792875164293,
-   "zuletzt": 1798758620438,
+   "zuletzt": 1798759280537,
    "name": "iPad Christian",
    "nameStand": 1792875867192,
    "push": {
@@ -3699,8 +3699,8 @@
     }
    ],
    "update": {
-    "v": "v2.37",
-    "z": 1798756364269
+    "v": "v2.38",
+    "z": 1798759280537
    },
    "personen": [
     "pmvl9l3p8z309"
