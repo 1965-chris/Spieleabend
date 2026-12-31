@@ -3003,6 +3003,267 @@
     "kreis": "kmvl9jqd69inu",
     "blatt": {}
    }
+  },
+  {
+   "id": "gmyc1ipf79zf2",
+   "datum": "2026-12-31",
+   "name": "Cabo",
+   "sid": "smy0dndriw996",
+   "shid": "hmvl3fteujlp7",
+   "gewinner": [
+    "pmvlefhlltxh1"
+   ],
+   "tid": "",
+   "stand": 1798750356019,
+   "mit": [
+    "pmvl9layukjpl",
+    "pmvl9l3p8z309",
+    "pmvlefhlltfpt",
+    "pmvlefhlltxh1"
+   ],
+   "punkte": {
+    "pmvl9layukjpl": 101,
+    "pmvl9l3p8z309": 76,
+    "pmvlefhlltfpt": 71,
+    "pmvlefhlltxh1": 50
+   },
+   "runden": 14,
+   "wertung": {
+    "art": "grenze",
+    "grenze": 100,
+    "sieger": "tief",
+    "halb": true,
+    "cabo": true
+   },
+   "kreis": "kmvl9jqd69inu",
+   "block": {
+    "sid": "smy0dndriw996",
+    "shid": "hmvl3fteujlp7",
+    "name": "Cabo",
+    "w": {
+     "art": "grenze",
+     "grenze": 100,
+     "sieger": "tief",
+     "halb": true,
+     "cabo": true
+    },
+    "mit": [
+     {
+      "pid": "pmvl9layukjpl",
+      "name": "Birgit",
+      "farbe": "#D93636"
+     },
+     {
+      "pid": "pmvl9l3p8z309",
+      "name": "Christian",
+      "farbe": "#2F6FDE"
+     },
+     {
+      "pid": "pmvlefhlltfpt",
+      "name": "Petra",
+      "farbe": "#8A4FD0"
+     },
+     {
+      "pid": "pmvlefhlltxh1",
+      "name": "Rolf",
+      "farbe": "#17A398"
+     }
+    ],
+    "runden": [
+     {
+      "pmvl9layukjpl": 7,
+      "pmvl9l3p8z309": 0,
+      "pmvlefhlltfpt": 1,
+      "pmvlefhlltxh1": 17,
+      "_roh": {
+       "pmvl9layukjpl": 7,
+       "pmvl9l3p8z309": 1,
+       "pmvlefhlltfpt": 1,
+       "pmvlefhlltxh1": 17
+      },
+      "_cabo": "pmvl9l3p8z309"
+     },
+     {
+      "pmvl9layukjpl": 5,
+      "pmvl9l3p8z309": 11,
+      "pmvlefhlltfpt": 18,
+      "pmvlefhlltxh1": 0,
+      "_roh": {
+       "pmvl9layukjpl": 5,
+       "pmvl9l3p8z309": 6,
+       "pmvlefhlltfpt": 18,
+       "pmvlefhlltxh1": 4
+      },
+      "_cabo": "pmvl9l3p8z309"
+     },
+     {
+      "pmvl9layukjpl": 6,
+      "pmvl9l3p8z309": 0,
+      "pmvlefhlltfpt": 10,
+      "pmvlefhlltxh1": 14,
+      "_roh": {
+       "pmvl9layukjpl": 6,
+       "pmvl9l3p8z309": 2,
+       "pmvlefhlltfpt": 10,
+       "pmvlefhlltxh1": 14
+      },
+      "_cabo": "pmvl9l3p8z309"
+     },
+     {
+      "pmvl9layukjpl": 14,
+      "pmvl9l3p8z309": 13,
+      "pmvlefhlltfpt": 3,
+      "pmvlefhlltxh1": 0,
+      "_roh": {
+       "pmvl9layukjpl": 14,
+       "pmvl9l3p8z309": 13,
+       "pmvlefhlltfpt": 3,
+       "pmvlefhlltxh1": 2
+      },
+      "_cabo": "pmvlefhlltxh1"
+     },
+     {
+      "pmvl9layukjpl": 16,
+      "pmvl9l3p8z309": 10,
+      "pmvlefhlltfpt": 3,
+      "pmvlefhlltxh1": 0,
+      "_roh": {
+       "pmvl9layukjpl": 16,
+       "pmvl9l3p8z309": 5,
+       "pmvlefhlltfpt": 3,
+       "pmvlefhlltxh1": 2
+      },
+      "_cabo": "pmvl9l3p8z309"
+     },
+     {
+      "pmvl9layukjpl": 7,
+      "pmvl9l3p8z309": 4,
+      "pmvlefhlltfpt": 0,
+      "pmvlefhlltxh1": 5,
+      "_roh": {
+       "pmvl9layukjpl": 7,
+       "pmvl9l3p8z309": 4,
+       "pmvlefhlltfpt": 3,
+       "pmvlefhlltxh1": 5
+      },
+      "_cabo": "pmvlefhlltfpt"
+     },
+     {
+      "pmvl9layukjpl": 11,
+      "pmvl9l3p8z309": 0,
+      "pmvlefhlltfpt": 6,
+      "pmvlefhlltxh1": 8,
+      "_roh": {
+       "pmvl9layukjpl": 6,
+       "pmvl9l3p8z309": 5,
+       "pmvlefhlltfpt": 6,
+       "pmvlefhlltxh1": 8
+      },
+      "_cabo": "pmvl9layukjpl"
+     },
+     {
+      "pmvl9layukjpl": 0,
+      "pmvl9l3p8z309": 4,
+      "pmvlefhlltfpt": 13,
+      "pmvlefhlltxh1": 5,
+      "_roh": {
+       "pmvl9layukjpl": 3,
+       "pmvl9l3p8z309": 4,
+       "pmvlefhlltfpt": 8,
+       "pmvlefhlltxh1": 5
+      },
+      "_cabo": "pmvlefhlltfpt"
+     },
+     {
+      "pmvl9layukjpl": 9,
+      "pmvl9l3p8z309": 0,
+      "pmvlefhlltfpt": 0,
+      "pmvlefhlltxh1": 7,
+      "_roh": {
+       "pmvl9layukjpl": 9,
+       "pmvl9l3p8z309": 1,
+       "pmvlefhlltfpt": 1,
+       "pmvlefhlltxh1": 2
+      },
+      "_cabo": "pmvlefhlltxh1"
+     },
+     {
+      "pmvl9layukjpl": 3,
+      "pmvl9l3p8z309": 13,
+      "pmvlefhlltfpt": 7,
+      "pmvlefhlltxh1": 0,
+      "_roh": {
+       "pmvl9layukjpl": 3,
+       "pmvl9l3p8z309": 13,
+       "pmvlefhlltfpt": 7,
+       "pmvlefhlltxh1": 3
+      },
+      "_cabo": "pmvlefhlltxh1"
+     },
+     {
+      "pmvl9layukjpl": 10,
+      "pmvl9l3p8z309": 10,
+      "pmvlefhlltfpt": 0,
+      "pmvlefhlltxh1": 0,
+      "_roh": {
+       "pmvl9layukjpl": 5,
+       "pmvl9l3p8z309": 10,
+       "pmvlefhlltfpt": 3,
+       "pmvlefhlltxh1": 3
+      },
+      "_cabo": "pmvl9layukjpl"
+     },
+     {
+      "pmvl9layukjpl": 5,
+      "pmvl9l3p8z309": 5,
+      "pmvlefhlltfpt": 0,
+      "pmvlefhlltxh1": 20,
+      "_roh": {
+       "pmvl9layukjpl": 5,
+       "pmvl9l3p8z309": 5,
+       "pmvlefhlltfpt": 3,
+       "pmvlefhlltxh1": 15
+      },
+      "_cabo": "pmvlefhlltxh1"
+     },
+     {
+      "pmvl9layukjpl": 6,
+      "pmvl9l3p8z309": 6,
+      "pmvlefhlltfpt": 0,
+      "pmvlefhlltxh1": 8,
+      "_roh": {
+       "pmvl9layukjpl": 6,
+       "pmvl9l3p8z309": 6,
+       "pmvlefhlltfpt": 3,
+       "pmvlefhlltxh1": 8
+      },
+      "_cabo": "pmvlefhlltfpt"
+     },
+     {
+      "pmvl9layukjpl": 2,
+      "pmvl9l3p8z309": 0,
+      "pmvlefhlltfpt": 10,
+      "pmvlefhlltxh1": 16,
+      "_roh": {
+       "pmvl9layukjpl": 2,
+       "pmvl9l3p8z309": 1,
+       "pmvlefhlltfpt": 10,
+       "pmvlefhlltxh1": 16
+      },
+      "_cabo": "pmvl9l3p8z309",
+      "_halb": [
+       "pmvlefhlltxh1"
+      ]
+     }
+    ],
+    "plaetze": [],
+    "gewinner": [],
+    "ende": true,
+    "datum": "2026-12-31",
+    "start": 1798743843768,
+    "kreis": "kmvl9jqd69inu",
+    "blatt": {}
+   }
   }
  ],
  "geraete": [
@@ -3268,234 +3529,8 @@
  ],
  "live": {
   "gmvlch98lgubm": {
-   "sid": "smy0dndriw996",
-   "shid": "hmvl3fteujlp7",
-   "name": "Cabo",
-   "w": {
-    "art": "grenze",
-    "grenze": 100,
-    "sieger": "tief",
-    "halb": true,
-    "cabo": true
-   },
-   "mit": [
-    {
-     "pid": "pmvl9layukjpl",
-     "name": "Birgit",
-     "farbe": "#D93636"
-    },
-    {
-     "pid": "pmvl9l3p8z309",
-     "name": "Christian",
-     "farbe": "#2F6FDE"
-    },
-    {
-     "pid": "pmvlefhlltfpt",
-     "name": "Petra",
-     "farbe": "#8A4FD0"
-    },
-    {
-     "pid": "pmvlefhlltxh1",
-     "name": "Rolf",
-     "farbe": "#17A398"
-    }
-   ],
-   "runden": [
-    {
-     "pmvl9layukjpl": 7,
-     "pmvl9l3p8z309": 0,
-     "pmvlefhlltfpt": 1,
-     "pmvlefhlltxh1": 17,
-     "_roh": {
-      "pmvl9layukjpl": 7,
-      "pmvl9l3p8z309": 1,
-      "pmvlefhlltfpt": 1,
-      "pmvlefhlltxh1": 17
-     },
-     "_cabo": "pmvl9l3p8z309"
-    },
-    {
-     "pmvl9layukjpl": 5,
-     "pmvl9l3p8z309": 11,
-     "pmvlefhlltfpt": 18,
-     "pmvlefhlltxh1": 0,
-     "_roh": {
-      "pmvl9layukjpl": 5,
-      "pmvl9l3p8z309": 6,
-      "pmvlefhlltfpt": 18,
-      "pmvlefhlltxh1": 4
-     },
-     "_cabo": "pmvl9l3p8z309"
-    },
-    {
-     "pmvl9layukjpl": 6,
-     "pmvl9l3p8z309": 0,
-     "pmvlefhlltfpt": 10,
-     "pmvlefhlltxh1": 14,
-     "_roh": {
-      "pmvl9layukjpl": 6,
-      "pmvl9l3p8z309": 2,
-      "pmvlefhlltfpt": 10,
-      "pmvlefhlltxh1": 14
-     },
-     "_cabo": "pmvl9l3p8z309"
-    },
-    {
-     "pmvl9layukjpl": 14,
-     "pmvl9l3p8z309": 13,
-     "pmvlefhlltfpt": 3,
-     "pmvlefhlltxh1": 0,
-     "_roh": {
-      "pmvl9layukjpl": 14,
-      "pmvl9l3p8z309": 13,
-      "pmvlefhlltfpt": 3,
-      "pmvlefhlltxh1": 2
-     },
-     "_cabo": "pmvlefhlltxh1"
-    },
-    {
-     "pmvl9layukjpl": 16,
-     "pmvl9l3p8z309": 10,
-     "pmvlefhlltfpt": 3,
-     "pmvlefhlltxh1": 0,
-     "_roh": {
-      "pmvl9layukjpl": 16,
-      "pmvl9l3p8z309": 5,
-      "pmvlefhlltfpt": 3,
-      "pmvlefhlltxh1": 2
-     },
-     "_cabo": "pmvl9l3p8z309"
-    },
-    {
-     "pmvl9layukjpl": 7,
-     "pmvl9l3p8z309": 4,
-     "pmvlefhlltfpt": 0,
-     "pmvlefhlltxh1": 5,
-     "_roh": {
-      "pmvl9layukjpl": 7,
-      "pmvl9l3p8z309": 4,
-      "pmvlefhlltfpt": 3,
-      "pmvlefhlltxh1": 5
-     },
-     "_cabo": "pmvlefhlltfpt"
-    },
-    {
-     "pmvl9layukjpl": 11,
-     "pmvl9l3p8z309": 0,
-     "pmvlefhlltfpt": 6,
-     "pmvlefhlltxh1": 8,
-     "_roh": {
-      "pmvl9layukjpl": 6,
-      "pmvl9l3p8z309": 5,
-      "pmvlefhlltfpt": 6,
-      "pmvlefhlltxh1": 8
-     },
-     "_cabo": "pmvl9layukjpl"
-    },
-    {
-     "pmvl9layukjpl": 0,
-     "pmvl9l3p8z309": 4,
-     "pmvlefhlltfpt": 13,
-     "pmvlefhlltxh1": 5,
-     "_roh": {
-      "pmvl9layukjpl": 3,
-      "pmvl9l3p8z309": 4,
-      "pmvlefhlltfpt": 8,
-      "pmvlefhlltxh1": 5
-     },
-     "_cabo": "pmvlefhlltfpt"
-    },
-    {
-     "pmvl9layukjpl": 9,
-     "pmvl9l3p8z309": 0,
-     "pmvlefhlltfpt": 0,
-     "pmvlefhlltxh1": 7,
-     "_roh": {
-      "pmvl9layukjpl": 9,
-      "pmvl9l3p8z309": 1,
-      "pmvlefhlltfpt": 1,
-      "pmvlefhlltxh1": 2
-     },
-     "_cabo": "pmvlefhlltxh1"
-    },
-    {
-     "pmvl9layukjpl": 3,
-     "pmvl9l3p8z309": 13,
-     "pmvlefhlltfpt": 7,
-     "pmvlefhlltxh1": 0,
-     "_roh": {
-      "pmvl9layukjpl": 3,
-      "pmvl9l3p8z309": 13,
-      "pmvlefhlltfpt": 7,
-      "pmvlefhlltxh1": 3
-     },
-     "_cabo": "pmvlefhlltxh1"
-    },
-    {
-     "pmvl9layukjpl": 10,
-     "pmvl9l3p8z309": 10,
-     "pmvlefhlltfpt": 0,
-     "pmvlefhlltxh1": 0,
-     "_roh": {
-      "pmvl9layukjpl": 5,
-      "pmvl9l3p8z309": 10,
-      "pmvlefhlltfpt": 3,
-      "pmvlefhlltxh1": 3
-     },
-     "_cabo": "pmvl9layukjpl"
-    },
-    {
-     "pmvl9layukjpl": 5,
-     "pmvl9l3p8z309": 5,
-     "pmvlefhlltfpt": 0,
-     "pmvlefhlltxh1": 20,
-     "_roh": {
-      "pmvl9layukjpl": 5,
-      "pmvl9l3p8z309": 5,
-      "pmvlefhlltfpt": 3,
-      "pmvlefhlltxh1": 15
-     },
-     "_cabo": "pmvlefhlltxh1"
-    },
-    {
-     "pmvl9layukjpl": 6,
-     "pmvl9l3p8z309": 6,
-     "pmvlefhlltfpt": 0,
-     "pmvlefhlltxh1": 8,
-     "_roh": {
-      "pmvl9layukjpl": 6,
-      "pmvl9l3p8z309": 6,
-      "pmvlefhlltfpt": 3,
-      "pmvlefhlltxh1": 8
-     },
-     "_cabo": "pmvlefhlltfpt"
-    },
-    {
-     "pmvl9layukjpl": 2,
-     "pmvl9l3p8z309": 0,
-     "pmvlefhlltfpt": 10,
-     "pmvlefhlltxh1": 16,
-     "_roh": {
-      "pmvl9layukjpl": 2,
-      "pmvl9l3p8z309": 1,
-      "pmvlefhlltfpt": 10,
-      "pmvlefhlltxh1": 16
-     },
-     "_cabo": "pmvl9l3p8z309",
-     "_halb": [
-      "pmvlefhlltxh1"
-     ]
-    }
-   ],
-   "plaetze": [],
-   "gewinner": [],
-   "ende": true,
-   "datum": "2026-12-31",
-   "start": 1798743843768,
-   "kreis": "kmvl9jqd69inu",
-   "blatt": {},
-   "hid": "hmvl3fteujlp7",
-   "stand": 1798750324302
+   "aus": true,
+   "stand": 1798750356021
   },
   "gmvlch98lgubm-1798382939002": {
    "sid": "smvma0zpe7ly8",
