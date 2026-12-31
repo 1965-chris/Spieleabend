@@ -188,14 +188,14 @@
    "bemerkung": "",
    "bildQuelle": "",
    "link": "",
-   "anleitung": "",
+   "anleitung": "https://youtu.be/XEQV_QeNt6Y?is=6wQVn0zek7eyasvF",
    "bildPos": {
     "x": 44.4,
     "y": 16.5,
     "z": 1.3
    },
    "erstellt": 1798710208957,
-   "geaendert": 1798710355107
+   "geaendert": 1798711753130
   }
  ],
  "spieler": [
@@ -239,7 +239,7 @@
    "app": true,
    "version": "v2.35",
    "erst": 1792865586242,
-   "zuletzt": 1798710357485,
+   "zuletzt": 1798711755170,
    "name": "Rolf",
    "nameStand": 1792866969029,
    "push": {
