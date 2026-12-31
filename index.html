@@ -445,9 +445,12 @@ a.knopf{text-decoration:none}
 .brett-figur b{position:absolute;left:0;right:0;top:41%;text-align:center;line-height:1;color:#fff;font-family:var(--rund);text-shadow:0 0 2px #10143a,0 0 3px #10143a,0 1px 2px #10143a}
 .brett-spur{position:absolute;border-radius:99px;opacity:.9;transition:width var(--dauer,.34s) linear;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.45)}
 .brett-stapel{position:absolute;overflow:hidden;transition:height var(--dauer,.34s) linear;filter:drop-shadow(0 4px 6px rgba(5,20,30,.45))}.brett-stapel svg{position:absolute;left:0;bottom:0;display:block}
-.brett-unter{position:absolute;bottom:0;display:flex;align-items:center;justify-content:center;gap:.4em;padding:0 2px;color:#fff;font-weight:750;line-height:1.15;white-space:nowrap}
+.brett-unter{position:absolute;bottom:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:0 2px;color:#fff;font-weight:750;line-height:1.15;white-space:nowrap}
+.brett-unter div{display:flex;align-items:center;justify-content:center;gap:.4em;max-width:100%}
 .brett-unter span{overflow:hidden;text-overflow:ellipsis;min-width:0}.brett-unter b{font-size:1.25em;font-weight:850;color:#ffe08a;font-variant-numeric:tabular-nums}
-.brett-unter.zwei{flex-direction:column;gap:0}.brett-unter.zwei span{max-width:100%}.brett-unter.zwei b{font-size:max(20px,1.35em)}
+.brett-unter small{font-weight:700;color:#b9f5da;min-height:1.15em}
+.brett-unter.zwei div{flex-direction:column;gap:0}.brett-unter.zwei span{max-width:100%}.brett-unter.zwei b{font-size:max(20px,1.35em)}
+.brett.ohne-rang{grid-template:auto minmax(0,1fr) / minmax(0,1fr);grid-template-areas:"kopf" "feld"}.brett.ohne-rang .brett-rang{display:none}
 .brett-rang{grid-area:rang;list-style:none;margin:0;padding:6px 16px 10px;overflow-y:auto;display:flex;flex-direction:column;justify-content:safe center;gap:2px}
 .brett-rang li{display:flex;align-items:center;gap:7px;padding:clamp(5px,1.1vh,11px) 0;border-bottom:1px solid #343a7c;font-size:clamp(17px,2vw,25px)}
 .brett-rang[data-viele="1"] li{font-size:17px;padding:4px 0}
@@ -1426,7 +1429,7 @@ details summary{cursor:pointer;color:var(--filz);font-weight:600;font-size:14.5p
    Daten:  daten/haushalt-<id>.json  (eine Datei pro Haushalt)
    Fotos:  bilder/<spiel>-<zeit>.jpg (eine Datei pro Foto)
    ===================================================================== */
-const VERSION = 'v2.37';
+const VERSION = 'v2.38';
 /* Erhöht sich, wenn neue Angaben dazukommen (2 = Mitspieler). Dann holt jedes Gerät einmal alle Dateien neu,
    damit nichts fehlt, was eine ältere App-Version beim Laden weggelassen hat. */
 const DATENSTAND = 2;
@@ -8569,8 +8572,8 @@ function brettWeg(st, W, H){
     // Unter dem Stapel Name und Punkte: nebeneinander, wenn es passt, sonst untereinander
     let ns = Math.max(18, Math.min(28, H * .036)); while (ns > 18 && (st.lang + 4.5) * ns * .6 > cw) ns--;
     const zwei = (st.lang + 4.5) * ns * .6 > cw; if (zwei) ns = Math.max(10.5, Math.min(22, cw * .94 / (Math.min(st.lang, 10) * .6)));
-    const unten = zwei ? ns * 1.2 + Math.max(20, ns * 1.35) * 1.15 + 13 : ns * 2.3, hoch = H - unten - gr * 1.3;
-    return { stapel:true, ns, zwei, gr, br, cw, li, unten, max, hoch, x:i => li + (i + .5) * cw, y:v => H - unten - Math.max(0, Math.min(v, max)) / max * hoch };
+    const ls = Math.max(12, Math.min(20, ns * .82)), unten = (zwei ? ns * 1.2 + Math.max(20, ns * 1.35) * 1.15 : ns * 1.45) + ls * 1.25 + 17, hoch = H - unten - gr * 1.3;
+    return { stapel:true, ns, ls, zwei, gr, br, cw, li, unten, max, hoch, x:i => li + (i + .5) * cw, y:v => H - unten - Math.max(0, Math.min(v, max)) / max * hoch };
   }
   if (st.typ === 'bahn'){
     const n = st.rang.length, oben = 40, unten = 14, h = (H - oben - unten) / n, gr = Math.min(h * .8, 96, W * .16), x0 = gr * .62 + 6, x1 = W - gr * .62 - 6, max = st.bis * 1.1;
@@ -8692,7 +8695,7 @@ function brettStapel(x, weg, st){
   if (weg.stapel) x.mit.forEach((p, i) => {
     const q = document.createElement('div'); q.className = `brett-unter${weg.zwei ? ' zwei' : ''}`; q.dataset.pid = p.pid;
     Object.assign(q.style, { left:`${(weg.x(i) - weg.cw / 2).toFixed(1)}px`, width:`${weg.cw.toFixed(1)}px`, height:`${(weg.unten - 5).toFixed(1)}px`, fontSize:`${weg.ns.toFixed(1)}px` });
-    q.innerHTML = `<span>${esc(p.name)}</span><b>${st.wert[p.pid]}</b>`; el.appendChild(q);
+    q.innerHTML = `<div><span>${esc(p.name)}</span><b>${st.wert[p.pid]}</b></div><small style="font-size:${weg.ls.toFixed(1)}px">${/^\+/.test(st.plus[p.pid]) && !weg.zwei ? 'zuletzt ' : ''}${st.plus[p.pid]}</small>`; el.appendChild(q);
   });
 }
 function brettFigur(p, gr, x, y, tiefe, kurz){
@@ -8752,6 +8755,7 @@ function brettZeichnen(springen){
   const fa = figurFarben(x.mit, new Map(x.mit.map(p => [p.pid, p.farbe]))); for (const p of x.mit) p.farbe = fa.get(p.pid);   // ältere Blöcke: ganze Haushalte in einer Farbe
   const st = brettStand(x), kurz = brettKuerzel(x.mit), sieg = st.sieger.length > 0;
   const logo = $('.brett-logo', el); if (!!logo.innerHTML !== !!st.pokal) logo.innerHTML = st.pokal ? RITTER_LOGO : '';
+  el.classList.toggle('ohne-rang', st.typ === 'stapel');      // Tap 4: alles steht schon unter den Stapeln
   $('.brett-text', el).innerHTML = sieg ? st.text : x.ende || q.vorbei ? 'Das Spiel ist vorbei' : st.text;
   $('.brett-rang', el).innerHTML = (st.pokal ? `<li class="brett-wappen" aria-hidden="true">${RITTER_LOGO}</li>` : '') + st.rang.map(pid => { const p = x.mit.find(y => y.pid === pid);
     return `<li class="${sieg && st.sieger.includes(pid) ? 'sieger' : ''}">${figur(p.farbe || '#8A93A0', 26).replace('</svg>', `${st.vorn.includes(pid) ? KRONE : ''}</svg>`)}<span class="n">${esc(p.name)}${kurz.get(pid).length > 1 ? ` <small>${esc(kurz.get(pid))}</small>` : ''}${!sieg && st.erz === pid ? ' ★' : ''}${st.unter ? `<small class="u">${st.unter[pid]}</small>` : ''}</span>${st.plus[pid] ? `<small class="p">${st.plus[pid]}</small>` : ''}<b>${st.wert[pid]}</b></li>`; }).join('');
@@ -9900,7 +9904,7 @@ const HILFE = [
     <li><b>Gift Trap – Extras:</b> Mit den <b>Strategiekarten</b> verdoppelt „Mehr geben“ nur beim Geber und „Mehr bekommen“ nur beim Beschenkten, 🚫 steht für ein mit der GiftTRAP-Karte blockiertes Geschenk. Die <b>Hausregel</b> für 3 bis 4 Spieler mit zwei Geschenken je Mitspieler lässt sich beim Start anhaken.</li>
     <li><b>🏆 Lanzeloth:</b> Die Zahl der Pokale zum Sieg stellt sich nach der Anleitung ein (zu zweit 11, zu dritt 10, zu viert 9, zu fünft 7, zu sechst 6) und lässt sich beim Start ändern. Nach jedem Turnier bei jedem nur die <b>Punkte auf dem Tisch</b> eintragen und sein <b>Pferd</b> antippen – −1 und +1 rechnet die App ein. Keine Lust zu zählen? Auf 🛡 tippen und die Werte der fünf Rüstungsteile wählen. Der Sieger bekommt so viele Pokale, wie er vor dem Zweiten liegt. Bei <b>Gleichstand</b> gewinnt der bessere Helm einen Pokal, bei gleichem Helm bekommt jeder einen.</li>
     <li><b>Lanzeloth – blaues und rotes Pferd:</b> Wer das blaue Pferd hat, bekommt in jedem Fall einen Pokal extra, auch wenn er nicht gewinnt. Mit dem roten Pferd erst die Extrakarte ziehen und entscheiden, ob ein Teil getauscht wird – dann die Punkte eintragen.</li>
-    <li><b>📺 Spielbrett für Dixit, Cabo, Skyjo, Flip 7, Tap 4, Phase 10, Lanzeloth und Gift Trap:</b> Damit alle am Tisch sehen, wo sie stehen – auch wer die App nicht hat. Beim Start wählst du jedem eine Figurfarbe (später über „✏️ Spieler ändern“) und lässt <b>Live teilen</b> an. Auf dem Tablet oder PC dann oben bei „📡 … läuft bei …“ auf <b>Ansehen</b> und <b>📺 Spielbrett zeigen</b>. Nach jeder gespeicherten Runde laufen die Figuren weiter, meist innerhalb von 10 bis 20 Sekunden. Bei Cabo und Skyjo führt der Weg bis 100 – wer hinten bleibt, gewinnt; genau 100 bei Cabo springt zurück auf 50. Flip 7 ist ein Wettrennen bis 200, bei Phase 10 stehen die Figuren auf ihrer aktuellen Phase. Bei Tap 4 wächst bei jedem ein Kartenstapel bis zur roten Linie, darunter stehen Name und Punkte – der kleinste gewinnt. Bei Gift Trap wandern zwei Päckchen je Spieler um den Plan. Bei Lanzeloth füllt jeder sein Regal mit goldenen Pokalen. Wer gerade vorn liegt, trägt eine 👑, bei Gleichstand mehrere. Am Ende jubelt die Siegerfigur. Solange das Brett offen ist, hält die App den Bildschirm wach – auf iPhone und iPad ab iOS/iPadOS 18.4. Geht er trotzdem aus: am iPad unter Einstellungen → Anzeige & Helligkeit → Automatische Sperre auf „Nie“ stellen.</li>
+    <li><b>📺 Spielbrett für Dixit, Cabo, Skyjo, Flip 7, Tap 4, Phase 10, Lanzeloth und Gift Trap:</b> Damit alle am Tisch sehen, wo sie stehen – auch wer die App nicht hat. Beim Start wählst du jedem eine Figurfarbe (später über „✏️ Spieler ändern“) und lässt <b>Live teilen</b> an. Auf dem Tablet oder PC dann oben bei „📡 … läuft bei …“ auf <b>Ansehen</b> und <b>📺 Spielbrett zeigen</b>. Nach jeder gespeicherten Runde laufen die Figuren weiter, meist innerhalb von 10 bis 20 Sekunden. Bei Cabo und Skyjo führt der Weg bis 100 – wer hinten bleibt, gewinnt; genau 100 bei Cabo springt zurück auf 50. Flip 7 ist ein Wettrennen bis 200, bei Phase 10 stehen die Figuren auf ihrer aktuellen Phase. Bei Tap 4 wächst bei jedem ein Kartenstapel bis zur roten Linie, darunter stehen Name, Punkte und die letzte Runde – der kleinste gewinnt. Bei Gift Trap wandern zwei Päckchen je Spieler um den Plan. Bei Lanzeloth füllt jeder sein Regal mit goldenen Pokalen. Wer gerade vorn liegt, trägt eine 👑, bei Gleichstand mehrere. Am Ende jubelt die Siegerfigur. Solange das Brett offen ist, hält die App den Bildschirm wach – auf iPhone und iPad ab iOS/iPadOS 18.4. Geht er trotzdem aus: am iPad unter Einstellungen → Anzeige & Helligkeit → Automatische Sperre auf „Nie“ stellen.</li>
     <li>Bekannte Spiele bekommen beim Eintragen gleich die übliche Wertung, z. B. 6 nimmt! bis 66 (wenigste gewinnt), UNO bis 500, Skyjo bis 100, Tap 4 bis 150.</li>
     <li>Bei Punkten trägst du Runde für Runde ein, die App zählt zusammen und markiert, wer vorne liegt 👑. Bei „Bis zur Grenze“ erkennt sie das Spielende selbst. <b>Letzte Runde ändern</b> korrigiert Tippfehler.</li>
     <li>Der Punkteblock bleibt auf dem Gerät erhalten, auch wenn die App zwischendurch zu ist – oben steht dann <b>Punkteblock läuft … Weiter</b>.</li>
@@ -10080,6 +10084,9 @@ function NUR_ADMIN(t){ return { t, admin:true }; }
 function neuSichtbar(n){ return typeof n === 'string' || !n.admin || E.admin; }
 function neuText(n){ return typeof n === 'string' ? n : n.t; }
 const VERSIONEN = [
+  { v:'v2.38', datum:'31.12.2026', neu:[
+    'Tap-4-Spielbrett: Auch die Punkte der letzten Runde stehen jetzt auf dem braunen Balken. Die blaue Liste fällt weg, dafür ist mehr Platz für die Kartenstapel'
+  ]},
   { v:'v2.37', datum:'31.12.2026', neu:[
     'Tap-4-Spielbrett: Die Punkte stehen jetzt auch groß auf dem braunen Balken, gleich hinter dem Namen'
   ]},
