@@ -3391,6 +3391,19 @@
       "pmvlefhlltxh1": 8
      },
      "_cabo": "pmvl9layukjpl"
+    },
+    {
+     "pmvl9layukjpl": 0,
+     "pmvl9l3p8z309": 4,
+     "pmvlefhlltfpt": 13,
+     "pmvlefhlltxh1": 5,
+     "_roh": {
+      "pmvl9layukjpl": 3,
+      "pmvl9l3p8z309": 4,
+      "pmvlefhlltfpt": 8,
+      "pmvlefhlltxh1": 5
+     },
+     "_cabo": "pmvlefhlltfpt"
     }
    ],
    "plaetze": [],
@@ -3400,9 +3413,8 @@
    "start": 1798743843768,
    "kreis": "kmvl9jqd69inu",
    "blatt": {},
-   "caboWahl": "pmvlefhlltfpt",
    "hid": "hmvl3fteujlp7",
-   "stand": 1798747646259
+   "stand": 1798747662932
   },
   "gmvlch98lgubm-1798382939002": {
    "sid": "smvma0zpe7ly8",
