@@ -3277,7 +3277,24 @@
      "farbe": "#2F6FDE"
     }
    ],
-   "runden": [],
+   "runden": [
+    {
+     "pmvl9layukjpl": 1,
+     "pmvl9l3p8z309": 3,
+     "_wers": [
+      "pmvl9l3p8z309"
+     ],
+     "_st": {
+      "pmvl9layukjpl": 17,
+      "pmvl9l3p8z309": 19
+     },
+     "_pf": {
+      "pmvl9layukjpl": "blau",
+      "pmvl9l3p8z309": "gruen"
+     },
+     "_blau": "pmvl9layukjpl"
+    }
+   ],
    "plaetze": [],
    "gewinner": [],
    "ende": false,
@@ -3285,36 +3302,9 @@
    "start": 1798705430117,
    "kreis": "kmvl9jqd69inu",
    "blatt": {},
-   "pk": {
-    "st": {
-     "pmvl9layukjpl": 17,
-     "pmvl9l3p8z309": 19
-    },
-    "extra": 0,
-    "hand": false,
-    "wer": "",
-    "n": 1,
-    "teile": {
-     "pmvl9layukjpl": {
-      "helm": 5,
-      "brust": 3,
-      "lanze": 3,
-      "schild": 4,
-      "stiefel": 2
-     },
-     "pmvl9l3p8z309": {
-      "helm": 5,
-      "brust": 4,
-      "lanze": 4,
-      "schild": 5,
-      "stiefel": 1
-     }
-    },
-    "helm": [],
-    "pferd": {}
-   },
+   "pk": null,
    "hid": "hmvl3fteujlp7",
-   "stand": 1798705510206
+   "stand": 1798705519701
   },
   "gmvlch98lgubm-1798382939002": {
    "sid": "smvma0zpe7ly8",
