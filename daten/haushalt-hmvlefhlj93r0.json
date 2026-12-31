@@ -244,9 +244,9 @@
    "id": "gmvlfo7oo0u75",
    "art": "iPhone",
    "app": true,
-   "version": "v2.35",
+   "version": "v2.36",
    "erst": 1792865586242,
-   "zuletzt": 1798711755170,
+   "zuletzt": 1798743967374,
    "name": "Rolf",
    "nameStand": 1792866969029,
    "push": {
@@ -307,8 +307,8 @@
     }
    ],
    "update": {
-    "v": "v2.27",
-    "z": 1798709738897
+    "v": "v2.35",
+    "z": 1798743967374
    },
    "personen": [
     "pmvlefhlltxh1"
