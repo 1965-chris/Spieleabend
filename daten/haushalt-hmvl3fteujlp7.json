@@ -3304,7 +3304,8 @@
    "blatt": {},
    "pk": {
     "st": {
-     "pmvl9layukjpl": 17
+     "pmvl9layukjpl": 17,
+     "pmvl9l3p8z309": 18
     },
     "extra": 0,
     "hand": false,
@@ -3317,6 +3318,13 @@
       "lanze": 4,
       "schild": 4,
       "stiefel": 0
+     },
+     "pmvl9l3p8z309": {
+      "helm": 5,
+      "brust": 4,
+      "lanze": 4,
+      "schild": 0,
+      "stiefel": 5
      }
     },
     "helm": [],
@@ -3326,7 +3334,7 @@
     }
    },
    "hid": "hmvl3fteujlp7",
-   "stand": 1798705627208
+   "stand": 1798705645280
   },
   "gmvlch98lgubm-1798382939002": {
    "sid": "smvma0zpe7ly8",
