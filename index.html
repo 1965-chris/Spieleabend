@@ -445,6 +445,9 @@ a.knopf{text-decoration:none}
 .brett-figur b{position:absolute;left:0;right:0;top:41%;text-align:center;line-height:1;color:#fff;font-family:var(--rund);text-shadow:0 0 2px #10143a,0 0 3px #10143a,0 1px 2px #10143a}
 .brett-spur{position:absolute;border-radius:99px;opacity:.9;transition:width var(--dauer,.34s) linear;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.45)}
 .brett-stapel{position:absolute;overflow:hidden;transition:height var(--dauer,.34s) linear;filter:drop-shadow(0 4px 6px rgba(5,20,30,.45))}.brett-stapel svg{position:absolute;left:0;bottom:0;display:block}
+.brett-unter{position:absolute;bottom:0;display:flex;align-items:center;justify-content:center;gap:.4em;padding:0 2px;color:#fff;font-weight:750;line-height:1.15;white-space:nowrap}
+.brett-unter span{overflow:hidden;text-overflow:ellipsis;min-width:0}.brett-unter b{font-size:1.25em;font-weight:850;color:#ffe08a;font-variant-numeric:tabular-nums}
+.brett-unter.zwei{flex-direction:column;gap:0}.brett-unter.zwei span{max-width:100%}.brett-unter.zwei b{font-size:max(20px,1.35em)}
 .brett-rang{grid-area:rang;list-style:none;margin:0;padding:6px 16px 10px;overflow-y:auto;display:flex;flex-direction:column;justify-content:safe center;gap:2px}
 .brett-rang li{display:flex;align-items:center;gap:7px;padding:clamp(5px,1.1vh,11px) 0;border-bottom:1px solid #343a7c;font-size:clamp(17px,2vw,25px)}
 .brett-rang[data-viele="1"] li{font-size:17px;padding:4px 0}
@@ -1423,7 +1426,7 @@ details summary{cursor:pointer;color:var(--filz);font-weight:600;font-size:14.5p
    Daten:  daten/haushalt-<id>.json  (eine Datei pro Haushalt)
    Fotos:  bilder/<spiel>-<zeit>.jpg (eine Datei pro Foto)
    ===================================================================== */
-const VERSION = 'v2.36';
+const VERSION = 'v2.37';
 /* Erhöht sich, wenn neue Angaben dazukommen (2 = Mitspieler). Dann holt jedes Gerät einmal alle Dateien neu,
    damit nichts fehlt, was eine ältere App-Version beim Laden weggelassen hat. */
 const DATENSTAND = 2;
@@ -8536,7 +8539,7 @@ function brettStand(x){
       const sieben = letzte && letzte._f7 && Object.keys(letzte._f7).find(pid => (letzte._f7[pid].z || []).length === 7);
       return { ...basis, typ:'bahn', von:0, bis:g, ort:sum, text:sieger.length ? siegText(`mit ${sum[sieger[0]]} Punkten`) : `${nr} · ${sieben ? `🎉 Flip 7 von <b>${nm(sieben)}</b>` : `wer zuerst ${g} hat`}` };
     }
-    if (B.w.tap4) return { ...basis, typ:'stapel', von:0, bis:g, ort:sum, plus:alle(pid => letzte && pid in letzte ? (letzte._fertig === pid ? '✓ fertig' : `+${letzte[pid]}`) : ''),
+    if (B.w.tap4) return { ...basis, typ:'stapel', lang:Math.max(...B.mit.map(p => p.name.length)), von:0, bis:g, ort:sum, plus:alle(pid => letzte && pid in letzte ? (letzte._fertig === pid ? '✓ fertig' : `+${letzte[pid]}`) : ''),
       text:sieger.length ? siegText(`mit ${sum[sieger[0]]} Punkten`) : `${nr} · ${letzte && letzte._fertig ? `<b>${nm(letzte._fertig)}</b> war zuerst alle Karten los` : 'der kleinste Stapel gewinnt'}` };
     // Cabo und Skyjo: Weg bis zur Grenze – wer am weitesten hinten bleibt, gewinnt. Bei Skyjo gibt es bei Bedarf Felder unter 0.
     const von = Math.min(0, Math.floor(Math.min(0, ...Object.values(sum)) / 5) * 5), bis = B.w.halb ? g + 1 : g, halb = (letzte && letzte._halb) || [];
@@ -8562,8 +8565,12 @@ function brettWeg(st, W, H){
     return { bahn:true, pokal:true, gr, h, oben, x:v => L + Math.max(0, Math.min(v, st.bis)) * schritt, y:i => oben + (i + .5) * h, brett:i => oben + (i + .86) * h, pg:Math.min(h * .62, 100, schritt * (st.bis > 8 ? 1 : .78)) };
   }
   if (st.typ === 'stapel'){                                                   // Tap 4: für jeden ein Kartenstapel, die Figur steht obenauf
-    const n = st.rang.length, li = Math.max(34, Math.min(56, W * .06)), cw = (W - li - 12) / n, br = Math.min(cw * .74, 170), gr = Math.min(cw * .74, H * .17, 104), unten = Math.max(34, Math.min(54, H * .08)), max = st.bis * 1.1, hoch = H - unten - gr * 1.3;
-    return { stapel:true, gr, br, cw, li, unten, max, hoch, x:i => li + (i + .5) * cw, y:v => H - unten - Math.max(0, Math.min(v, max)) / max * hoch };
+    const n = st.rang.length, li = Math.max(34, Math.min(56, W * .06)), cw = (W - li - 12) / n, br = Math.min(cw * .74, 170), gr = Math.min(cw * .74, H * .17, 104), max = st.bis * 1.1;
+    // Unter dem Stapel Name und Punkte: nebeneinander, wenn es passt, sonst untereinander
+    let ns = Math.max(18, Math.min(28, H * .036)); while (ns > 18 && (st.lang + 4.5) * ns * .6 > cw) ns--;
+    const zwei = (st.lang + 4.5) * ns * .6 > cw; if (zwei) ns = Math.max(10.5, Math.min(22, cw * .94 / (Math.min(st.lang, 10) * .6)));
+    const unten = zwei ? ns * 1.2 + Math.max(20, ns * 1.35) * 1.15 + 13 : ns * 2.3, hoch = H - unten - gr * 1.3;
+    return { stapel:true, ns, zwei, gr, br, cw, li, unten, max, hoch, x:i => li + (i + .5) * cw, y:v => H - unten - Math.max(0, Math.min(v, max)) / max * hoch };
   }
   if (st.typ === 'bahn'){
     const n = st.rang.length, oben = 40, unten = 14, h = (H - oben - unten) / n, gr = Math.min(h * .8, 96, W * .16), x0 = gr * .62 + 6, x1 = W - gr * .62 - 6, max = st.bis * 1.1;
@@ -8599,13 +8606,12 @@ function brettKulisse(W, H, weg, st, mit){
       <text x="${mx}" y="${o + r + fs * 1.5}" text-anchor="middle" font-size="${fs}" font-weight="800" fill="#cfe4ff" letter-spacing="2">BEKOMMEN →</text><text x="${mx}" y="${o + h - r - fs * .7}" text-anchor="middle" font-size="${fs}" font-weight="800" fill="#ffd3e0" letter-spacing="2">GEBEN →</text></svg>`;
   }
   if (weg.stapel){
-    const { li, unten, cw } = weg, tisch = H - unten, linie = weg.y(st.bis), fs = Math.max(12, Math.min(19, li * .36)), ns = Math.max(11, Math.min(22, unten * .44, cw * .17)), zeichen = Math.max(3, Math.floor(cw / (ns * .58)));
+    const { li, unten } = weg, tisch = H - unten, linie = weg.y(st.bis), fs = Math.max(12, Math.min(19, li * .36));
     const muster = Array.from({ length:26 }, () => { const b = 16 + zufall() * 20, x = zufall() * W, y = zufall() * tisch; return `<rect x="${x.toFixed(0)}" y="${y.toFixed(0)}" width="${b.toFixed(0)}" height="${(b * 1.4).toFixed(0)}" rx="4" transform="rotate(${(zufall() * 90 - 45).toFixed(0)} ${x.toFixed(0)} ${y.toFixed(0)})" fill="none" stroke="#fff" stroke-width="2" opacity="${(zufall() * .07 + .03).toFixed(2)}"/>`; }).join('');
     return `<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" aria-hidden="true"><defs><linearGradient id="brett-filz" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7a2f45"/><stop offset=".3" stop-color="#2c4a63"/><stop offset="1" stop-color="#16465a"/></linearGradient></defs><rect width="${W}" height="${H}" fill="url(#brett-filz)"/>${muster}
       ${[1, 2].map(i => Math.round(st.bis * i / 3)).map(v => `<line x1="${li}" x2="${W - 8}" y1="${weg.y(v)}" y2="${weg.y(v)}" stroke="#fff" stroke-opacity=".25" stroke-width="2" stroke-dasharray="3 7"/><text x="${li - 7}" y="${weg.y(v) + fs * .36}" text-anchor="end" font-size="${fs}" font-weight="700" fill="#dbe8f2">${v}</text>`).join('')}
       <line x1="${li}" x2="${W - 8}" y1="${linie}" y2="${linie}" stroke="#ff5a4e" stroke-width="4" stroke-dasharray="14 7"/><text x="${li - 7}" y="${linie + fs * .36}" text-anchor="end" font-size="${fs}" font-weight="900" fill="#ff9d92">${st.bis}</text>
-      <rect x="0" y="${tisch}" width="${W}" height="${unten}" fill="#7d4f2a"/><rect x="0" y="${tisch}" width="${W}" height="5" fill="#c08a55"/>
-      ${mit.map((p, i) => `<text x="${weg.x(i)}" y="${tisch + 5 + (unten - 5) / 2 + ns * .36}" text-anchor="middle" font-size="${ns.toFixed(1)}" font-weight="800" fill="#fff">${esc(p.name.length > zeichen ? p.name.slice(0, zeichen - 1) + '…' : p.name)}</text>`).join('')}</svg>`;
+      <rect x="0" y="${tisch}" width="${W}" height="${unten}" fill="#7d4f2a"/><rect x="0" y="${tisch}" width="${W}" height="5" fill="#c08a55"/></svg>`;
   }
   if (weg.pokal){
     const dick = Math.max(7, Math.min(16, weg.h * .11));
@@ -8670,7 +8676,7 @@ function brettKonfetti(farben){
   $('.brett-feld', BRETT.el).appendChild(el); setTimeout(() => el.remove(), 7500);
 }
 /* Tap 4: ein Kartenstapel von der Seite. Je 5 Punkte eine Lage, sichtbar ist er bis zum Punktestand */
-function brettStapel(x, weg){
+function brettStapel(x, weg, st){
   const el = $('.brett-figuren', BRETT.el), da = new Map($$('.brett-stapel', el).map(q => [q.dataset.pid, q]));
   if (weg.stapel) x.mit.forEach((p, i) => {
     let q = da.get(p.pid); da.delete(p.pid);
@@ -8682,6 +8688,12 @@ function brettStapel(x, weg){
     Object.assign(q.style, { left:`${(weg.x(i) - b / 2).toFixed(1)}px`, bottom:`${weg.unten}px`, width:`${b}px`, height:`${h.toFixed(1)}px` });
   });
   da.forEach(q => q.remove());
+  for (const alt of $$('.brett-unter', el)) alt.remove();
+  if (weg.stapel) x.mit.forEach((p, i) => {
+    const q = document.createElement('div'); q.className = `brett-unter${weg.zwei ? ' zwei' : ''}`; q.dataset.pid = p.pid;
+    Object.assign(q.style, { left:`${(weg.x(i) - weg.cw / 2).toFixed(1)}px`, width:`${weg.cw.toFixed(1)}px`, height:`${(weg.unten - 5).toFixed(1)}px`, fontSize:`${weg.ns.toFixed(1)}px` });
+    q.innerHTML = `<span>${esc(p.name)}</span><b>${st.wert[p.pid]}</b>`; el.appendChild(q);
+  });
 }
 function brettFigur(p, gr, x, y, tiefe, kurz){
   const el = $('.brett-figuren', BRETT.el);
@@ -8700,7 +8712,7 @@ function brettFigur(p, gr, x, y, tiefe, kurz){
 function brettFiguren(x, weg, st){
   const el = $('.brett-figuren', BRETT.el), kurz = brettKuerzel(x.mit);
   for (const alt of $$('.brett-figur,.brett-spur', el)) if (!x.mit.some(p => p.pid === alt.dataset.pid) || (alt.classList.contains('brett-spur') && (!weg.bahn || weg.pokal))) alt.remove();
-  brettPokale(x, weg, st); brettStapel(x, weg);
+  brettPokale(x, weg, st); brettStapel(x, weg, st);
   if (weg.stapel){ x.mit.forEach((p, i) => brettFigur(p, weg.gr, weg.x(i), weg.y(BRETT.pos.get(p.pid) || 0) - weg.gr * .145, 10 + i, kurz.get(p.pid))); return; }
   if (weg.gift){
     const felder = new Map(); for (const p of x.mit){ const f = BRETT.pos.get(p.pid) || 0, k = `${p.art}|${f}`; if (!felder.has(k)) felder.set(k, []); felder.get(k).push(p); }
@@ -9888,7 +9900,7 @@ const HILFE = [
     <li><b>Gift Trap – Extras:</b> Mit den <b>Strategiekarten</b> verdoppelt „Mehr geben“ nur beim Geber und „Mehr bekommen“ nur beim Beschenkten, 🚫 steht für ein mit der GiftTRAP-Karte blockiertes Geschenk. Die <b>Hausregel</b> für 3 bis 4 Spieler mit zwei Geschenken je Mitspieler lässt sich beim Start anhaken.</li>
     <li><b>🏆 Lanzeloth:</b> Die Zahl der Pokale zum Sieg stellt sich nach der Anleitung ein (zu zweit 11, zu dritt 10, zu viert 9, zu fünft 7, zu sechst 6) und lässt sich beim Start ändern. Nach jedem Turnier bei jedem nur die <b>Punkte auf dem Tisch</b> eintragen und sein <b>Pferd</b> antippen – −1 und +1 rechnet die App ein. Keine Lust zu zählen? Auf 🛡 tippen und die Werte der fünf Rüstungsteile wählen. Der Sieger bekommt so viele Pokale, wie er vor dem Zweiten liegt. Bei <b>Gleichstand</b> gewinnt der bessere Helm einen Pokal, bei gleichem Helm bekommt jeder einen.</li>
     <li><b>Lanzeloth – blaues und rotes Pferd:</b> Wer das blaue Pferd hat, bekommt in jedem Fall einen Pokal extra, auch wenn er nicht gewinnt. Mit dem roten Pferd erst die Extrakarte ziehen und entscheiden, ob ein Teil getauscht wird – dann die Punkte eintragen.</li>
-    <li><b>📺 Spielbrett für Dixit, Cabo, Skyjo, Flip 7, Tap 4, Phase 10, Lanzeloth und Gift Trap:</b> Damit alle am Tisch sehen, wo sie stehen – auch wer die App nicht hat. Beim Start wählst du jedem eine Figurfarbe (später über „✏️ Spieler ändern“) und lässt <b>Live teilen</b> an. Auf dem Tablet oder PC dann oben bei „📡 … läuft bei …“ auf <b>Ansehen</b> und <b>📺 Spielbrett zeigen</b>. Nach jeder gespeicherten Runde laufen die Figuren weiter, meist innerhalb von 10 bis 20 Sekunden. Bei Cabo und Skyjo führt der Weg bis 100 – wer hinten bleibt, gewinnt; genau 100 bei Cabo springt zurück auf 50. Flip 7 ist ein Wettrennen bis 200, bei Phase 10 stehen die Figuren auf ihrer aktuellen Phase. Bei Tap 4 wächst bei jedem ein Kartenstapel bis zur roten Linie – der kleinste gewinnt. Bei Gift Trap wandern zwei Päckchen je Spieler um den Plan. Bei Lanzeloth füllt jeder sein Regal mit goldenen Pokalen. Wer gerade vorn liegt, trägt eine 👑, bei Gleichstand mehrere. Am Ende jubelt die Siegerfigur. Solange das Brett offen ist, hält die App den Bildschirm wach – auf iPhone und iPad ab iOS/iPadOS 18.4. Geht er trotzdem aus: am iPad unter Einstellungen → Anzeige & Helligkeit → Automatische Sperre auf „Nie“ stellen.</li>
+    <li><b>📺 Spielbrett für Dixit, Cabo, Skyjo, Flip 7, Tap 4, Phase 10, Lanzeloth und Gift Trap:</b> Damit alle am Tisch sehen, wo sie stehen – auch wer die App nicht hat. Beim Start wählst du jedem eine Figurfarbe (später über „✏️ Spieler ändern“) und lässt <b>Live teilen</b> an. Auf dem Tablet oder PC dann oben bei „📡 … läuft bei …“ auf <b>Ansehen</b> und <b>📺 Spielbrett zeigen</b>. Nach jeder gespeicherten Runde laufen die Figuren weiter, meist innerhalb von 10 bis 20 Sekunden. Bei Cabo und Skyjo führt der Weg bis 100 – wer hinten bleibt, gewinnt; genau 100 bei Cabo springt zurück auf 50. Flip 7 ist ein Wettrennen bis 200, bei Phase 10 stehen die Figuren auf ihrer aktuellen Phase. Bei Tap 4 wächst bei jedem ein Kartenstapel bis zur roten Linie, darunter stehen Name und Punkte – der kleinste gewinnt. Bei Gift Trap wandern zwei Päckchen je Spieler um den Plan. Bei Lanzeloth füllt jeder sein Regal mit goldenen Pokalen. Wer gerade vorn liegt, trägt eine 👑, bei Gleichstand mehrere. Am Ende jubelt die Siegerfigur. Solange das Brett offen ist, hält die App den Bildschirm wach – auf iPhone und iPad ab iOS/iPadOS 18.4. Geht er trotzdem aus: am iPad unter Einstellungen → Anzeige & Helligkeit → Automatische Sperre auf „Nie“ stellen.</li>
     <li>Bekannte Spiele bekommen beim Eintragen gleich die übliche Wertung, z. B. 6 nimmt! bis 66 (wenigste gewinnt), UNO bis 500, Skyjo bis 100, Tap 4 bis 150.</li>
     <li>Bei Punkten trägst du Runde für Runde ein, die App zählt zusammen und markiert, wer vorne liegt 👑. Bei „Bis zur Grenze“ erkennt sie das Spielende selbst. <b>Letzte Runde ändern</b> korrigiert Tippfehler.</li>
     <li>Der Punkteblock bleibt auf dem Gerät erhalten, auch wenn die App zwischendurch zu ist – oben steht dann <b>Punkteblock läuft … Weiter</b>.</li>
@@ -10068,6 +10080,9 @@ function NUR_ADMIN(t){ return { t, admin:true }; }
 function neuSichtbar(n){ return typeof n === 'string' || !n.admin || E.admin; }
 function neuText(n){ return typeof n === 'string' ? n : n.t; }
 const VERSIONEN = [
+  { v:'v2.37', datum:'31.12.2026', neu:[
+    'Tap-4-Spielbrett: Die Punkte stehen jetzt auch groß auf dem braunen Balken, gleich hinter dem Namen'
+  ]},
   { v:'v2.36', datum:'31.12.2026', neu:[
     'Neu: Tap-4-Block – die übrigen Karten antippen statt rechnen: Zahlen zählen ihren Wert, Tap In 20, Tap Out 30. Schluss ab 150, die wenigsten Punkte gewinnen',
     '📺 Dazu ein eigenes Spielbrett: Bei jedem wächst ein Kartenstapel bis zur roten Linie bei 150 – der kleinste Stapel trägt die Krone'
