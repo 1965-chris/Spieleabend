@@ -3469,18 +3469,33 @@
       "pmvlefhlltxh1": 8
      },
      "_cabo": "pmvlefhlltfpt"
+    },
+    {
+     "pmvl9layukjpl": 2,
+     "pmvl9l3p8z309": 0,
+     "pmvlefhlltfpt": 10,
+     "pmvlefhlltxh1": 16,
+     "_roh": {
+      "pmvl9layukjpl": 2,
+      "pmvl9l3p8z309": 1,
+      "pmvlefhlltfpt": 10,
+      "pmvlefhlltxh1": 16
+     },
+     "_cabo": "pmvl9l3p8z309",
+     "_halb": [
+      "pmvlefhlltxh1"
+     ]
     }
    ],
    "plaetze": [],
    "gewinner": [],
-   "ende": false,
+   "ende": true,
    "datum": "2026-12-31",
    "start": 1798743843768,
    "kreis": "kmvl9jqd69inu",
    "blatt": {},
-   "caboWahl": "pmvl9l3p8z309",
    "hid": "hmvl3fteujlp7",
-   "stand": 1798750297152
+   "stand": 1798750324302
   },
   "gmvlch98lgubm-1798382939002": {
    "sid": "smvma0zpe7ly8",
