@@ -392,6 +392,27 @@ a.knopf{text-decoration:none}
 .brett-text{flex:1;margin:0;font-size:clamp(17px,2.3vw,28px);line-height:1.2}
 .brett-logo:empty{display:none}.brett-logo svg{display:block;width:42px;height:46px;overflow:visible}
 .brett-rang li.brett-wappen{justify-content:center;border:0;padding:4px 0 14px}.brett-wappen svg{width:min(56%,170px);height:auto;overflow:visible;filter:drop-shadow(0 4px 8px rgba(5,8,30,.6))}
+.tisch{position:fixed;inset:0;z-index:65;background:radial-gradient(120% 90% at 50% 100%,#3b2f7a 0,#1f2358 55%,#161943 100%);color:#fff;display:flex;flex-direction:column;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);-webkit-user-select:none;user-select:none}
+.brett-knopf[hidden]{display:none}
+.tisch-inhalt{flex:1;min-height:0;overflow:auto;display:flex;flex-direction:column}
+.tisch-warten{margin:auto;padding:10px 24px 30px;text-align:center;max-width:760px}
+.tisch-uhr{margin:0;font-family:var(--rund);font-weight:800;font-size:clamp(64px,15vmin,150px);line-height:1;font-variant-numeric:tabular-nums}
+.tisch-figuren{display:flex;justify-content:center;gap:clamp(4px,1.6vmin,16px);margin:clamp(14px,4vmin,40px) 0 10px}
+.tisch-figuren span{animation:tisch-huepf 3.4s ease-in-out infinite}.tisch-figuren .figur{width:clamp(40px,9vmin,84px);height:auto;stroke:#fff;stroke-width:1;overflow:visible}
+@keyframes tisch-huepf{0%,16%,100%{transform:none}8%{transform:translateY(-22%)}}
+@media (prefers-reduced-motion:reduce){ .tisch-figuren span{animation:none} }
+.tisch-warten h2{margin:0 0 6px;font-family:var(--rund);font-size:clamp(26px,5vmin,46px)}
+.tisch-info{margin:0 auto;font-size:clamp(17px,2.5vmin,23px);line-height:1.4;color:#d6d7f6;max-width:32em;text-wrap:balance}
+.tisch-andere{display:flex;flex-direction:column;gap:10px;margin:22px auto 0;max-width:520px}
+.tisch-andere button{min-height:52px;padding:8px 16px;border:1.5px solid #5a60ad;border-radius:14px;background:#2c3170;color:#fff;font:inherit;font-size:17px}
+.tisch-heute{margin:clamp(20px,4vmin,38px) auto 0;max-width:520px;text-align:left}.tisch-heute h3{margin:0 0 4px;font-size:16px;color:#c9cbf0}
+.tisch-heute p{display:flex;justify-content:space-between;gap:16px;margin:0;padding:9px 0;border-top:1px solid #3f4590;font-size:clamp(17px,2.3vmin,21px)}.tisch-heute span{text-align:right}
+.tisch-tafel{flex:1;list-style:none;margin:0 auto;padding:6px clamp(16px,4vw,56px) 16px;width:100%;max-width:1100px;display:flex;flex-direction:column;justify-content:center;--z:clamp(22px,calc(62vh / var(--n) * .5),72px)}
+.tisch-tafel li{display:flex;align-items:center;gap:.5em;padding:.22em 0;border-bottom:1px solid #3f4590;font-size:min(var(--z),8.2vw);line-height:1.15}
+.tisch-tafel .figur{flex:none;width:1em;height:1em;stroke:#fff;stroke-width:1.1;overflow:visible}.tisch-tafel li>span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:650}
+.tisch-tafel small{font-size:.5em;font-weight:700;color:#8fe0c0}.tisch-tafel b{font-variant-numeric:tabular-nums;min-width:1.6em;text-align:right}.tisch-tafel .sieger{color:#ffdf7a}
+.tisch-blatt{margin:auto;width:min(94%,760px);background:var(--karte);color:var(--tinte);border-radius:18px;padding:18px;font-size:19px}
+.tisch-liste{margin:0 0 12px;padding-left:20px}.tisch-liste li{margin:0 0 6px}
 @media (min-aspect-ratio:1/1) and (min-height:600px){ .brett-logo{display:none} }
 @media (max-aspect-ratio:1/1),(max-height:599px){ .brett-rang li.brett-wappen{display:none} }
 .brett-wach{font-size:13px;color:#c9cbf0;white-space:nowrap}
@@ -1429,7 +1450,7 @@ details summary{cursor:pointer;color:var(--filz);font-weight:600;font-size:14.5p
    Daten:  daten/haushalt-<id>.json  (eine Datei pro Haushalt)
    Fotos:  bilder/<spiel>-<zeit>.jpg (eine Datei pro Foto)
    ===================================================================== */
-const VERSION = 'v2.38';
+const VERSION = 'v2.39';
 /* Erhöht sich, wenn neue Angaben dazukommen (2 = Mitspieler). Dann holt jedes Gerät einmal alle Dateien neu,
    damit nichts fehlt, was eine ältere App-Version beim Laden weggelassen hat. */
 const DATENSTAND = 2;
@@ -4385,6 +4406,7 @@ function renderRunde(){
         <p class="block-titel" style="margin-top:16px">Worauf habt ihr Lust?</p>${chipsHtml('kat', KATEGORIEN.map(k => ({ w:k, t:k })), R.kategorien)}
         <p class="block-hinweis">Nichts gewählt heißt: alles ist erlaubt.</p>`,
         { standard:wunschZahl() > 0, kleinId:'wunsch-zahl' })}
+    ${meinHaushaltGueltig() ? '<button class="knopf rahmen breit" type="button" data-tisch-auf style="margin:0 0 14px">📺 Tisch-Modus fürs Tablet</button>' : ''}
     <div id="runde-ergebnis"></div>`;
   renderRundeErgebnis();
 }
@@ -8798,13 +8820,14 @@ function brettZeigen(key){
   if (!key || !brettQuelle().x){ toast('Das Spiel ist inzwischen vorbei.', 'fehler'); return; }
   const el = document.createElement('div'); el.className = 'brett'; el.setAttribute('role', 'dialog'); el.setAttribute('aria-label', 'Spielbrett');
   el.innerHTML = `<div class="brett-kopf"><span class="brett-logo"></span><p class="brett-text"></p><span class="brett-wach"></span>
-      ${document.fullscreenEnabled ? '<button type="button" class="brett-knopf" data-brett="voll" aria-label="Ganzer Bildschirm">⛶</button>' : ''}<button type="button" class="brett-knopf" data-brett="zu" aria-label="Spielbrett schließen">${ic('x')}</button></div>
+      <button type="button" class="brett-knopf" data-brett="anderes" aria-label="Anderes laufendes Spiel zeigen" hidden>⇄</button>${document.fullscreenEnabled ? '<button type="button" class="brett-knopf" data-brett="voll" aria-label="Ganzer Bildschirm">⛶</button>' : ''}<button type="button" class="brett-knopf" data-brett="zu" aria-label="Spielbrett schließen">${ic('x')}</button></div>
     <div class="brett-feld"><div class="brett-weg"></div><div class="brett-figuren"></div></div><ol class="brett-rang"></ol>`;
-  document.body.appendChild(el); BRETT.el = el;
+  (TISCH.el || document.body).appendChild(el); BRETT.el = el;
   el.addEventListener('click', e => {
     const b = e.target.closest('[data-brett]'); if (!b){ wachHalten(); return; }
-    if (b.dataset.brett === 'zu') brettZu();
-    else if (document.fullscreenElement) document.exitFullscreen(); else el.requestFullscreen().catch(() => {});
+    if (b.dataset.brett === 'zu'){ if (TISCH.el) tischWeg(); else brettZu(); }
+    else if (b.dataset.brett === 'anderes') tischAnderes();
+    else if (document.fullscreenElement) document.exitFullscreen(); else (TISCH.el || el).requestFullscreen().catch(() => {});
   });
   WACH.soll = true; WACH.melden = () => { const w = $('.brett-wach', el); if (w) w.textContent = WACH.lock ? '🔆 Bildschirm bleibt an' : navigator.wakeLock ? '🌙 Zum Wachhalten antippen' : '🌙 Bildschirm kann ausgehen'; };
   WACH.melden(); wachHalten();
@@ -8813,15 +8836,135 @@ function brettZeigen(key){
 }
 function brettZu(){
   if (!BRETT.el) return;
-  clearInterval(BRETT.takt); clearTimeout(BRETT.lauf); BRETT.lauf = null; wachAus();
-  if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
+  clearInterval(BRETT.takt); clearTimeout(BRETT.lauf); BRETT.lauf = null;
+  if (TISCH.el){ WACH.melden = tischWach; tischWach(); }       // im Tisch-Modus bleibt der Bildschirm weiter an
+  else { wachAus(); if (document.fullscreenElement) document.exitFullscreen().catch(() => {}); }
   BRETT.el.remove(); BRETT.el = null;
 }
 let brettGroesse = null;
 addEventListener('resize', () => { if (!BRETT.el) return; clearTimeout(brettGroesse); brettGroesse = setTimeout(() => {
   const f = BRETT.el && $('.brett-feld', BRETT.el); if (f && !BRETT.masse.startsWith(`${Math.round(f.clientWidth)}x${Math.round(f.clientHeight)}x`)) brettZeichnen(true);   // nur wenn sich die Größe wirklich geändert hat
 }, 120); });
-addEventListener('keydown', e => { if (e.key === 'Escape' && BRETT.el && !document.fullscreenElement) brettZu(); });
+addEventListener('keydown', e => { if (e.key !== 'Escape' || document.fullscreenElement) return; if (TISCH.el) tischWeg(); else if (BRETT.el) brettZu(); });
+
+/* ---------- Tisch-Modus: das Tablet steht auf dem Tisch und wartet auf das nächste Spiel ----------
+   Es schaut regelmäßig nach, zeigt das Spielbrett (oder eine große Punktetafel) von selbst und wechselt, sobald ein neueres Spiel beginnt.
+   Von selbst kommen nur Spiele, bei denen der eigene Haushalt dabei ist. Andere laufende stehen auf dem Wartebild zum Antippen. */
+const TISCH = { el:null, takt:null, key:'', start:0, x:null, bild:'', weg:new Set(), ende:0, aktiv:0, poll:0 };
+const TISCH_FRISCH = 3 * 3600e3, TISCH_NACH = 3 * 60e3, TISCH_SCHLUSS = 4 * 3600e3;   // so alt darf ein Spiel höchstens sein · so lange bleibt der Endstand · nach so langer Ruhe ist Schluss
+function tischSpiele(){
+  const leute = new Set(((D.haushalte[E.meinHaushalt] || {}).spieler || []).map(p => p.id)), l = [];
+  const dazu = (x, stand, eigen) => { const key = blockKey(x); if (!key || (key !== TISCH.key && Date.now() - stand > TISCH_FRISCH)) return;
+    l.push({ key, x, eigen:eigen || x.hid === E.meinHaushalt || (x.mit || []).some(p => leute.has(p.pid)) }); };
+  for (const x of blockOffene()) dazu(x, x.start, true);
+  for (const x of liveFremde()) dazu(x, x.stand, false);
+  return l.sort((a, b) => b.x.start - a.x.start);
+}
+function tischSheet(){
+  const s = sheet(`<div class="sheet-kopf"><h2>📺 Tisch-Modus</h2><button class="knopf-rund" type="button" data-zu aria-label="Schließen">${ic('x')}</button></div>
+    <p style="margin-top:0">Für das Tablet auf dem Tisch: Es wartet auf euer nächstes Spiel und zeigt dann das Spielbrett von selbst.</p>
+    <ul class="tisch-liste"><li>Das Spiel startet ihr wie immer am Handy, mit <b>Live teilen</b>.</li><li>Das Tablet zeigt es nach etwa 10 bis 20 Sekunden.</li><li>Beim nächsten Spiel wechselt es allein.</li><li>Der Bildschirm bleibt an. Am besten kommt das Tablet ans Ladekabel.</li></ul>
+    <label class="foto-wahl" style="margin:4px 0 14px"><input type="checkbox" data-tisch-auto ${E.tischAuto ? 'checked' : ''}>Auf diesem Gerät immer gleich so starten, wenn die App geöffnet wird</label>
+    <button class="knopf breit" type="button" data-tisch-los>Tisch-Modus starten</button>
+    <p class="block-hinweis">Schläft das Tablet, kann die App es nicht aufwecken. Geht der Bildschirm trotzdem aus: in den iPad-Einstellungen unter Anzeige &amp; Helligkeit die automatische Sperre auf „Nie“ stellen.</p>`);
+  $('[data-tisch-auto]', s).addEventListener('change', e => { if (e.target.checked) E.tischAuto = true; else delete E.tischAuto; einstSpeichern(); });
+  $('[data-tisch-los]', s).addEventListener('click', () => { s.schliessen(); tischStart(); });
+}
+function tischStart(){
+  if (TISCH.el) return;
+  brettZu();
+  const el = document.createElement('div'); el.className = 'tisch'; el.setAttribute('role', 'dialog'); el.setAttribute('aria-label', 'Tisch-Modus');
+  el.innerHTML = `<div class="brett-kopf"><p class="brett-text"></p><span class="brett-wach"></span><button type="button" class="brett-knopf" data-tisch="anderes" aria-label="Anderes laufendes Spiel zeigen" hidden>⇄</button>
+      ${document.fullscreenEnabled ? '<button type="button" class="brett-knopf" data-tisch="voll" aria-label="Ganzer Bildschirm">⛶</button>' : ''}<button type="button" class="brett-knopf" data-tisch="zu" aria-label="Schließen">${ic('x')}</button></div><div class="tisch-inhalt"></div>`;
+  document.body.appendChild(el);
+  Object.assign(TISCH, { el, key:'', start:0, x:null, bild:'', weg:new Set(), ende:0, aktiv:Date.now(), poll:0 });
+  el.addEventListener('click', e => {
+    TISCH.aktiv = Date.now(); wachHalten();
+    const z = e.target.closest('[data-tisch-key]');
+    if (z){ const y = tischSpiele().find(q => q.key === z.dataset.tischKey); if (y){ TISCH.weg.delete(y.key); tischZeigen(y); } return; }
+    const b = e.target.closest('[data-tisch]'); if (!b) return;
+    if (b.dataset.tisch === 'zu') tischWeg();
+    else if (b.dataset.tisch === 'anderes') tischAnderes();
+    else if (document.fullscreenElement) document.exitFullscreen(); else el.requestFullscreen().catch(() => {});
+  });
+  WACH.soll = true; WACH.melden = tischWach; tischWach(); wachHalten();
+  tischPruefen(); tischTakt();
+  TISCH.takt = setInterval(tischTakt, 2500);
+}
+function tischWach(){ const w = TISCH.el && $('.brett-wach', TISCH.el); if (w) w.textContent = WACH.lock ? '🔆 Bildschirm bleibt an' : navigator.wakeLock ? '🌙 Zum Wachhalten antippen' : '🌙 Bildschirm kann ausgehen'; }
+function tischTakt(){
+  if (!TISCH.el || document.visibilityState !== 'visible') return;
+  if (Date.now() - TISCH.aktiv > TISCH_SCHLUSS){ tischAus(); toast('Tisch-Modus beendet – vier Stunden lang war nichts los.'); return; }
+  if ((!BRETT.el || BRETT.vorbei) && !S.laeuft && Date.now() - TISCH.poll >= 10000){ TISCH.poll = Date.now(); sync('Tisch-Modus'); }
+  tischPruefen();
+}
+document.addEventListener('visibilitychange', () => { if (TISCH.el && document.visibilityState === 'visible'){ TISCH.poll = 0; tischTakt(); } });
+/* Was gehört gerade auf den Tisch? */
+function tischPruefen(){
+  if (!TISCH.el) return;
+  const l = tischSpiele(), jetzt = l.find(y => y.key === TISCH.key);
+  const neu = l.find(y => y.eigen && y.key !== TISCH.key && !TISCH.weg.has(y.key) && (!TISCH.key || y.x.start > TISCH.start));
+  if (neu){ tischZeigen(neu); return; }
+  if (jetzt){
+    if ((jetzt.x.runden || []).length !== (TISCH.x.runden || []).length || !!jetzt.x.ende !== !!TISCH.x.ende) TISCH.aktiv = Date.now();
+    TISCH.x = JSON.parse(JSON.stringify(jetzt.x)); TISCH.ende = 0;
+  } else if (TISCH.key){                                                      // gespeichert: der Endstand bleibt noch etwas stehen – verworfen: gleich weiter warten
+    if (!TISCH.ende) TISCH.ende = Date.now();
+    if (!blockGespeichert(TISCH.key) || Date.now() - TISCH.ende > TISCH_NACH) Object.assign(TISCH, { key:'', start:0, x:null, ende:0 });
+  }
+  if (!TISCH.key && BRETT.el) brettZu();
+  if (BRETT.el) $('[data-brett="anderes"]', BRETT.el).hidden = !l.some(y => y.key !== TISCH.key);
+  else tischMalen(l);
+}
+function tischZeigen(y){                                                     // von hier an wechselt nur ein Spiel, das erst danach beginnt
+  Object.assign(TISCH, { key:y.key, start:Math.max(y.x.start, ...tischSpiele().map(q => q.x.start)), x:JSON.parse(JSON.stringify(y.x)), ende:0, aktiv:Date.now() });
+  if (brettGeht(y.x.w)) brettZeigen(y.key); else brettZu();
+  tischPruefen();
+}
+function tischAnderes(){ const l = tischSpiele(), i = l.findIndex(y => y.key === TISCH.key), y = l[(i + 1) % l.length]; if (y && y.key !== TISCH.key){ TISCH.weg.delete(y.key); tischZeigen(y); } }
+/* ✕: vom Spiel zurück aufs Wartebild, von dort hinaus */
+function tischWeg(){
+  if (!TISCH.key){ tischAus(); return; }
+  TISCH.weg.add(TISCH.key); for (const y of tischSpiele()) TISCH.weg.add(y.key);
+  Object.assign(TISCH, { key:'', start:0, x:null, ende:0 }); brettZu(); tischPruefen();
+}
+function tischAus(){
+  if (!TISCH.el) return;
+  clearInterval(TISCH.takt); const el = TISCH.el; TISCH.el = null; TISCH.key = '';
+  if (BRETT.el) brettZu(); else { wachAus(); if (document.fullscreenElement) document.exitFullscreen().catch(() => {}); }
+  el.remove();
+}
+function tischMalen(l){
+  const el = TISCH.el, kopf = $('.brett-text', el), inhalt = $('.tisch-inhalt', el);
+  $('[data-tisch="anderes"]', el).hidden = !TISCH.key || !l.some(y => y.key !== TISCH.key);
+  const [k, html] = TISCH.key ? tischTafel(TISCH.x, !!TISCH.ende) : ['', tischWarteHtml(l)], bild = k + '\n' + html;
+  if (bild === TISCH.bild) return;
+  TISCH.bild = bild; kopf.innerHTML = k; inhalt.innerHTML = html; for (const d of $$('details', inhalt)) d.open = true;
+}
+function tischWarteHtml(l){
+  const d = new Date(), farben = FIGUR_FARBEN.slice(0, 5).map(x => x[1]);
+  const heute = allePartien().filter(p => p.stand && Date.now() - p.stand < 10 * 3600e3 && p.gewinner.length).sort((a, b) => b.stand - a.stand).slice(0, 4);
+  return `<div class="tisch-warten"><p class="tisch-uhr">${d.toLocaleTimeString('de-DE', { hour:'2-digit', minute:'2-digit' })}</p>
+    <div class="tisch-figuren" aria-hidden="true">${farben.map((f, i) => `<span style="animation-delay:${(i * .35).toFixed(2)}s">${figur(f, 64)}</span>`).join('')}</div>
+    <h2>Was spielen wir?</h2><p class="tisch-info">Startet am Handy ein Spiel mit <b>Live teilen</b>. Es erscheint hier von selbst.</p>
+    ${l.length ? `<div class="tisch-andere">${l.slice(0, 4).map(y => `<button type="button" data-tisch-key="${esc(y.key)}">📡 <b>${esc(y.x.name)}</b> läuft ${y.x.hname ? `bei ${esc(y.x.hname)}` : 'auf diesem Gerät'} – zeigen</button>`).join('')}</div>` : ''}
+    ${heute.length ? `<div class="tisch-heute"><h3>Zuletzt gespielt</h3>${heute.map(p => `<p><b>${esc(p.name)}</b><span>🏆 ${esc(p.gewinner.map(spielerName).join(', '))}</span></p>`).join('')}</div>` : ''}</div>`;
+}
+/* Spiele ohne eigenes Brett: große Punktetafel, alles andere als Blatt zum Mitlesen */
+function tischTafel(x, vorbei){
+  const merk = B;
+  try{
+    B = JSON.parse(JSON.stringify(x)); const n = B.runden.length, name = `<b>${esc(B.name)}</b>`;
+    if (!['hoch', 'tief', 'grenze'].includes(B.w.art)) return [`${name}${vorbei ? ' · Das Spiel ist vorbei' : ''}`, `<div class="tisch-blatt zuschau">${blockInhaltHtml()}</div>`];
+    const sum = blockSummen(), tief = wenigGewinnt(B.w), letzte = B.runden[n - 1], rang = B.mit.map(p => p.pid).sort((a, b) => tief ? sum[a] - sum[b] : sum[b] - sum[a]);
+    const ende = (vorbei || B.ende) && n > 0, sieger = ende ? blockErgebnis().gewinner : [], best = sum[rang[0]], vorn = ende ? sieger : n && rang.some(pid => sum[pid] !== best) ? rang.filter(pid => sum[pid] === best) : [];
+    const farben = figurFarben(B.mit, new Map(B.mit.map(p => [p.pid, p.farbe]))), wer = pid => B.mit.find(p => p.pid === pid), z = v => String(v).replace('-', '−');
+    const kopf = ende ? `<b>🏆 ${esc(sieger.map(pid => wer(pid).name).join(' und '))}</b> ${sieger.length > 1 ? 'gewinnen' : 'gewinnt'} ${esc(B.name)}` : `${name} · Runde ${n + 1}${B.w.art === 'grenze' ? ` · bis ${B.w.grenze}` : ''}`;
+    return [kopf, `<ol class="tisch-tafel" style="--n:${Math.max(4, rang.length)}">${rang.map(pid => `<li class="${ende && sieger.includes(pid) ? 'sieger' : ''}">${figur(farben.get(pid) || '#8A93A0', 40).replace('</svg>', `${vorn.includes(pid) ? KRONE : ''}</svg>`)}<span>${esc(wer(pid).name)}</span><small>${letzte && pid in letzte ? (letzte[pid] < 0 ? z(letzte[pid]) : '+' + letzte[pid]) : ''}</small><b>${z(sum[pid])}</b></li>`).join('')}</ol>`];
+  }catch(e){ return [`<b>${esc(x.name)}</b>`, '<div class="tisch-warten"><p class="tisch-info">Der Spielstand lässt sich gerade nicht anzeigen.</p></div>']; }
+  finally { B = merk; }
+}
+document.addEventListener('click', e => { if (e.target.closest('[data-tisch-auf]')) tischSheet(); });
 
 /* Lanzeloth: Der stärkste Ritter bekommt so viele Pokale, wie er Punkte vor dem Zweiten liegt – wer zuerst die gewählte Zahl hat, gewinnt */
 const POKAL_MAX = 20, POKAL_ZIEL = { 2:11, 3:10, 4:9, 5:7, 6:6 };
@@ -9808,6 +9951,8 @@ function renderEinstellungen(){
     ${adminBereichSichtbar() ? klapp('e-admin', 'Spielkreise & Admin', `<div id="verwaltung">${verwaltungHtml()}</div>`,
       { klein: E.admin ? 'du bist Admin' : (kreiseAktiv() ? `${D.verwaltung.kreise.length} Spielkreis${D.verwaltung.kreise.length === 1 ? '' : 'e'}` : '') }) : ''}
 
+    ${mein ? klapp('e-tisch', 'Tisch-Modus', `<p class="text-leise" style="margin:0 0 12px">Das Tablet wartet auf dem Tisch und zeigt das Spielbrett von selbst, sobald ihr ein Spiel startet.</p><button class="knopf breit" type="button" data-tisch-auf>📺 Tisch-Modus</button>`, { klein:E.tischAuto ? 'startet von selbst' : '' }) : ''}
+
     ${klapp('e-daten', 'Daten', `
       <div style="display:flex;flex-direction:column;gap:10px">
         <button class="knopf zweit" type="button" id="e-export">Sicherung herunterladen</button>
@@ -9905,6 +10050,7 @@ const HILFE = [
     <li><b>🏆 Lanzeloth:</b> Die Zahl der Pokale zum Sieg stellt sich nach der Anleitung ein (zu zweit 11, zu dritt 10, zu viert 9, zu fünft 7, zu sechst 6) und lässt sich beim Start ändern. Nach jedem Turnier bei jedem nur die <b>Punkte auf dem Tisch</b> eintragen und sein <b>Pferd</b> antippen – −1 und +1 rechnet die App ein. Keine Lust zu zählen? Auf 🛡 tippen und die Werte der fünf Rüstungsteile wählen. Der Sieger bekommt so viele Pokale, wie er vor dem Zweiten liegt. Bei <b>Gleichstand</b> gewinnt der bessere Helm einen Pokal, bei gleichem Helm bekommt jeder einen.</li>
     <li><b>Lanzeloth – blaues und rotes Pferd:</b> Wer das blaue Pferd hat, bekommt in jedem Fall einen Pokal extra, auch wenn er nicht gewinnt. Mit dem roten Pferd erst die Extrakarte ziehen und entscheiden, ob ein Teil getauscht wird – dann die Punkte eintragen.</li>
     <li><b>📺 Spielbrett für Dixit, Cabo, Skyjo, Flip 7, Tap 4, Phase 10, Lanzeloth und Gift Trap:</b> Damit alle am Tisch sehen, wo sie stehen – auch wer die App nicht hat. Beim Start wählst du jedem eine Figurfarbe (später über „✏️ Spieler ändern“) und lässt <b>Live teilen</b> an. Auf dem Tablet oder PC dann oben bei „📡 … läuft bei …“ auf <b>Ansehen</b> und <b>📺 Spielbrett zeigen</b>. Nach jeder gespeicherten Runde laufen die Figuren weiter, meist innerhalb von 10 bis 20 Sekunden. Bei Cabo und Skyjo führt der Weg bis 100 – wer hinten bleibt, gewinnt; genau 100 bei Cabo springt zurück auf 50. Flip 7 ist ein Wettrennen bis 200, bei Phase 10 stehen die Figuren auf ihrer aktuellen Phase. Bei Tap 4 wächst bei jedem ein Kartenstapel bis zur roten Linie, darunter stehen Name, Punkte und die letzte Runde – der kleinste gewinnt. Bei Gift Trap wandern zwei Päckchen je Spieler um den Plan. Bei Lanzeloth füllt jeder sein Regal mit goldenen Pokalen. Wer gerade vorn liegt, trägt eine 👑, bei Gleichstand mehrere. Am Ende jubelt die Siegerfigur. Solange das Brett offen ist, hält die App den Bildschirm wach – auf iPhone und iPad ab iOS/iPadOS 18.4. Geht er trotzdem aus: am iPad unter Einstellungen → Anzeige & Helligkeit → Automatische Sperre auf „Nie“ stellen.</li>
+    <li><b>📺 Tisch-Modus fürs Tablet:</b> Unter <b>Spielrunde</b> oder <b>Einstellungen</b> auf <b>Tisch-Modus</b> tippen, starten und das Tablet hinstellen. Es wartet mit Uhr und den letzten Ergebnissen und bleibt dabei wach. Startet jemand am Handy ein Spiel mit <b>Live teilen</b>, bei dem euer Haushalt dabei ist, erscheint es nach etwa 10 bis 20 Sekunden von selbst: mit Spielbrett oder als große Punktetafel. Beim nächsten Spiel wechselt das Tablet allein. Nach dem Speichern bleibt der Endstand noch drei Minuten stehen. Laufen mehrere Spiele, schaltet <b>⇄</b> um. Mit <b>✕</b> geht es zurück zum Wartebild, noch einmal <b>✕</b> beendet den Tisch-Modus. Spiele mit einem eigenen Blatt je Mitspieler, etwa Ganz schön clever, zeigt er nicht. Mit dem Häkchen „immer gleich so starten“ geht der Tisch-Modus beim Öffnen der App von selbst an. Aus dem Standby aufwecken kann die App das Tablet nicht. Nach vier Stunden ohne Spiel hört er auf.</li>
     <li>Bekannte Spiele bekommen beim Eintragen gleich die übliche Wertung, z. B. 6 nimmt! bis 66 (wenigste gewinnt), UNO bis 500, Skyjo bis 100, Tap 4 bis 150.</li>
     <li>Bei Punkten trägst du Runde für Runde ein, die App zählt zusammen und markiert, wer vorne liegt 👑. Bei „Bis zur Grenze“ erkennt sie das Spielende selbst. <b>Letzte Runde ändern</b> korrigiert Tippfehler.</li>
     <li>Der Punkteblock bleibt auf dem Gerät erhalten, auch wenn die App zwischendurch zu ist – oben steht dann <b>Punkteblock läuft … Weiter</b>.</li>
@@ -10084,6 +10230,10 @@ function NUR_ADMIN(t){ return { t, admin:true }; }
 function neuSichtbar(n){ return typeof n === 'string' || !n.admin || E.admin; }
 function neuText(n){ return typeof n === 'string' ? n : n.t; }
 const VERSIONEN = [
+  { v:'v2.39', datum:'01.01.2027', neu:[
+    'Neu: 📺 Tisch-Modus fürs Tablet (unter „Spielrunde“ oder „Einstellungen“): einmal starten, hinstellen, fertig. Es wartet auf euer nächstes Spiel, bleibt dabei wach und zeigt das Spielbrett von selbst',
+    'Startet ihr danach ein anderes Spiel, wechselt das Tablet allein dorthin. Spiele ohne eigenes Brett zeigt es als große Punktetafel'
+  ]},
   { v:'v2.38', datum:'31.12.2026', neu:[
     'Tap-4-Spielbrett: Auch die Punkte der letzten Runde stehen jetzt auf dem braunen Balken. Die blaue Liste fällt weg, dafür ist mehr Platz für die Kartenstapel'
   ]},
@@ -12632,6 +12782,7 @@ function renderSeite(name){
 }
 function renderAlles(){
   blockAbgabePruefen(); if (BRETT.el) try{ brettZeichnen(); }catch(e){}
+  if (TISCH.el) try{ tischPruefen(); }catch(e){}
   funktionenAnpassen();
   renderSpiele();
   termineZahlZeigen(); anfragenZahlZeigen(); nachrichtenZahlZeigen(); blockHinweisZeigen(); liveHinweisZeigen(); kreisLeisteZeigen(); gscNeuZeichnen(); zuschauHinweisZeigen(); if (ZUSCHAU.s) zuschauRender();
@@ -12762,6 +12913,7 @@ function start(){
   if (!E.token && !Object.keys(D.haushalte).length && !eingeladen) setTimeout(/termin=/.test(location.hash) ? terminLinkOhneApp : willkommen, 350);
   const startZiel = zielAusAdresse();
   if (startZiel) setTimeout(() => zielOeffnen(startZiel), 50);
+  else if (E.tischAuto && !eingeladen && meinHaushaltGueltig()) tischStart();
   Promise.resolve(sync(eingeladen ? 'Einladung' : 'Start')).finally(() => {
     try{ chatKnopfZeigen(); badgeZeigen(); }catch(e){}
     if (startZiel) zielOeffnen(startZiel);
