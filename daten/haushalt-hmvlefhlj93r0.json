@@ -1,6 +1,6 @@
 {
  "format": 1,
- "app": "v2.35",
+ "app": "v2.36",
  "id": "hmvlefhlj93r0",
  "name": "Familie Mättig Hilden",
  "farbe": "#2E9E5B",
@@ -189,13 +189,20 @@
    "bildQuelle": "",
    "link": "",
    "anleitung": "https://drive.google.com/file/d/1KNoRo5lGzZfseCsEFXR_Pmh21OIYnFRR/view?usp=drivesdk",
+   "wertung": {
+    "art": "grenze",
+    "grenze": 150,
+    "sieger": "tief",
+    "halb": false,
+    "tap4": true
+   },
    "bildPos": {
     "x": 44.4,
     "y": 16.5,
     "z": 1.3
    },
    "erstellt": 1798710208957,
-   "geaendert": 1798739787696
+   "geaendert": 1798740632637
   }
  ],
  "spieler": [
