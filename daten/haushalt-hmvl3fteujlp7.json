@@ -3303,12 +3303,22 @@
    "kreis": "kmvl9jqd69inu",
    "blatt": {},
    "pk": {
-    "st": {},
+    "st": {
+     "pmvl9layukjpl": 17
+    },
     "extra": 0,
     "hand": false,
     "wer": "",
     "n": 1,
-    "teile": {},
+    "teile": {
+     "pmvl9layukjpl": {
+      "helm": 5,
+      "brust": 4,
+      "lanze": 4,
+      "schild": 4,
+      "stiefel": 0
+     }
+    },
     "helm": [],
     "pferd": {
      "pmvl9l3p8z309": "rot",
@@ -3316,7 +3326,7 @@
     }
    },
    "hid": "hmvl3fteujlp7",
-   "stand": 1798705617208
+   "stand": 1798705627208
   },
   "gmvlch98lgubm-1798382939002": {
    "sid": "smvma0zpe7ly8",
