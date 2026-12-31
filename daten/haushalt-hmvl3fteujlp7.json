@@ -331,13 +331,13 @@
    "bemerkung": "",
    "bildQuelle": "",
    "link": "https://www.wikidata.org/wiki/Q5560008",
-   "anleitung": "https://share.google/CYwjb22wFBYMHlo3u",
+   "anleitung": "https://drive.google.com/file/d/1e2AN0PyBtlsbtfK7shyfKVCugPa9eOHN/view?usp=drivesdk",
    "wertung": {
     "art": "gift",
     "grenze": 21
    },
    "erstellt": 1792863573593,
-   "geaendert": 1798707708681
+   "geaendert": 1798708835560
   },
   {
    "id": "smvlgcozx1fpn",
@@ -3012,7 +3012,7 @@
    "app": true,
    "version": "v2.35",
    "erst": 1792864131177,
-   "zuletzt": 1798707788846,
+   "zuletzt": 1798708837717,
    "name": "iPhone 16pro Max / Christian",
    "nameStand": 1792941230430,
    "push": {
