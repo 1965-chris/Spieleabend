@@ -184,7 +184,7 @@
    "kategorien": [
     "Kartenspiel"
    ],
-   "beschreibung": "ТАР4\nSCHNELL GELERNT MIT SUCHTPOTENZIAL\nWERDE ALLE KARTEN LOS!\nSPIELE GLEICH ODER NIEDRIGER.\nZWEI SPEZIALKARTEN\nFÜR DEN ENTSCHEIDENDEN VORTEIL!",
+   "beschreibung": "\"Tap 4 das rasante, spannende und durchaus taktische Kartenspiel für alle ab 10 Jahren. Karten von der Hand loszuwerden klingt einfach? Ist es auch! Aber was, wenn Karten verdeckt gespielt werden müssen? Dann heißt es Daumen drücken, die Zähne zusammenbeißen und auf das Glück vertrauen. Wenn die Karte höher ist, muss der ganze Stapel auf die Hand! So wird man die Karten sicher nicht los …Schnelle Spielrunden und witzige Momente machen Tap 4 zu einem tollen Erlebnis, das in Erinnerung bleibt.\"",
    "bemerkung": "",
    "bildQuelle": "",
    "link": "",
@@ -195,7 +195,7 @@
     "z": 1.3
    },
    "erstellt": 1798710208957,
-   "geaendert": 1798710208957
+   "geaendert": 1798710355107
   }
  ],
  "spieler": [
@@ -239,7 +239,7 @@
    "app": true,
    "version": "v2.35",
    "erst": 1792865586242,
-   "zuletzt": 1798710211275,
+   "zuletzt": 1798710357485,
    "name": "Rolf",
    "nameStand": 1792866969029,
    "push": {
@@ -291,6 +291,12 @@
      "h": "hmvlefhlj93r0",
      "n": "Dixit",
      "z": 1798405810551
+    },
+    {
+     "s": "smybdm7r12cjn",
+     "h": "hmvlefhlj93r0",
+     "n": "TAP4",
+     "z": 1798710230391
     }
    ],
    "update": {
