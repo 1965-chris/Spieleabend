@@ -4282,6 +4282,20 @@
       "pmvlefhlltxh1": 1,
       "pmvlefhlltfpt": 1
      }
+    },
+    {
+     "a": {
+      "pmvl9layukjpl": 1,
+      "pmvl9l3p8z309": 2,
+      "pmvlefhlltxh1": 2,
+      "pmvlefhlltfpt": 1
+     },
+     "s": {
+      "pmvl9layukjpl": 0,
+      "pmvl9l3p8z309": 2,
+      "pmvlefhlltxh1": 2,
+      "pmvlefhlltfpt": 1
+     }
     }
    ],
    "plaetze": [],
@@ -4292,21 +4306,13 @@
    "kreis": "kmvl9jqd69inu",
    "blatt": {},
    "wz": {
-    "phase": "stiche",
-    "a": {
-     "pmvlefhlltxh1": 2,
-     "pmvlefhlltfpt": 1,
-     "pmvl9layukjpl": 1,
-     "pmvl9l3p8z309": 2
-    },
-    "s": {
-     "pmvl9layukjpl": 0,
-     "pmvl9l3p8z309": 2
-    }
+    "phase": "ansage",
+    "a": {},
+    "s": {}
    },
    "wzGeb": -1,
    "hid": "hmvl3fteujlp7",
-   "stand": 1798768474508
+   "stand": 1798768479133
   },
   "gmvlch98lgubm-1798382939002": {
    "sid": "smvma0zpe7ly8",
