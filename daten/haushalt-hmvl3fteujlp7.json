@@ -4253,9 +4253,9 @@
    "id": "gmvmqo3ysy448",
    "art": "iPhone",
    "app": true,
-   "version": "v2.31",
+   "version": "v2.40",
    "erst": 1792866917428,
-   "zuletzt": 1798627491195,
+   "zuletzt": 1798828912346,
    "name": "Birgit",
    "nameStand": 1792866954685,
    "push": {
@@ -4274,8 +4274,8 @@
     }
    ],
    "update": {
-    "v": "v2.24",
-    "z": 1798627491195
+    "v": "v2.31",
+    "z": 1798828912346
    },
    "personen": [
     "pmvl9layukjpl"
