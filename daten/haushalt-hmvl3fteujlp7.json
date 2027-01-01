@@ -3927,6 +3927,290 @@
     "kreis": "kmvl9jqd69inu",
     "blatt": {}
    }
+  },
+  {
+   "id": "gmycf86iwxp8c",
+   "datum": "2027-01-01",
+   "name": "Wizard",
+   "sid": "smvmoa7yq1df3",
+   "shid": "hmvl3fteujlp7",
+   "gewinner": [
+    "pmvlefhlltfpt"
+   ],
+   "tid": "",
+   "stand": 1798773379595,
+   "mit": [
+    "pmvl9layukjpl",
+    "pmvl9l3p8z309",
+    "pmvlefhlltxh1",
+    "pmvlefhlltfpt"
+   ],
+   "punkte": {
+    "pmvl9layukjpl": 0,
+    "pmvl9l3p8z309": 260,
+    "pmvlefhlltxh1": 260,
+    "pmvlefhlltfpt": 340
+   },
+   "runden": 15,
+   "wertung": {
+    "art": "wizard"
+   },
+   "kreis": "kmvl9jqd69inu",
+   "block": {
+    "sid": "smvmoa7yq1df3",
+    "shid": "hmvl3fteujlp7",
+    "name": "Wizard",
+    "w": {
+     "art": "wizard"
+    },
+    "mit": [
+     {
+      "pid": "pmvl9layukjpl",
+      "name": "Birgit",
+      "farbe": "#2F6FDE"
+     },
+     {
+      "pid": "pmvl9l3p8z309",
+      "name": "Christian",
+      "farbe": "#2F6FDE"
+     },
+     {
+      "pid": "pmvlefhlltxh1",
+      "name": "Rolf",
+      "farbe": "#2E9E5B"
+     },
+     {
+      "pid": "pmvlefhlltfpt",
+      "name": "Petra",
+      "farbe": "#2E9E5B"
+     }
+    ],
+    "runden": [
+     {
+      "a": {
+       "pmvl9layukjpl": 0,
+       "pmvl9l3p8z309": 0,
+       "pmvlefhlltfpt": 0,
+       "pmvlefhlltxh1": 1
+      },
+      "s": {
+       "pmvl9layukjpl": 0,
+       "pmvl9l3p8z309": 0,
+       "pmvlefhlltfpt": 0,
+       "pmvlefhlltxh1": 1
+      }
+     },
+     {
+      "a": {
+       "pmvl9layukjpl": 1,
+       "pmvl9l3p8z309": 0,
+       "pmvlefhlltfpt": 1,
+       "pmvlefhlltxh1": 1
+      },
+      "s": {
+       "pmvl9layukjpl": 2,
+       "pmvl9l3p8z309": 0,
+       "pmvlefhlltfpt": 0,
+       "pmvlefhlltxh1": 0
+      }
+     },
+     {
+      "a": {
+       "pmvl9layukjpl": 1,
+       "pmvl9l3p8z309": 0,
+       "pmvlefhlltfpt": 1,
+       "pmvlefhlltxh1": 1
+      },
+      "s": {
+       "pmvl9layukjpl": 1,
+       "pmvl9l3p8z309": 0,
+       "pmvlefhlltfpt": 1,
+       "pmvlefhlltxh1": 1
+      }
+     },
+     {
+      "a": {
+       "pmvl9layukjpl": 1,
+       "pmvl9l3p8z309": 1,
+       "pmvlefhlltxh1": 1,
+       "pmvlefhlltfpt": 1
+      },
+      "s": {
+       "pmvl9layukjpl": 0,
+       "pmvl9l3p8z309": 2,
+       "pmvlefhlltxh1": 1,
+       "pmvlefhlltfpt": 1
+      }
+     },
+     {
+      "a": {
+       "pmvl9layukjpl": 1,
+       "pmvl9l3p8z309": 2,
+       "pmvlefhlltxh1": 2,
+       "pmvlefhlltfpt": 1
+      },
+      "s": {
+       "pmvl9layukjpl": 0,
+       "pmvl9l3p8z309": 2,
+       "pmvlefhlltxh1": 2,
+       "pmvlefhlltfpt": 1
+      }
+     },
+     {
+      "a": {
+       "pmvl9layukjpl": 0,
+       "pmvl9l3p8z309": 3,
+       "pmvlefhlltxh1": 2,
+       "pmvlefhlltfpt": 1
+      },
+      "s": {
+       "pmvl9layukjpl": 0,
+       "pmvl9l3p8z309": 3,
+       "pmvlefhlltxh1": 3,
+       "pmvlefhlltfpt": 0
+      }
+     },
+     {
+      "a": {
+       "pmvl9layukjpl": 1,
+       "pmvl9l3p8z309": 0,
+       "pmvlefhlltxh1": 4,
+       "pmvlefhlltfpt": 1
+      },
+      "s": {
+       "pmvl9layukjpl": 0,
+       "pmvl9l3p8z309": 0,
+       "pmvlefhlltxh1": 6,
+       "pmvlefhlltfpt": 1
+      }
+     },
+     {
+      "a": {
+       "pmvl9layukjpl": 1,
+       "pmvl9l3p8z309": 4,
+       "pmvlefhlltxh1": 4,
+       "pmvlefhlltfpt": 1
+      },
+      "s": {
+       "pmvl9layukjpl": 1,
+       "pmvl9l3p8z309": 3,
+       "pmvlefhlltxh1": 3,
+       "pmvlefhlltfpt": 1
+      }
+     },
+     {
+      "a": {
+       "pmvl9layukjpl": 1,
+       "pmvl9l3p8z309": 7,
+       "pmvlefhlltxh1": 1,
+       "pmvlefhlltfpt": 1
+      },
+      "s": {
+       "pmvl9layukjpl": 1,
+       "pmvl9l3p8z309": 6,
+       "pmvlefhlltxh1": 1,
+       "pmvlefhlltfpt": 1
+      }
+     },
+     {
+      "a": {
+       "pmvl9layukjpl": 0,
+       "pmvl9l3p8z309": 1,
+       "pmvlefhlltxh1": 2,
+       "pmvlefhlltfpt": 1
+      },
+      "s": {
+       "pmvl9layukjpl": 3,
+       "pmvl9l3p8z309": 4,
+       "pmvlefhlltxh1": 2,
+       "pmvlefhlltfpt": 1
+      }
+     },
+     {
+      "a": {
+       "pmvl9layukjpl": 2,
+       "pmvl9l3p8z309": 5,
+       "pmvlefhlltxh1": 1,
+       "pmvlefhlltfpt": 1
+      },
+      "s": {
+       "pmvl9layukjpl": 3,
+       "pmvl9l3p8z309": 6,
+       "pmvlefhlltxh1": 1,
+       "pmvlefhlltfpt": 1
+      }
+     },
+     {
+      "a": {
+       "pmvl9layukjpl": 1,
+       "pmvl9l3p8z309": 3,
+       "pmvlefhlltxh1": 2,
+       "pmvlefhlltfpt": 1
+      },
+      "s": {
+       "pmvl9layukjpl": 3,
+       "pmvl9l3p8z309": 5,
+       "pmvlefhlltxh1": 3,
+       "pmvlefhlltfpt": 1
+      }
+     },
+     {
+      "a": {
+       "pmvl9layukjpl": 2,
+       "pmvl9l3p8z309": 8,
+       "pmvlefhlltxh1": 1,
+       "pmvlefhlltfpt": 2
+      },
+      "s": {
+       "pmvl9layukjpl": 2,
+       "pmvl9l3p8z309": 8,
+       "pmvlefhlltxh1": 1,
+       "pmvlefhlltfpt": 2
+      }
+     },
+     {
+      "a": {
+       "pmvl9layukjpl": 2,
+       "pmvl9l3p8z309": 4,
+       "pmvlefhlltxh1": 1,
+       "pmvlefhlltfpt": 2
+      },
+      "s": {
+       "pmvl9layukjpl": 4,
+       "pmvl9l3p8z309": 4,
+       "pmvlefhlltxh1": 3,
+       "pmvlefhlltfpt": 3
+      }
+     },
+     {
+      "a": {
+       "pmvl9layukjpl": 2,
+       "pmvl9l3p8z309": 0,
+       "pmvlefhlltxh1": 6,
+       "pmvlefhlltfpt": 2
+      },
+      "s": {
+       "pmvl9layukjpl": 7,
+       "pmvl9l3p8z309": 0,
+       "pmvlefhlltxh1": 6,
+       "pmvlefhlltfpt": 2
+      }
+     }
+    ],
+    "plaetze": [],
+    "gewinner": [],
+    "ende": true,
+    "datum": "2027-01-01",
+    "start": 1798767279785,
+    "kreis": "kmvl9jqd69inu",
+    "blatt": {},
+    "wz": {
+     "phase": "ansage",
+     "a": {},
+     "s": {}
+    },
+    "wzGeb": -1
+   }
   }
  ],
  "geraete": [
@@ -4198,261 +4482,8 @@
  ],
  "live": {
   "gmvlch98lgubm": {
-   "sid": "smvmoa7yq1df3",
-   "shid": "hmvl3fteujlp7",
-   "name": "Wizard",
-   "w": {
-    "art": "wizard"
-   },
-   "mit": [
-    {
-     "pid": "pmvl9layukjpl",
-     "name": "Birgit",
-     "farbe": "#2F6FDE"
-    },
-    {
-     "pid": "pmvl9l3p8z309",
-     "name": "Christian",
-     "farbe": "#2F6FDE"
-    },
-    {
-     "pid": "pmvlefhlltxh1",
-     "name": "Rolf",
-     "farbe": "#2E9E5B"
-    },
-    {
-     "pid": "pmvlefhlltfpt",
-     "name": "Petra",
-     "farbe": "#2E9E5B"
-    }
-   ],
-   "runden": [
-    {
-     "a": {
-      "pmvl9layukjpl": 0,
-      "pmvl9l3p8z309": 0,
-      "pmvlefhlltfpt": 0,
-      "pmvlefhlltxh1": 1
-     },
-     "s": {
-      "pmvl9layukjpl": 0,
-      "pmvl9l3p8z309": 0,
-      "pmvlefhlltfpt": 0,
-      "pmvlefhlltxh1": 1
-     }
-    },
-    {
-     "a": {
-      "pmvl9layukjpl": 1,
-      "pmvl9l3p8z309": 0,
-      "pmvlefhlltfpt": 1,
-      "pmvlefhlltxh1": 1
-     },
-     "s": {
-      "pmvl9layukjpl": 2,
-      "pmvl9l3p8z309": 0,
-      "pmvlefhlltfpt": 0,
-      "pmvlefhlltxh1": 0
-     }
-    },
-    {
-     "a": {
-      "pmvl9layukjpl": 1,
-      "pmvl9l3p8z309": 0,
-      "pmvlefhlltfpt": 1,
-      "pmvlefhlltxh1": 1
-     },
-     "s": {
-      "pmvl9layukjpl": 1,
-      "pmvl9l3p8z309": 0,
-      "pmvlefhlltfpt": 1,
-      "pmvlefhlltxh1": 1
-     }
-    },
-    {
-     "a": {
-      "pmvl9layukjpl": 1,
-      "pmvl9l3p8z309": 1,
-      "pmvlefhlltxh1": 1,
-      "pmvlefhlltfpt": 1
-     },
-     "s": {
-      "pmvl9layukjpl": 0,
-      "pmvl9l3p8z309": 2,
-      "pmvlefhlltxh1": 1,
-      "pmvlefhlltfpt": 1
-     }
-    },
-    {
-     "a": {
-      "pmvl9layukjpl": 1,
-      "pmvl9l3p8z309": 2,
-      "pmvlefhlltxh1": 2,
-      "pmvlefhlltfpt": 1
-     },
-     "s": {
-      "pmvl9layukjpl": 0,
-      "pmvl9l3p8z309": 2,
-      "pmvlefhlltxh1": 2,
-      "pmvlefhlltfpt": 1
-     }
-    },
-    {
-     "a": {
-      "pmvl9layukjpl": 0,
-      "pmvl9l3p8z309": 3,
-      "pmvlefhlltxh1": 2,
-      "pmvlefhlltfpt": 1
-     },
-     "s": {
-      "pmvl9layukjpl": 0,
-      "pmvl9l3p8z309": 3,
-      "pmvlefhlltxh1": 3,
-      "pmvlefhlltfpt": 0
-     }
-    },
-    {
-     "a": {
-      "pmvl9layukjpl": 1,
-      "pmvl9l3p8z309": 0,
-      "pmvlefhlltxh1": 4,
-      "pmvlefhlltfpt": 1
-     },
-     "s": {
-      "pmvl9layukjpl": 0,
-      "pmvl9l3p8z309": 0,
-      "pmvlefhlltxh1": 6,
-      "pmvlefhlltfpt": 1
-     }
-    },
-    {
-     "a": {
-      "pmvl9layukjpl": 1,
-      "pmvl9l3p8z309": 4,
-      "pmvlefhlltxh1": 4,
-      "pmvlefhlltfpt": 1
-     },
-     "s": {
-      "pmvl9layukjpl": 1,
-      "pmvl9l3p8z309": 3,
-      "pmvlefhlltxh1": 3,
-      "pmvlefhlltfpt": 1
-     }
-    },
-    {
-     "a": {
-      "pmvl9layukjpl": 1,
-      "pmvl9l3p8z309": 7,
-      "pmvlefhlltxh1": 1,
-      "pmvlefhlltfpt": 1
-     },
-     "s": {
-      "pmvl9layukjpl": 1,
-      "pmvl9l3p8z309": 6,
-      "pmvlefhlltxh1": 1,
-      "pmvlefhlltfpt": 1
-     }
-    },
-    {
-     "a": {
-      "pmvl9layukjpl": 0,
-      "pmvl9l3p8z309": 1,
-      "pmvlefhlltxh1": 2,
-      "pmvlefhlltfpt": 1
-     },
-     "s": {
-      "pmvl9layukjpl": 3,
-      "pmvl9l3p8z309": 4,
-      "pmvlefhlltxh1": 2,
-      "pmvlefhlltfpt": 1
-     }
-    },
-    {
-     "a": {
-      "pmvl9layukjpl": 2,
-      "pmvl9l3p8z309": 5,
-      "pmvlefhlltxh1": 1,
-      "pmvlefhlltfpt": 1
-     },
-     "s": {
-      "pmvl9layukjpl": 3,
-      "pmvl9l3p8z309": 6,
-      "pmvlefhlltxh1": 1,
-      "pmvlefhlltfpt": 1
-     }
-    },
-    {
-     "a": {
-      "pmvl9layukjpl": 1,
-      "pmvl9l3p8z309": 3,
-      "pmvlefhlltxh1": 2,
-      "pmvlefhlltfpt": 1
-     },
-     "s": {
-      "pmvl9layukjpl": 3,
-      "pmvl9l3p8z309": 5,
-      "pmvlefhlltxh1": 3,
-      "pmvlefhlltfpt": 1
-     }
-    },
-    {
-     "a": {
-      "pmvl9layukjpl": 2,
-      "pmvl9l3p8z309": 8,
-      "pmvlefhlltxh1": 1,
-      "pmvlefhlltfpt": 2
-     },
-     "s": {
-      "pmvl9layukjpl": 2,
-      "pmvl9l3p8z309": 8,
-      "pmvlefhlltxh1": 1,
-      "pmvlefhlltfpt": 2
-     }
-    },
-    {
-     "a": {
-      "pmvl9layukjpl": 2,
-      "pmvl9l3p8z309": 4,
-      "pmvlefhlltxh1": 1,
-      "pmvlefhlltfpt": 2
-     },
-     "s": {
-      "pmvl9layukjpl": 4,
-      "pmvl9l3p8z309": 4,
-      "pmvlefhlltxh1": 3,
-      "pmvlefhlltfpt": 3
-     }
-    },
-    {
-     "a": {
-      "pmvl9layukjpl": 2,
-      "pmvl9l3p8z309": 0,
-      "pmvlefhlltxh1": 6,
-      "pmvlefhlltfpt": 2
-     },
-     "s": {
-      "pmvl9layukjpl": 7,
-      "pmvl9l3p8z309": 0,
-      "pmvlefhlltxh1": 6,
-      "pmvlefhlltfpt": 2
-     }
-    }
-   ],
-   "plaetze": [],
-   "gewinner": [],
-   "ende": true,
-   "datum": "2027-01-01",
-   "start": 1798767279785,
-   "kreis": "kmvl9jqd69inu",
-   "blatt": {},
-   "wz": {
-    "phase": "ansage",
-    "a": {},
-    "s": {}
-   },
-   "wzGeb": -1,
-   "hid": "hmvl3fteujlp7",
-   "stand": 1798773373026
+   "aus": true,
+   "stand": 1798773379597
   },
   "gmvlch98lgubm-1798382939002": {
    "sid": "smvma0zpe7ly8",
