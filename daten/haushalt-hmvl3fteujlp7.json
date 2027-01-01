@@ -4127,32 +4127,44 @@
       },
       "pmvlefhlltfpt": {}
      }
+    },
+    {
+     "pmvlefhlltfpt": 0,
+     "pmvl9layukjpl": 59,
+     "pmvl9l3p8z309": 39,
+     "pmvlefhlltxh1": 10,
+     "_fertig": "pmvlefhlltfpt",
+     "_t4": {
+      "pmvlefhlltfpt": {},
+      "pmvl9layukjpl": {
+       "1": 1,
+       "9": 4,
+       "10": 1,
+       "12": 1
+      },
+      "pmvl9l3p8z309": {
+       "2": 1,
+       "4": 2,
+       "7": 3,
+       "8": 1
+      },
+      "pmvlefhlltxh1": {
+       "1": 1,
+       "2": 1,
+       "7": 1
+      }
+     }
     }
    ],
    "plaetze": [],
    "gewinner": [],
-   "ende": false,
+   "ende": true,
    "datum": "2027-01-01",
    "start": 1798763505779,
    "kreis": "kmvl9jqd69inu",
    "blatt": {},
-   "t4": {
-    "pmvlefhlltfpt": {},
-    "pmvl9layukjpl": {
-     "1": 1,
-     "9": 4,
-     "10": 1,
-     "12": 1
-    },
-    "pmvl9l3p8z309": {
-     "2": 1,
-     "4": 2,
-     "7": 3,
-     "8": 1
-    }
-   },
    "hid": "hmvl3fteujlp7",
-   "stand": 1798766766003
+   "stand": 1798766777849
   },
   "gmvlch98lgubm-1798382939002": {
    "sid": "smvma0zpe7ly8",
