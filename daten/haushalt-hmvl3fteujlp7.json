@@ -4216,13 +4216,13 @@
      "farbe": "#2F6FDE"
     },
     {
-     "pid": "pmvlefhlltfpt",
-     "name": "Petra",
+     "pid": "pmvlefhlltxh1",
+     "name": "Rolf",
      "farbe": "#2E9E5B"
     },
     {
-     "pid": "pmvlefhlltxh1",
-     "name": "Rolf",
+     "pid": "pmvlefhlltfpt",
+     "name": "Petra",
      "farbe": "#2E9E5B"
     }
    ],
@@ -4282,8 +4282,9 @@
     "a": {},
     "s": {}
    },
+   "wzGeb": -1,
    "hid": "hmvl3fteujlp7",
-   "stand": 1798767930574
+   "stand": 1798767941992
   },
   "gmvlch98lgubm-1798382939002": {
    "sid": "smvma0zpe7ly8",
