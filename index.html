@@ -584,12 +584,12 @@ a.knopf{text-decoration:none}
 .knopf-rund{appearance:none;border:0;background:var(--filz-hell);width:36px;height:36px;border-radius:50%;display:grid;place-items:center;flex:none}
 .knopfreihe{display:flex;gap:10px;flex-wrap:wrap}
 .knopfreihe .knopf{flex:1}
-.plus{
+.plus-knopf{
   position:fixed;right:max(16px, calc((100vw - 1000px)/2 + 16px));bottom:calc(var(--tabhoehe) + env(safe-area-inset-bottom) + 16px);z-index:15;
   width:58px;height:58px;border-radius:50%;border:0;background:var(--filz);color:var(--filz-tinte);display:grid;place-items:center;
   box-shadow:0 6px 18px rgba(20,60,45,.35)
 }
-.plus .ic{width:28px;height:28px;stroke-width:2.2}
+.plus-knopf .ic{width:28px;height:28px;stroke-width:2.2}
 
 /* ---------- Tableiste ---------- */
 .tabs{
@@ -1429,7 +1429,7 @@ details summary{cursor:pointer;color:var(--filz);font-weight:600;font-size:14.5p
 </main>
 </div>
 
-<button class="plus" id="plus" type="button" aria-label="Spiel eintragen"><svg class="ic" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button>
+<button class="plus-knopf" id="plus" type="button" aria-label="Spiel eintragen"><svg class="ic" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button>
 
 <nav class="tabs" aria-label="Bereiche">
   <div class="tabs-innen">
@@ -1450,7 +1450,7 @@ details summary{cursor:pointer;color:var(--filz);font-weight:600;font-size:14.5p
    Daten:  daten/haushalt-<id>.json  (eine Datei pro Haushalt)
    Fotos:  bilder/<spiel>-<zeit>.jpg (eine Datei pro Foto)
    ===================================================================== */
-const VERSION = 'v2.39';
+const VERSION = 'v2.40';
 /* Erhöht sich, wenn neue Angaben dazukommen (2 = Mitspieler). Dann holt jedes Gerät einmal alle Dateien neu,
    damit nichts fehlt, was eine ältere App-Version beim Laden weggelassen hat. */
 const DATENSTAND = 2;
@@ -10230,6 +10230,9 @@ function NUR_ADMIN(t){ return { t, admin:true }; }
 function neuSichtbar(n){ return typeof n === 'string' || !n.admin || E.admin; }
 function neuText(n){ return typeof n === 'string' ? n : n.t; }
 const VERSIONEN = [
+  { v:'v2.40', datum:'01.01.2027', neu:[
+    'Wizard: Der grüne Kreis über den Punkten ist weg. Die Pluspunkte stehen wieder in der Rundentabelle, wo sie hingehören'
+  ]},
   { v:'v2.39', datum:'01.01.2027', neu:[
     'Neu: 📺 Tisch-Modus fürs Tablet (unter „Spielrunde“ oder „Einstellungen“): einmal starten, hinstellen, fertig. Es wartet auf euer nächstes Spiel, bleibt dabei wach und zeigt das Spielbrett von selbst',
     'Startet ihr danach ein anderes Spiel, wechselt das Tablet allein dorthin. Spiele ohne eigenes Brett zeigt es als große Punktetafel'
