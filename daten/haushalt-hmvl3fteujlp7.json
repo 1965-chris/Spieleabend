@@ -4390,16 +4390,18 @@
    "kreis": "kmvl9jqd69inu",
    "blatt": {},
    "wz": {
-    "phase": "ansage",
+    "phase": "stiche",
     "a": {
      "pmvl9layukjpl": 1,
-     "pmvl9l3p8z309": 3
+     "pmvl9l3p8z309": 3,
+     "pmvlefhlltxh1": 2,
+     "pmvlefhlltfpt": 1
     },
     "s": {}
    },
    "wzGeb": -1,
    "hid": "hmvl3fteujlp7",
-   "stand": 1798771575655
+   "stand": 1798771585656
   },
   "gmvlch98lgubm-1798382939002": {
    "sid": "smvma0zpe7ly8",
